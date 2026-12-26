@@ -2,18 +2,48 @@
 
 This is a paper with a new upper bound for the Ramsey multiplicity of K8, with its tables and a program that checks them.
 
-Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color. The question is how few such groups there can be. The paper shows
+Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color. The question is how few such groups there can be.
 
     c8 <= 0.630198121848 * 2^-27
 
+With random colors, the share of these groups is 2^-27. The coloring in the paper has about 37% fewer.
+
 It is a preprint, not peer reviewed.
-
-![](assets/k8-4096.png)
-
-This is the smallest of the three tables, with 4,096 entries. Each small square is the chance that a connection is red: full red is always, full blue is never, and the colors between are the chances that the search tuned.
 
 * Paper: [ramsey-multiplicity-k8.pdf](ramsey-multiplicity-k8.pdf)
 * Permanent record: [version 1.2](https://doi.org/10.5281/zenodo.25667267), [all versions](https://doi.org/10.5281/zenodo.25667266)
+
+## The Pattern
+
+![](assets/k8-4096.png)
+
+**The smallest of the three tables, 4,096 entries.** Each small square is the chance that a connection is red. Full red is always, full blue is never, and the colors between are the chances that the search tuned.
+
+## How It Works
+
+Every point gets one of 32,768 labels. How likely a connection is to be red depends only on the difference between the two labels, and a table gives that chance. Most entries are simply red or blue. A few are a chance between the two, and those few make the difference.
+
+The base coloring is by Will Mitchell. Thomas Shanahan found a better pattern on top of it, and our search started from there.
+
+Some changes only help together. After our first two changes the result was worse than before. Only with the third one it became better.
+
+## The Record So Far
+
+Lower is better. These are the main steps, times 2^-27 and rounded up.
+
+| Value | Who | When |
+|---|---|---|
+| 1 | random colors | |
+| 0.835 | Jagger, Šťovíček and Thomason | 1996 |
+| 0.7002 | Deza, Franek and Liu | 2012 |
+| 0.6336918 | Eriksson | 10 December 2026 |
+| 0.6315083 | Mitchell | 17 December 2026 |
+| 0.6309941 | Shanahan | 23 December 2026 |
+| 0.6309937 | Tiruviluamala | 25 December 2026 |
+| 0.6305793 | Coleman | 26 December 2026 |
+| **0.6301982** | **this paper** | 26 December 2026 |
+
+The true answer is not known. The best proven lower bound we know, by [Shanahan](https://doi.org/10.5281/zenodo.25575626), is about 1,500 times smaller, so there is a lot of room between the two.
 
 ## Getting Started
 
