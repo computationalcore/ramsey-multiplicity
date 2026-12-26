@@ -2,37 +2,51 @@
 
 ## Commands
 
-You need Python 3.9 or later and NumPy.
+Install the project first, as the [README](README.md) says, and start the virtual environment. The last number of a long command is how many processes it uses. Set it to the cores of your computer.
 
-```sh
-python3 check_k8.py words k8-4096.txt     # is the file the pattern defined in the paper? seconds
-python3 check_k8.py words k8-8192.txt     # the same for the pattern with 8,192 parts
-python3 check_k8.py words k8-32768.txt    # the same for the pattern with 32,768 parts
-python3 check_k8.py test                  # small tables against the definition, seconds
-python3 check_k8.py exact k8-4096.txt     # exact value of the pattern with 4,096 parts, about 5 minutes on 8 cores (estimate)
+Is a table the one that the paper defines? This takes seconds:
+
+```bash
+python check_k8.py words k8-4096.txt
+python check_k8.py words k8-8192.txt
+python check_k8.py words k8-32768.txt
 ```
 
 The three `words` commands should report 0 entries that differ. Run them first: a table and the same table with the two colours exchanged have the same value, so the value alone does not check the file.
 
-The exact value of the pattern with 4,096 parts (Proposition 3) should be
+Does the program agree with the definition on small tables? This takes seconds:
+
+```bash
+python check_k8.py test
+```
+
+What is the exact value of the pattern with 4,096 parts? This took 41 seconds with 8 processes:
+
+```bash
+python check_k8.py exact k8-4096.txt 8
+```
+
+It should print the fraction of Proposition 3:
 
 ```
 246176610529948195467772514187732375664280110956345394855032827241077448197930721/390625000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
-Compare the fraction of Proposition 4 with the exact value of the pattern with 8,192 parts modulo two random primes, about 45 minutes on 8 cores (estimate):
+Compare the fraction of Proposition 4 with the exact value of the pattern with 8,192 parts modulo two random primes. This took 3 minutes with 8 processes:
 
-```sh
-python3 check_k8.py verify k8-8192.txt 9082202394868370472384205061158199196020433473015702798302548733022783620908130365807399/14411518807585587200000000000000000000000000000000000000000000000000000000000000000000000
+```bash
+python check_k8.py verify k8-8192.txt 9082202394868370472384205061158199196020433473015702798302548733022783620908130365807399/14411518807585587200000000000000000000000000000000000000000000000000000000000000000000000 8
 ```
+
+It should end with `the fraction agrees modulo both primes`. The paper gives longer times for these checks. Those were estimates, these are measured.
 
 The exact fraction of Proposition 5 comes from one program only. We did not compute it a second time. We compared it with the value of the pattern with 32,768 parts modulo two random primes, on graphics cards. That variant of the program is described in Section 5 of the paper and not included here. With `check_k8.py` the same comparison would take about two days with 110 processes on a server (estimate):
 
-```sh
-python3 check_k8.py verify k8-32768.txt 886925008350311581151375750721574185386602501186472488005823259915859310009870379899898273241/1407374883553280000000000000000000000000000000000000000000000000000000000000000000000000000000
+```bash
+python check_k8.py verify k8-32768.txt 886925008350311581151375750721574185386602501186472488005823259915859310009870379899898273241/1407374883553280000000000000000000000000000000000000000000000000000000000000000000000000000000 110
 ```
 
-The command `exact k8-8192.txt` would take between 5 and 6 hours on 8 cores by our estimate. We ran it to its end once, on a server, in 1,439 seconds with 110 processes, and it gave the fraction printed in the paper. The two programs that first computed the values are described in Section 5 of the paper and are not included here.
+We ran the command `exact k8-8192.txt` to its end once, on a server, in 1,439 seconds with 110 processes, and it gave the fraction printed in the paper. The two programs that first computed the values are described in Section 5 of the paper and are not included here.
 
 ## Format of the tables
 
