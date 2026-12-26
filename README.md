@@ -66,9 +66,11 @@ In the notation of the paper, the difference (u, z, t) is entry 256 t + 16 z + u
 
 ## Versions
 
-Third version, 26 December 2026: a new pattern with 32,768 parts lowers the upper bound from 0.630204388319 to 0.630198121848. The two earlier tables are unchanged. The program now also knows the new table.
+**1.2**, 26 December 2026: a new pattern with 32,768 parts lowers the upper bound from 0.630204388319 to 0.630198121848. The two earlier tables are unchanged. The program now also knows the new table.
 
-Second version, 26 December 2026: corrected credits and descriptions of earlier work in Sections 1, 5, 6 and 7 of the paper, and two more checks in this file. The bounds, the tables and the program are unchanged.
+**1.1**, 26 December 2026: corrected credits and descriptions of earlier work in Sections 1, 5, 6 and 7 of the paper, and two more checks in this file. The bounds, the tables and the program are unchanged.
+
+**1.0**, 26 December 2026: first version.
 
 ## Licence
 
