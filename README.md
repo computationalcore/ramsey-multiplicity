@@ -2,6 +2,8 @@
 
 Vin Busquet, Vinaverse. ORCID [0009-0001-9192-5687](https://orcid.org/0009-0001-9192-5687)
 
+Permanent record: https://doi.org/10.5281/zenodo.25667266 (all versions), https://doi.org/10.5281/zenodo.25667267 (version 1.2)
+
 Preprint, not peer reviewed: [ramsey-multiplicity-k8.pdf](ramsey-multiplicity-k8.pdf)
 
 Let c8 be the limit, as n goes to infinity, of the minimum density of monochromatic copies of K8 over all red and blue colourings of the edges of the complete graph on n vertices. The paper shows
