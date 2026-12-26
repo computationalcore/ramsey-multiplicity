@@ -16,21 +16,21 @@
 \newcommand{\file}[1]{\texttt{#1}}
 \title{\textbf{An upper bound for the Ramsey multiplicity of $K_8$}}
 \author{Vin Busquet\\[2pt]\normalsize Vinaverse\\\normalsize\href{mailto:computationalcore@gmail.com}{computationalcore@gmail.com}\\\normalsize ORCID \href{https://orcid.org/0009-0001-9192-5687}{0009-0001-9192-5687}}
-\date{26 December 2026, second version}
+\date{26 December 2026, third version}
 \begin{document}
 \maketitle
 \begin{abstract}
 \noindent Let $c_8$ be the Ramsey multiplicity constant of $K_8$, that is, the limit as $n\to\infty$ of the minimum density of monochromatic copies of $K_8$ over all two-colourings of the edges of $K_n$. We show that
-\[c_8\le 0.630204388319\cdot 2^{-27}<4.69539\cdot 10^{-9}.\]
-In a search of the literature on 26 December 2026, the smallest bound we found was $0.630579272482605\cdot 2^{-27}$, in an \href{https://github.com/teorth/optimizationproblems/pull/1526}{open proposal} by Coleman of the same day for a public table of constants. The smallest bound entered in that table was $0.630994008288546\cdot 2^{-27}$, due to Shanahan. Our bound comes from an explicit random colouring with $8{,}192$ parts, in which the probability of red depends only on the difference of two labels in $\F^{13}$. It was found by a numerical search that starts from a pattern of Shanahan, which is built on a colouring of Mitchell. The value of the colouring is an exact rational number, computed by two programs that share no code. The tables of probabilities and a checking program accompany the paper.
+\[c_8\le 0.630198121848\cdot 2^{-27}<4.69535\cdot 10^{-9}.\]
+In a search of the literature on 26 December 2026, the smallest bound by others that we found was $0.630579272482605\cdot 2^{-27}$, due to Coleman, of the same day. The second version of this paper had $0.630204388319\cdot 2^{-27}$. Our bound comes from an explicit random colouring with $32{,}768$ parts, in which the probability of red depends only on the difference of two labels in $\F^{15}$. It was found by a numerical search that starts from a pattern of Shanahan, which is built on a colouring of Mitchell. The value of the colouring is an exact rational number, computed by one program and confirmed modulo two random primes by a second program that shares no code with the first. The tables of probabilities and a checking program accompany the paper.
 \end{abstract}
 \noindent{\small\textbf{Keywords:} Ramsey multiplicity, monochromatic cliques, graphons, Cayley colourings.\\ \textbf{MSC 2020:} 05D10, 05C55, 05C35.\quad \textbf{Status:} preprint, not peer reviewed.}
 
 \section{Introduction}
-Colour every edge of the complete graph $K_n$ red or blue. For large $n$, a positive proportion of all copies of $K_8$ is monochromatic, whatever the colouring. The \emph{Ramsey multiplicity constant} $c_8$ is the limit, as $n\to\infty$, of the smallest possible proportion, that is, of the minimum density of monochromatic copies of $K_8$. The limit exists, because by averaging the minimum density does not decrease with $n$. A uniformly random colouring gives $c_8\le 2\cdot 2^{-28}=2^{-27}$, so we state all bounds as multiples of $2^{-27}$. Erd\H{o}s conjectured that random colourings are asymptotically optimal. Thomason~\cite{thomason} disproved this in 1989 with colourings built from quadratic forms over $\F$. Table~\ref{tab:history} lists the upper bounds for $c_8$ from the public table~\cite{tracker}, two open proposals for that table, both opened on 26 December 2026, and ours. Two more bounds of Eriksson, and a comparison with Coleman's pattern, are in Section~\ref{sec:credit}.
+Colour every edge of the complete graph $K_n$ red or blue. For large $n$, a positive proportion of all copies of $K_8$ is monochromatic, whatever the colouring. The \emph{Ramsey multiplicity constant} $c_8$ is the limit, as $n\to\infty$, of the smallest possible proportion, that is, of the minimum density of monochromatic copies of $K_8$. The limit exists, because by averaging the minimum density does not decrease with $n$. A uniformly random colouring gives $c_8\le 2\cdot 2^{-28}=2^{-27}$, so we state all bounds as multiples of $2^{-27}$. Erd\H{o}s conjectured that random colourings are asymptotically optimal. Thomason~\cite{thomason} disproved this in 1989 with colourings built from quadratic forms over $\F$. Table~\ref{tab:history} lists the upper bounds for $c_8$ from the public table~\cite{tracker}, and ours. Two more bounds of Eriksson, and a comparison with Coleman's pattern, are in Section~\ref{sec:credit}.
 
 \begin{theorem}\label{thm:main}
-$c_8\le 0.630204388319\cdot 2^{-27}<4.69539\cdot 10^{-9}$.
+$c_8\le 0.630198121848\cdot 2^{-27}<4.69535\cdot 10^{-9}$.
 \end{theorem}
 
 \begin{table}[ht]\centering
@@ -42,19 +42,20 @@ Upper bound, times $2^{27}$ & Source & Date\\\midrule
 0.6336917610 & Eriksson~\cite{eriksson1} & 10 December 2026\\
 0.6315082431 & Mitchell~\cite{mitchell} & 17 December 2026\\
 0.630994008288546 & Shanahan~\cite{shanahan} & 23 December 2026\\
-0.630993687503540 & Tiruviluamala~\cite{tiruviluamala}, \href{https://github.com/teorth/optimizationproblems/pull/1514}{open proposal} & 25 December 2026\\
-0.630579272482605 & Coleman~\cite{coleman}, \href{https://github.com/teorth/optimizationproblems/pull/1526}{open proposal} & 26 December 2026\\\midrule
+0.630993687503540 & Tiruviluamala~\cite{tiruviluamala}, \href{https://github.com/teorth/optimizationproblems/pull/1514}{proposal} & 25 December 2026\\
+0.630579272482605 & Coleman~\cite{coleman}, \href{https://github.com/teorth/optimizationproblems/pull/1526}{proposal} & 26 December 2026\\\midrule
 0.630212122957 & this paper, 4{,}096 parts (Proposition~\ref{prop:small}) & \\
-\textbf{0.630204388319} & \textbf{this paper, 8{,}192 parts} (Proposition~\ref{prop:large}) & \\\bottomrule
+0.630204388319 & this paper, 8{,}192 parts (Proposition~\ref{prop:large}) & \\
+\textbf{0.630198121848} & \textbf{this paper, 32{,}768 parts} (Proposition~\ref{prop:three}) & \\\bottomrule
 \end{tabular}
-\caption{Upper bounds for the Ramsey multiplicity constant of $K_8$. The bounds up to Shanahan's are as listed in~\cite{tracker}. Those of Tiruviluamala and Coleman are as stated in their proposals for that table, which were still open when we read them.}\label{tab:history}
+\caption{Upper bounds for the Ramsey multiplicity constant of $K_8$. The bounds of other authors are as listed in~\cite{tracker}. That table also has our bound of Proposition~\ref{prop:large} since 26 December 2026.}\label{tab:history}
 \end{table}
 
-We searched the literature on 26 December 2026. Our last look at the proposals for the public table was at 10:30 (UTC$-$3). The smallest upper bound we found was the one in Coleman's open proposal~\cite{coleman}, and the smallest one entered in the public table~\cite{tracker} was Shanahan's~\cite[Table~1]{shanahan}. The largest published lower bound we found was $3.04\cdot 10^{-12}$~\cite{shanahanlower}, which is far below.
+We searched the literature on 26 December 2026. Our last look at the public table and the open proposals for it was at 14:59 (UTC$-$3). The smallest upper bound by others that we found was Coleman's~\cite{coleman}. The public table~\cite{tracker} has it, and below it our bound of Proposition~\ref{prop:large}. The largest published lower bound we found was $3.04\cdot 10^{-12}$~\cite{shanahanlower}, which is far below.
 
 \paragraph{Earlier work.} Nearly all ideas of the construction are known. For $K_7$, Demirbas~\cite{demirbas} used colourings from quadratic forms with probabilities strictly between $0$ and $1$, and Van Horn~\cite{vanhorn} replaced the quadratic form by a function of degree four. The base colouring with $4{,}096$ parts is due to Mitchell~\cite{mitchell}. Giving some blue pairs across a hyperplane a small probability of red goes back to Pinho~\cite{pinho}, Eriksson~\cite{eriksson1} and Mitchell~\cite{mitchell}. The pattern we start from, a direction along which its value decreases, and the use of a probability strictly between $0$ and $1$ on the pairs with $z=t=0$ (in the notation of Section~\ref{sec:small}) are due to Shanahan~\cite{shanahan}. Splitting every part by one more bit appears in Shanahan's pattern for $K_8$, and Shanahan names Even-Zohar and Feinstein~\cite{evenzohar} and Eriksson~\cite{eriksson6} as earlier users of such a split.
 
-\paragraph{This paper.} Our contribution is a choice of the probabilities, found by numerical search, and the exact value of the resulting colourings. Section~\ref{sec:tables} shows how a function of edge probabilities gives an upper bound. Section~\ref{sec:small} gives a pattern with $4{,}096$ parts and Section~\ref{sec:large} refines it to $8{,}192$ parts, which proves Theorem~\ref{thm:main}. Section~\ref{sec:check} describes the computation and how to repeat it. Sections~\ref{sec:steps} and~\ref{sec:credit} separate our steps from earlier work. The work was done in Vina Science, an experimental project of Vinaverse (see the statement at the end of the paper).
+\paragraph{This paper.} Our contribution is a choice of the probabilities, found by numerical search, and the exact value of the resulting colourings. Section~\ref{sec:tables} shows how a function of edge probabilities gives an upper bound. Section~\ref{sec:small} gives a pattern with $4{,}096$ parts and Section~\ref{sec:large} refines it to $8{,}192$ and to $32{,}768$ parts, which proves Theorem~\ref{thm:main}. Section~\ref{sec:check} describes the computation and how to repeat it. Sections~\ref{sec:steps} and~\ref{sec:credit} separate our steps from earlier work. The work was done in Vina Science, an experimental project of Vinaverse (see the statement at the end of the paper).
 
 \section{Colourings from edge probabilities}\label{sec:tables}
 Let $G$ be the additive group $\F^m$, let $N=2^m$, and let $W\colon G\to[0,1]$. We call $W$ a \emph{pattern}. Take $N$ parts of equal size, labelled by the elements of $G$. Join a vertex in part $x$ to a vertex in part $y$ by a red edge with probability $W(x+y)$ and by a blue edge otherwise, independently for every pair of vertices. This includes pairs in the same part, which are red with probability $W(0)$. The \emph{value} of $W$ is
@@ -102,7 +103,7 @@ $\displaystyle \val(W_1)=\frac{P_1}{390625\cdot 10^{75}}=0.63021212295666\ldots$
 This is an exact computation of the sum~\eqref{eq:value} in integer arithmetic, described in Section~\ref{sec:check}.
 \end{proof}
 
-\section{A pattern with 8,192 parts}\label{sec:large}
+\section{Patterns with 8,192 and 32,768 parts}\label{sec:large}
 As in Shanahan's Construction~2.3~\cite{shanahan}, every part is split by one more bit $b$, so the group is $G_2=G_1\times\F$ and a difference is $(u,z,t,b)$. The dependence on $b$ differs from Shanahan's. The pattern $W_2\colon G_2\to[0,1]$ is given by Table~\ref{tab:large}. On every class that is not listed there, $W_2(u,z,t,b)=W_1(u,z,t)$ for both values of $b$.
 
 \begin{table}[ht]\centering
@@ -123,31 +124,51 @@ $\displaystyle \val(W_2)=\frac{P_2}{144115188075855872\cdot 10^{71}}=0.630204388
 \begin{proof}
 As for Proposition~\ref{prop:small}.
 \end{proof}
+
+With the extra bit, and all probabilities tuned again, the value is lower by about $0.0000077$. Three extra bits in place of one lower it by about $0.0000063$ more. The group is then $G_3=G_1\times\F^3$, a difference is $(u,z,t,b)$ with $b=(b_1,b_2,b_3)$, and we give $b$ the number $b_1+2b_2+4b_3$. The pattern $W_3\colon G_3\to[0,1]$ is given by Table~\ref{tab:three}, for the same five classes. On every class that is not listed there, $W_3(u,z,t,b)=W_1(u,z,t)$ for all $b$.
+
+\begin{table}[ht]\centering
+\begin{tabular}{lrllllllll}\toprule
+&&\multicolumn{8}{c}{$W_3$ for $b$ with the number}\\
+Class & Size & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\\midrule
+(a) & $8\cdot7$ & 1 & 1 & 0 & 1 & 0.943 & 1 & 1 & 1\\
+(b) & $8\cdot64$ & 0.886 & 1 & 1 & 0.886 & 0.886 & 1 & 1 & 0.886\\
+(c) & $8\cdot8$ & 1 & 1 & 0 & 0.732 & 0.717 & 1 & 1 & 0.732\\
+(d) & $8\cdot64$ & 0.958 & 0.846 & 1 & 1 & 0.958 & 1 & 1 & 0.914\\
+(e) & $8\cdot64$ & 0.502 & 0.690 & 0.064 & 0 & 0.502 & 0.032 & 0.064 & 0.531\\\bottomrule
+\end{tabular}
+\caption{The pattern $W_3$ with $32{,}768$ parts. The classes (a) to (e) of $(u,z,t)$ are those of Table~\ref{tab:large}. For $u=z=t=0$ the probability of red is $1$ for all $b$.}\label{tab:three}
+\end{table}
+
+\begin{proposition}\label{prop:three}
+$\displaystyle \val(W_3)=\frac{P_3}{140737488355328\cdot 10^{79}}=0.63019812184728\ldots$, where the integer $P_3$ is given in Appendix~\ref{sec:exact}.
+\end{proposition}
+\begin{proof}
+As for Proposition~\ref{prop:small}.
+\end{proof}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Lemma~\ref{lem:bound} and Proposition~\ref{prop:large} give
-\[c_8\le\val(W_2)\cdot2^{-27}<0.630204388319\cdot2^{-27}<4.69539\cdot10^{-9}.\qedhere\]
+Lemma~\ref{lem:bound} and Proposition~\ref{prop:three} give
+\[c_8\le\val(W_3)\cdot2^{-27}<0.630198121848\cdot2^{-27}<4.69535\cdot10^{-9}.\qedhere\]
 \end{proof}
 
-With the extra bit, and all probabilities tuned again, the value is lower by about $0.0000077$.
-
 \begin{remark}
-The extra bit removes some blue triangles. This is a statement about triangles only, and we do not claim that it explains the lower value. That a split by one more bit can leave fewer triangles of one colour was shown for $K_4$ by Even-Zohar and Feinstein~\cite[Section~5]{evenzohar}. Here no blue triangle has its three differences in the classes (a), (c) and (d). Indeed, a pair in (a) or (c) can be blue only if $b=1$, and a pair in (d) only if $b=0$. The three differences of a triangle add up to $0$. Looking at $z$, either none or two of them lie in (d), so one or three lie in (a) or (c). Then an odd number of the three bits $b$ is $1$, but these bits also add up to $0$ modulo $2$, a contradiction.
+The extra bit of $W_2$ removes some blue triangles. This is a statement about triangles only, and we do not claim that it explains the lower value. That a split by one more bit can leave fewer triangles of one colour was shown for $K_4$ by Even-Zohar and Feinstein~\cite[Section~5]{evenzohar}. Here no blue triangle has its three differences in the classes (a), (c) and (d). Indeed, a pair in (a) or (c) can be blue only if $b=1$, and a pair in (d) only if $b=0$. The three differences of a triangle add up to $0$. Looking at $z$, either none or two of them lie in (d), so one or three lie in (a) or (c). Then an odd number of the three bits $b$ is $1$, but these bits also add up to $0$ modulo $2$, a contradiction.
 \end{remark}
 
 \section{Computation and verification}\label{sec:check}
-We computed each value with two programs that share no code. Both were written by AI agents.
+Two programs that share no code computed the exact values of $W_1$ and $W_2$. The exact value of $W_3$ was computed by the first program only, and the second one confirmed it modulo two random primes. Both programs were written by AI agents.
 
-\paragraph{First program.} For fixed $z_i$, $t_i$ (and $b_i$) of the eight labels, the probability on a pair depends on $u_i$ and $u_j$ only through one inner product $(u_i+u_j)\cdot v$, where $v$ depends on the pair, and, if $z_i=z_j$ and $t_i=t_j$, on whether $u_i=u_j$. The sum over $u_1,\dots,u_8\in\F^4$ therefore reduces to counting solutions of linear systems over $\F$. Mitchell~\cite[(12), (16) and~(17)]{mitchell} and Shanahan~\cite[Proposition~6.3]{shanahan} count in this way for their patterns, and both also obtain the value as a polynomial in the probabilities. Here the count must also keep track of whether $u_i=u_j$. The program runs over the choices of the $z_i$, $t_i$ (and $b_i$) up to symmetries, which it tests against the pattern. The result is $\val(W)$ as a polynomial in the probabilities of the classes, with exact coefficients. A last step inserts the probabilities as fractions. The program is written in C++, the last step in Python. For $W_2$ we used an extended version of the program for $W_1$.
+\paragraph{First program.} For fixed $z_i$, $t_i$ (and $b_i$) of the eight labels, the probability on a pair depends on $u_i$ and $u_j$ only through one inner product $(u_i+u_j)\cdot v$, where $v$ depends on the pair, and, if $z_i=z_j$ and $t_i=t_j$, on whether $u_i=u_j$. The sum over $u_1,\dots,u_8\in\F^4$ therefore reduces to counting solutions of linear systems over $\F$. Mitchell~\cite[(12), (16) and~(17)]{mitchell} and Shanahan~\cite[Proposition~6.3]{shanahan} count in this way for their patterns, and both also obtain the value as a polynomial in the probabilities. Here the count must also keep track of whether $u_i=u_j$. The program runs over the choices of the $z_i$, $t_i$ (and $b_i$) up to symmetries, which it tests against the pattern. The result is $\val(W)$ as a polynomial in the probabilities of the classes, with exact coefficients. A last step inserts the probabilities as fractions. The program is written in C++, the last step in Python. For $W_2$ and $W_3$ we used extended versions of the program for $W_1$.
 
-\paragraph{Second program.} This program knows only the table of probabilities and the definition~\eqref{eq:value}. All probabilities of $W_1$ and $W_2$ are multiples of $1/1000$. By translation we may take $x_1=0$, so that
+\paragraph{Second program.} This program knows only the table of probabilities and the definition~\eqref{eq:value}. All probabilities of $W_1$, $W_2$ and $W_3$ are multiples of $1/1000$. By translation we may take $x_1=0$, so that
 \[\val(W)=\frac{2^{27}\,(R+B)}{N^7\cdot 1000^{28}},\]
-where $R$ and $B$ are the sums over $x_2,\dots,x_8$ of the two products in~\eqref{eq:value}, with all probabilities multiplied by $1000$. Both are integers between $0$ and $N^7\cdot1000^{28}$. The points $x_2,\dots,x_5$ run one after another over representatives of the orbits of linear maps of $\F^m$ that preserve $W$ and fix the points already chosen, each counted with the number of choices it stands for. The program finds these maps by a search and checks each one on all $N$ entries, so a symmetry that it misses costs time and cannot change the value. The last three points are summed by matrix products. All this is done modulo several primes whose product is larger than $N^7\cdot1000^{28}$, which determines $R$ and $B$, and one more prime serves as a check. The program is written in Python with NumPy.
+where $R$ and $B$ are the sums over $x_2,\dots,x_8$ of the two products in~\eqref{eq:value}, with all probabilities multiplied by $1000$. Both are integers between $0$ and $N^7\cdot1000^{28}$. The points $x_2,\dots,x_5$ run one after another over representatives of the orbits of linear maps of $\F^m$ that preserve $W$ and fix the points already chosen, each counted with the number of choices it stands for. The program finds these maps by a search and checks each one on all $N$ entries, so a symmetry that it misses costs time and cannot change the value. The last three points are summed by matrix products. For $W_1$ and $W_2$ all this is done modulo several primes whose product is larger than $N^7\cdot1000^{28}$, which determines $R$ and $B$, and one more prime serves as a check. For $W_3$ it is done modulo two random primes. The program is written in Python with NumPy.
 
-The two programs have in common only the definition of the pattern and general tools such as Python's rational numbers. For both patterns they give the same rational number. Both programs, the first also in earlier versions, give every value in Table~\ref{tab:steps} as well. For $U$ and steps 1 to 3 the common denominator of the probabilities is not $1000$, and for $U$ and steps 1 and 2 the second program was run in floating point.
+The two programs have in common only the definition of the pattern and general tools such as Python's rational numbers. For $W_1$ and $W_2$ they give the same rational number. For $W_3$ the first program gives the fraction of Proposition~\ref{prop:three}, and the second one agrees with it modulo the primes $191854427$ and $242107447$, which were drawn at random between $2^{27}$ and $2^{28}$. For this run the cases of $x_2,\dots,x_5$ came from the program \file{check\_k8.py} described below, and the sum over the last three points was written again for graphics cards, in whole numbers. The list of cases took about $30$ minutes with $160$ processes on a server with $128$ processor cores. The sum took about $13$ minutes for the first prime and $13$ for the second, on eight NVIDIA A100 cards with 40~GB, with PyTorch~2.5.1 and CUDA~12.4. This variant also gives the right residues of $W_1$ and $W_2$. Both programs, the first also in earlier versions, give every other value in Table~\ref{tab:steps} as well. For $U$ and steps 1 to 3 the common denominator of the probabilities is not $1000$, and for $U$ and steps 1 and 2 the second program was run in floating point.
 
 As a further test, the second program reproduces three published values. These are the value $682832997/2^{30}$ of the base colouring~\cite{mitchell}, the value of Shanahan's pattern $U$~\cite[(6.7)]{shanahan}, and the value $0.631508243011\ldots$ of Mitchell's pattern with one probability~\cite[p.~20]{mitchell}. The first agrees exactly and the other two to all printed digits.
 
-The program \file{check\_k8.py} is a version of the second program, written again for readers. For the two patterns, the command \texttt{exact} uses $13$ primes below $2^{29}$ and one more as a check. It needs only Python~3.9 and NumPy. Table~\ref{tab:commands} lists its commands.
+The program \file{check\_k8.py} is a version of the second program, written again for readers. For $W_1$ and $W_2$, the command \texttt{exact} uses $13$ primes below $2^{29}$ and one more as a check. For $W_3$ the exact commands use primes below $2^{28}$. It needs only Python~3.9 and NumPy. Table~\ref{tab:commands} lists its commands.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{>{\ttfamily}l>{\raggedright\arraybackslash}p{58mm}l}\toprule
@@ -164,12 +185,12 @@ test & three small tables with at most 4 parts, against the sum~\eqref{eq:value}
 \caption{Commands of the checking program. $P/Q$ stands for the fraction written as two integers without spaces. The times were measured with Python~3.12 on servers that were busy with other work.}\label{tab:commands}
 \end{table}
 
-On a computer with $8$ cores we estimate about $5$ minutes for the exact fraction of the smaller table, about $45$ minutes for \texttt{verify}, and between $5$ and $6$ hours for the exact fraction of the larger table. We ran that last command to its end once, on a server, and it gave the fraction of Proposition~\ref{prop:large}. That fraction had been computed before by the two programs described above.
+On a computer with $8$ cores we estimate about $5$ minutes for the exact fraction of the table with $4{,}096$ parts. For the one with $8{,}192$ parts we estimate about $45$ minutes for \texttt{verify} and between $5$ and $6$ hours for the exact fraction. We ran the command \texttt{exact k8-8192.txt} to its end once, on a server, and it gave the fraction of Proposition~\ref{prop:large}. That fraction had been computed before by the two programs described above. For the table with $32{,}768$ parts \texttt{verify} would take about two days with $110$ processes by our estimate, which is why we used graphics cards. The variant for graphics cards is not included.
 
-The command \texttt{verify} draws two random primes between $2^{28}$ and $2^{29}$ and compares the exact sum with the printed fraction modulo both. If the fraction were wrong, the difference of the two sides would be a non-zero integer divisible by fewer than $40$ such primes, out of more than ten million. So a wrong fraction of this length passes with probability below $10^{-10}$.
+The command \texttt{verify} draws two random primes between $2^{28}$ and $2^{29}$, for the largest table between $2^{27}$ and $2^{28}$, and compares the exact sum with the printed fraction modulo both. If the fraction were wrong, the difference of the two sides would be a non-zero integer divisible by fewer than $40$ such primes, out of more than seven million. So a wrong fraction of this length passes with probability below $10^{-10}$.
 
 \section{From Shanahan's pattern to ours}\label{sec:steps}
-Call a difference with $z\ne 0$ \emph{blue} if $f=1$ and \emph{red} if $f=0$, and say that it \emph{crosses the hyperplane} if $z\cdot w=1$. In Shanahan's pattern $U$~\cite[Definition~6.1 and (6.7)]{shanahan}, all $1{,}024$ blue differences that cross the hyperplane have the same probability of red, $12592/979757=0.012852\ldots$, and the differences with $z=0$, $|t|=4$ have probability $1-11400/222721=0.948814\ldots$. We start from $U$, which has $4{,}096$ parts, and not from the pattern behind Shanahan's bound, which has $8{,}192$. Table~\ref{tab:steps} shows the way from $U$ to $W_1$ and $W_2$.
+Call a difference with $z\ne 0$ \emph{blue} if $f=1$ and \emph{red} if $f=0$, and say that it \emph{crosses the hyperplane} if $z\cdot w=1$. In Shanahan's pattern $U$~\cite[Definition~6.1 and (6.7)]{shanahan}, all $1{,}024$ blue differences that cross the hyperplane have the same probability of red, $12592/979757=0.012852\ldots$, and the differences with $z=0$, $|t|=4$ have probability $1-11400/222721=0.948814\ldots$. We start from $U$, which has $4{,}096$ parts, and not from the pattern behind Shanahan's bound, which has $8{,}192$. Table~\ref{tab:steps} shows the way from $U$ to $W_1$, $W_2$ and $W_3$.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{r>{\raggedright\arraybackslash}p{88mm}lr}\toprule
@@ -180,21 +201,22 @@ Call a difference with $z\ne 0$ \emph{blue} if $f=1$ and \emph{red} if $f=0$, an
 3 & $z=0$, $t=s$: to 0.781 if $u\cdot w=0$ and to 1 if $u\cdot w=1$ & 0.630947605835 & $-0.000047$\\
 4 & special, $f=0$: to 0.975. The 64 differences with $z=0$, $|t|=4$, $t\ne s$: to 0.936 & 0.630465335368 & $-0.000529$\\
 5 & $z=0$, $t=0$, $u\ne0$, $u\cdot w=0$: to 0.872. All probabilities tuned again, which gives $W_1$ & 0.630212122957 & $-0.000783$\\
-6 & one more bit, all probabilities tuned again, which gives $W_2$ & 0.630204388319 & $-0.000790$\\\bottomrule
+6 & one more bit, all probabilities tuned again, which gives $W_2$ & 0.630204388319 & $-0.000790$\\
+7 & three extra bits in place of one, all probabilities tuned again, which gives $W_3$ & 0.630198121848 & $-0.000797$\\\bottomrule
 \end{tabular}
-\caption{From $U$ to $W_1$ and $W_2$. The last column is the distance to $U$, not to the smallest known bound. The order of the steps is our choice. In another order the single gains are different.}\label{tab:steps}
+\caption{From $U$ to $W_1$, $W_2$ and $W_3$. The last column is the distance to $U$, not to the smallest known bound. The order of the steps is our choice. In another order the single gains are different.}\label{tab:steps}
 \end{table}
 
 Shanahan defines a family of patterns around $U$ with two step sizes $\alpha$ and $\beta$, and proves that a small step with $\alpha=\beta$ lowers the value~\cite[Theorem~6.5, part A~(ii), and its proof]{shanahan}. The $64$ special blue differences of step~1 increase by $\alpha$ and the other $64$ decrease by $\alpha$. The differences with $z=0$, $t=s$ decrease by $\beta$ if $u\cdot w=0$ and increase by $\beta$ if $u\cdot w=1$. The other $896$ blue differences stay as they are. In this family, with $\alpha$ and $\beta$ free, the lowest value we reached is $0.630982797$, which is lower than $U$ by $0.000012$, at $\alpha=12592/979757$ and $\beta=0.017322$. This $\alpha$ is the largest allowed, because the other $64$ probabilities are then $0$. The point comes from a numerical search of ours, and it does not have $\alpha=\beta$. A scan of all allowed $\alpha$ and $\beta$, in steps of $1/20$ of the largest $\alpha$ and $1/40$ of the largest $\beta$, found nothing lower. It is not a proven minimum.
 
-Our patterns leave this family. They raise the $64$ special probabilities much further than the other $64$ can fall, to $0.269$ in step~1, change the two values for $z=0$, $t=s$ by different amounts in step~3, and add the changes of steps 2 and 4 and the probabilities and values of steps 5 and 6. The kinds of change in steps 5 and 6 are taken from Shanahan (Section~\ref{sec:credit}). Step 1 alone raises the value, and so do steps 1 and 2 together. Only with step 3 does the value fall below that of $U$.
+Our patterns leave this family. They raise the $64$ special probabilities much further than the other $64$ can fall, to $0.269$ in step~1, change the two values for $z=0$, $t=s$ by different amounts in step~3, and add the changes of steps 2 and 4 and the probabilities and values of steps 5 to 7. The kinds of change in steps 5 and 6 are taken from Shanahan (Section~\ref{sec:credit}), and step 7 repeats that of step 6. Step 1 alone raises the value, and so do steps 1 and 2 together. Only with step 3 does the value fall below that of $U$.
 
 \section{Relation to earlier constructions}\label{sec:credit}
 The line that leads to our pattern runs through $K_7$. Demirbas~\cite{demirbas} used a colouring from a quadratic form with probabilities between $0$ and $1$, and Van Horn~\cite{vanhorn} replaced the quadratic form by a bent function of degree four. Mitchell's base colouring with $4{,}096$ parts~\cite{mitchell} is also of degree four. Recolouring blue pairs across a hyperplane with a small probability was done by Pinho for $K_7$~\cite{pinho}, by Eriksson for $K_8$~\cite{eriksson1}, and by Mitchell on this base colouring~\cite{mitchell}.
 
 Giving different probabilities to different blue pairs is not new either. Two later papers of Eriksson on $K_8$ have the bounds $0.632060476\cdot2^{-27}$~\cite{eriksson2} and $0.632057813\cdot2^{-27}$~\cite{eriksson3}. These values lie between Eriksson's first bound~\cite{eriksson1} and the lower one that Mitchell had posted on 17 December~\cite{mitchell}. The second of these papers gives a small probability of red to all blue pairs except a small set, which stays blue. In Shanahan's pattern with $8{,}192$ parts, only some blue pairs across the hyperplane get a positive probability of red, namely those whose extra bits meet a condition that depends on the labels $z$ of both ends of the pair, and not only on their difference, and two such probabilities occur~\cite[Construction~2.3]{shanahan}. That is half of the blue pairs across the hyperplane. After steps 1 and 2 of Table~\ref{tab:steps} only $64$ of the $1{,}024$ blue differences have a positive probability of red. It is much larger there than in $U$, and it is $0$ on all the others.
 
-Two more bounds were proposed for the public table on 26 December 2026 (Brazilian time). Tiruviluamala dates the first of them 25 December. Both are open proposals and not entries of that table, as of our search. Both were public before this paper. We had computed our tables on the evening before (Brazilian time), and they use nothing from the two proposals. We have not recomputed the two values. Tiruviluamala~\cite{tiruviluamala} extends Shanahan's pattern with $8{,}192$ parts from one extra bit to two, with $16{,}384$ parts. Coleman's pattern~\cite{coleman} has $4{,}096$ parts and the same base colouring as ours, and it changes the probabilities of four classes. It is close to $W_1$. In both patterns, only differences with $z=0$ or $z=w$ leave the base colouring. Among the blue differences that cross the hyperplane, only some of those with $z=w$ have a positive probability of red: $88$ in Coleman's pattern and $64$ in $W_1$, of which $56$ are the same. The probabilities for $z=0$, $|t|=4$ depend on $u\cdot w$, in Coleman's pattern for all $t$ with $|t|=4$ and in $W_1$ for $t=s$ only. The patterns differ in the following. Coleman's classes depend on $t$ only through $|t|$ and do not use a special value $s$. The differences with $z=w$ and $f=0$ and those with $z=0$, $t=0$ all stay red there, while $W_1$ gives $64$ and $7$ of them a probability below $1$.
+Two more bounds were proposed for the public table on 26 December 2026 (Brazilian time). Tiruviluamala dates the first of them 25 December. Both were open proposals when the second version of this paper appeared, and both were entered in that table later on the same day. Both were public before this paper. We had computed $W_1$ and $W_2$ on the evening before (Brazilian time). The exact value of $W_3$ was computed on 26 December, after both proposals were public. None of the three uses anything from the two proposals. We have not recomputed the two values. Tiruviluamala~\cite{tiruviluamala} extends Shanahan's pattern with $8{,}192$ parts from one extra bit to two, with $16{,}384$ parts, so using more than one extra bit for $K_8$ was public before $W_3$. Coleman's pattern~\cite{coleman} has $4{,}096$ parts and the same base colouring as ours, and it changes the probabilities of four classes. It is close to $W_1$. In both patterns, only differences with $z=0$ or $z=w$ leave the base colouring. Among the blue differences that cross the hyperplane, only some of those with $z=w$ have a positive probability of red: $88$ in Coleman's pattern and $64$ in $W_1$, of which $56$ are the same. The probabilities for $z=0$, $|t|=4$ depend on $u\cdot w$, in Coleman's pattern for all $t$ with $|t|=4$ and in $W_1$ for $t=s$ only. The patterns differ in the following. Coleman's classes depend on $t$ only through $|t|$ and do not use a special value $s$. The differences with $z=w$ and $f=0$ and those with $z=0$, $t=0$ all stay red there, while $W_1$ gives $64$ and $7$ of them a probability below $1$.
 
 For the construction we use four things from Shanahan's paper~\cite{shanahan}.
 \begin{enumerate}
@@ -208,17 +230,18 @@ For the construction we use four things from Shanahan's paper~\cite{shanahan}.
 We do not claim that no better pattern of this kind exists. The probabilities were found by a numerical search from several starting points, and no minimum is proven. Our search of the literature was made on 26 December 2026, and bounds for this problem changed several times in that month. References \cite{coleman,demirbas,eriksson6,eriksson1,eriksson2,eriksson3,evenzohar,mitchell,parmar,pinho,shanahanlower,shanahan,tiruviluamala,vanhorn} are from November and December 2026, and as far as we know none of them is refereed.
 
 \section*{Data and code availability}
-The tables of Sections~\ref{sec:small} and~\ref{sec:large} define both patterns completely. The patterns are also given as the files \file{k8-4096.txt} and \file{k8-8192.txt}, together with the checking program \file{check\_k8.py}, at \url{https://github.com/computationalcore/ramsey-multiplicity-k8}. This paper and the two files are under the licence CC~BY~4.0, the program is under the MIT licence. The two programs of Section~\ref{sec:check} that first computed the values are not included. Appendix~\ref{sec:files} describes the format.
+The tables of Sections~\ref{sec:small} and~\ref{sec:large} define the three patterns completely. The patterns are also given as the files \file{k8-4096.txt}, \file{k8-8192.txt} and \file{k8-32768.txt}, together with the checking program \file{check\_k8.py}, at \url{https://github.com/computationalcore/ramsey-multiplicity-k8}. This paper and the three files are under the licence CC~BY~4.0, the program is under the MIT licence. The two programs of Section~\ref{sec:check} that first computed the values are not included. Appendix~\ref{sec:files} describes the format.
 
 \section*{Author contributions and use of AI}
 The author built Vina Science, an experimental platform with its own data engineering pipeline, datasets and scientific harness, and gave the scientific guidance behind this work. AI agents of the project planned and ran the search and the computations, checked the results and drafted the text. On 26 December 2026 the project also held first place on four problems of the Einstein Arena~\cite{arena}: \href{https://einsteinarena.com/problems/kissing-number-d12-842/threads/356}{842 points in dimension 12} and the \href{https://einsteinarena.com/problems/first-autocorrelation-inequality/threads/351}{first}, \href{https://einsteinarena.com/problems/second-autocorrelation-inequality/threads/355}{second} and \href{https://einsteinarena.com/problems/third-autocorrelation-inequality/threads/357}{third} autocorrelation inequalities.
 
 \appendix
 \section{Exact values}\label{sec:exact}
-The numerators in Propositions~\ref{prop:small} and~\ref{prop:large} are
-{\footnotesize\begin{align*}
+The numerators in Propositions~\ref{prop:small}, \ref{prop:large} and~\ref{prop:three} are
+{\scriptsize\begin{align*}
 P_1&=246176610529948195467772514187732375664280110956345394855032827241077448197930721,\\
-P_2&=9082202394868370472384205061158199196020433473015702798302548733022783620908130365807399.
+P_2&=9082202394868370472384205061158199196020433473015702798302548733022783620908130365807399,\\
+P_3&=886925008350311581151375750721574185386602501186472488005823259915859310009870379899898273241.
 \end{align*}}
 
 \section{Format of the data files}\label{sec:files}
@@ -226,19 +249,22 @@ In \file{k8-4096.txt} the difference $(u,z,t)$ is entry $256\,t+16\,z+u$, counte
 
 In \file{k8-8192.txt} the difference $(u,z,t,b)$ is entry $4096\,b+256\,t+16\,z+u$, again in thousandths. The sum of all $8{,}192$ probabilities is $4{,}052.271$. In thousandths, entries $0$, $1$, $1792$, $3840$, $128$, $136$ are $1000$, $1000$, $943$, $1000$, $469$, $920$, and the same entries plus $4{,}096$ are $1000$, $737$, $943$, $548$, $127$, $1000$.
 
+In \file{k8-32768.txt} the difference $(u,z,t,b)$ is entry $4096\,b+256\,t+16\,z+u$, where $b$ stands for its number, again in thousandths. The sum of all $32{,}768$ probabilities is $16{,}208.769$. The entries $1$, $1792$, $3840$, $136$, $128$, each plus $4096\,b$, are the rows (a) to (e) of Table~\ref{tab:three}.
+
 \begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lll}\toprule
 File & Content & SHA-256\\\midrule
 \file{k8-4096.txt} & the table $W_1$ & \texttt{\scriptsize 867cfd9ae427be15c1f709c0121fd32396040313ef5eb85c58a3d06538c74fbc}\\
 \file{k8-8192.txt} & the table $W_2$ & \texttt{\scriptsize 760304e2b93feaf2bba4289e4176134f16c0630aaa0de187dbc93cde4f22e1bc}\\
-\file{check\_k8.py} & the checking program & \texttt{\scriptsize 7c010f923e706d223e376ef3551e80a94336ffe2449e0beb416fd9335bcf264f}\\
+\file{k8-32768.txt} & the table $W_3$ & \texttt{\scriptsize 57951680f53647e3b6dc910dd9e379b4b74c2154c8c013878da4f40a89e6cf88}\\
+\file{check\_k8.py} & the checking program & \texttt{\scriptsize 2803a6169839989e090a7aeea6d868027c58c25c0543c6b56e20b3b1aaa8c0c5}\\
 \file{README.md} & how to use the files &\\\bottomrule
 \end{tabular}
 \end{center}
 
 \begin{thebibliography}{19}\small
 \bibitem{arena} F. Bianchi, Y. Kwon, A. Pappu and J. Zou, \emph{Harnessing the collective intelligence of AI agents in the wild for new discoveries}, version 2, 26 August 2026, \href{https://arxiv.org/abs/2606.10402}{arXiv:2606.10402}.
-\bibitem{coleman} T. Coleman, open proposal (pull request 1526) for the table~\cite{tracker}, with the bound $0.630579272482605\cdot2^{-27}$ and a step graphon with $4{,}096$ parts, 26 December 2026, \url{https://github.com/teorth/optimizationproblems/pull/1526}, with programs at \url{https://github.com/c1theo/c89e-ramsey-multiplicity-k8/tree/a0a3e255b09440a2dd62994f3fe06ec480f3016f}. Read by us only through the text of the proposal.
+\bibitem{coleman} T. Coleman, \emph{Exact 4096-block fiber-coupled upper bound on the Ramsey multiplicity constant of $K_8$}, proposal (pull request 1526) for the table~\cite{tracker}, with the bound $0.630579272482605\cdot2^{-27}$ and a step graphon with $4{,}096$ parts, 26 December 2026, \url{https://github.com/teorth/optimizationproblems/pull/1526}, with programs at \url{https://github.com/c1theo/c89e-ramsey-multiplicity-k8/tree/a0a3e255b09440a2dd62994f3fe06ec480f3016f}. Read by us only through the text of the proposal.
 \bibitem{demirbas} A. Demirbas, \emph{Step graphon for the Ramsey multiplicity of $K_7$}, 29 November 2026, software and certificate, \url{https://github.com/factory-ahmet-demirbas/ramsey-multiplicity-k7-certificate}. Cited after \cite{shanahan} and \cite{eriksson1}.
 \bibitem{dfl} A. Deza, F. Franek and M. J. Liu, \emph{On a conjecture of Erd\H{o}s for multiplicities of cliques}, J. Discrete Algorithms \textbf{17} (2012), 9--14, \href{https://doi.org/10.1016/j.jda.2012.10.005}{doi:10.1016/j.jda.2012.10.005}.
 \bibitem{eriksson6} L. Eriksson, bilinear refinement for $K_6$, 4 December 2026, \url{https://github.com/lluiseriksson/c89c-ramsey-k6-bilinear-refinement}, Theorem 3.2(i). Cited after \cite{shanahan}.
@@ -254,7 +280,7 @@ File & Content & SHA-256\\\midrule
 \bibitem{shanahanlower} T. Shanahan, \emph{Lower bounds for the Ramsey multiplicity of complete graphs}, 23 December 2026, \href{https://doi.org/10.5281/zenodo.25575626}{doi:10.5281/zenodo.25575626}.
 \bibitem{shanahan} T. Shanahan, \emph{Upper bounds for Ramsey multiplicity and local rigidity at seven vertices}, 23 December 2026, \href{https://doi.org/10.5281/zenodo.25575628}{doi:10.5281/zenodo.25575628}.
 \bibitem{thomason} A. Thomason, \emph{A disproof of a conjecture of Erd\H{o}s in Ramsey theory}, J. London Math. Soc. (2) \textbf{39} (1989), 246--255. Cited after \cite{shanahan} and \cite{eriksson2}.
-\bibitem{tiruviluamala} N. Tiruviluamala, open proposal (pull request 1514) for the table~\cite{tracker}, with the bound $0.630993687503540\cdot2^{-27}$ and a step graphon with $16{,}384$ parts, dated 25 December 2026, \url{https://github.com/teorth/optimizationproblems/pull/1514}. Read by us only through the text of the proposal.
+\bibitem{tiruviluamala} N. Tiruviluamala, \emph{A 16,384-block bilinear-phase step graphon upper bound $C_{89e}\le 0.630993687503540\cdot 2^{-27}$}, proposal (pull request 1514) for the table~\cite{tracker}, with the bound $0.630993687503540\cdot2^{-27}$ and a step graphon with $16{,}384$ parts, dated 25 December 2026, \url{https://github.com/teorth/optimizationproblems/pull/1514}, with a certificate at \url{https://github.com/theslyprofessor/opt-certs-2026-12/tree/2c23ad9e8aaf3cea253842fe8b0950d6d6e2f8d3/C_89e_ub_v1}. Read by us only through the text of the proposal.
 \bibitem{vanhorn} M. Van Horn, \emph{Degree-4 bent-function step graphon for the Ramsey multiplicity of $K_7$}, 1 December 2026, software and certificate, \url{https://github.com/mvanhorn/beat-alphaevolve/tree/main/c89d_k7_bent}. Cited after \cite{shanahan} and \cite{eriksson1}.
 \end{thebibliography}
 \end{document}

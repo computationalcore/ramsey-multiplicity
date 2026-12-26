@@ -2,12 +2,12 @@
 """Exact density of monochromatic K8 for a random colouring given by a table of edge probabilities. Needs Python 3.9 or later and NumPy.
 
   python3 check_k8.py words FILE                  does FILE hold the pattern that the paper defines in its tables?
-  python3 check_k8.py verify FILE P/Q [PROCESSES] does P/Q agree with the exact value modulo two random primes of 29 bits?
+  python3 check_k8.py verify FILE P/Q [PROCESSES] does P/Q agree with the exact value modulo two random primes of 29 or 28 bits?
   python3 check_k8.py decimal FILE [PROCESSES]    the value in floating point, without an error bound
   python3 check_k8.py exact FILE [PROCESSES]      the exact fraction
   python3 check_k8.py test                        small tables against the sum over all ordered 8-tuples of parts, term by term
 FILE can also be a name: U is Shanahan's pattern U (doi 10.5281/zenodo.25575628, Definition 6.1, published value 0.63099477825...), only
-with decimal. MITCHELL is the base colouring of both patterns, without probabilities strictly between 0 and 1 (value 682832997/2^30).
+with decimal. MITCHELL is the base colouring of the three patterns, without probabilities strictly between 0 and 1 (value 682832997/2^30).
 
 Format. The first line holds 8, s, n and then n times the number 2. The second line holds N = 2^n integers W[0..N-1] between 0 and s.
 There are N parts of equal size, numbered 0 to N-1. A vertex in part x and a vertex in part y are joined by a red edge with probability
@@ -20,9 +20,9 @@ probability that all 28 edges have the same colour:
 Method. By translation one vertex is in part 0. Linear maps of the labels that preserve the table are found by a search in the table, and
 every map that is used is checked on all N entries. With these maps, equal cases for the vertices 2 to 5 are counted once with their number.
 A symmetry that the search misses costs time and never changes the value. The last three vertices are summed with matrix products.
-The exact modes use integers modulo primes below 2^29. Every matrix product in floating point stays below 2^53 and is exact, and the
-integer products of the last step stay below 2^62. A table that is too large for this is refused. "exact" takes so many primes that their
-product is larger than any possible sum (13 for the two patterns of the paper), combines them by the Chinese remainder theorem, and uses one
+The exact modes use integers modulo primes below 2^29, or below 2^28 for a table as large as k8-32768.txt. Every matrix product in floating
+point stays below 2^53 and is exact, and the integer products of the last step stay below 2^62. A table that is too large for this is refused. "exact" takes so many primes that their
+product is larger than any possible sum (13 for the patterns with 4,096 and 8,192 parts), combines them by the Chinese remainder theorem, and uses one
 more prime as a check."""
 import os
 for _v in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -41,24 +41,28 @@ SEARCH = 5e6                                                          # cost of 
 def bits(x):
     return bin(x).count("1")
 
+THREE = {"a": (1000, 1000, 0, 1000, 943, 1000, 1000, 1000), "b": (886, 1000, 1000, 886, 886, 1000, 1000, 886),
+         "c": (1000, 1000, 0, 732, 717, 1000, 1000, 732), "d": (958, 846, 1000, 1000, 958, 1000, 1000, 914),
+         "e": (502, 690, 64, 0, 502, 32, 64, 531)}                    # classes (a) to (e) of the paper, by the number of its three bits
+
 def described(n):
-    """the table with 2^n parts, n = 12 or 13, from the tables of the paper, in thousandths"""
+    """the table with 2^n parts, n = 12, 13 or 15, from the tables of the paper, in thousandths"""
     table = []
     for i in range(2 ** n):
-        u, z, t, c = i & 15, i >> 4 & 15, i >> 8 & 15, i >> 12       # the difference (u,z,t,b) of the paper, c is its bit b
+        u, z, t, c = i & 15, i >> 4 & 15, i >> 8 & 15, i >> 12       # the difference (u,z,t,b) of the paper, c is the number of b
         ones = bits(t) + bits(t) % 2                                  # |t|, the fifth bit makes it even
         f = (bits(u & z) + (ones == 2) + 1) % 2
         uw = u >> 3 & 1                                               # u.w for w = (0,0,0,1)
         common = bits(t & 15) % 2                                     # t.s for s = 11110
-        pick = lambda one, equal, different: one if n == 12 else (equal if c == 0 else different)
+        pick = lambda name, one, equal, different: one if n == 12 else THREE[name][c] if n == 15 else (equal if c == 0 else different)
         if z == 0 and t == 0:
-            r = 1000 if u == 0 or uw else pick(872, 1000, 737)
+            r = 1000 if u == 0 or uw else pick("a", 872, 1000, 737)
         elif z == 0:
             if ones == 2: r = 0
-            elif t != 15: r = pick(943, 943, 943)
-            else: r = 1000 if uw else pick(776, 1000, 548)
+            elif t != 15: r = pick("b", 943, 943, 943)
+            else: r = 1000 if uw else pick("c", 776, 1000, 548)
         elif z == 8 and common == 0:
-            r = pick(296, 469, 127) if f else pick(962, 920, 1000)
+            r = pick("e", 296, 469, 127) if f else pick("d", 962, 920, 1000)
         else:
             r = 0 if f else 1000
         table.append(r)
@@ -247,6 +251,12 @@ def colour(w, s, primes, pool, say):
     say("  all %d cases done, %.0f s" % (len(five), time.time() - t0))
     return total
 
+def below(w, s):
+    """the primes are below this power of 2, so that every matrix product stays below 2^53"""
+    for bits in (29, 28):
+        if len(w) * 2 ** bits * s < 2 ** 53: return 2 ** bits
+    raise SystemExit("the numbers of this table are too large for the exact modes, use decimal")
+
 def both(w, s, primes, processes, say=lambda t: print(t, flush=True)):
     if any(p is not None and (len(w) * p * s >= 2 ** 53 or len(w) * 2 ** 44 >= 2 ** 62) for p in primes):
         raise SystemExit("the numbers of this table are too large for the exact modes, use decimal")
@@ -257,7 +267,7 @@ def both(w, s, primes, processes, say=lambda t: print(t, flush=True)):
 
 def exact(w, s, processes, **more):
     N = len(w); bound = N ** 7 * s ** EDGES                           # neither colour can be larger
-    primes = []; product = 1; p = 2 ** 29 - 1
+    primes = []; product = 1; p = below(w, s) - 1
     while product <= bound or len(primes) < 2:
         if is_prime(p): primes.append(p); product *= p
         p -= 2
@@ -273,7 +283,7 @@ def exact(w, s, processes, **more):
 def verify(w, s, claimed, processes):
     chosen = []
     while len(chosen) < 2:
-        p = random.SystemRandom().randrange(2 ** 28 + 1, 2 ** 29, 2)
+        p = random.SystemRandom().randrange(below(w, s) // 2 + 1, below(w, s), 2)
         if is_prime(p) and p not in chosen and claimed.denominator % p and s % p: chosen.append(p)
     first, second = both(w, s, chosen, processes); good = True
     for a, b, p in zip(first, second, chosen):
@@ -315,7 +325,7 @@ def main():
     t0 = time.time(); w, s = load(a[1])
     print("%s: %d parts, probabilities in %dths" % (os.path.basename(a[1]), len(w), s), flush=True)
     if a[0] == "words":
-        wrong = sum(x != y for x, y in zip(w, described(len(w).bit_length() - 1))) if len(w) in (4096, 8192) and s == 1000 else len(w)
+        wrong = sum(x != y for x, y in zip(w, described(len(w).bit_length() - 1))) if len(w) in (4096, 8192, 32768) and s == 1000 else len(w)
         print("entries that differ from the tables of the paper: %d of %d" % (wrong, len(w))); return wrong > 0
     if a[0] == "decimal":
         r, b = both(w, s, [None], processes); print("value %.15f" % ((r[0] + b[0]) * FACTOR / float(len(w)) ** 7))
