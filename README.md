@@ -26,9 +26,18 @@ A value v means the bound c8 <= v * 2^-27. The values are rounded up. The paper 
 You need Python 3.9 or later and NumPy.
 
 ```sh
-python3 check_k8.py words k8-8192.txt     # is the file the pattern defined in the paper? seconds
+python3 check_k8.py words k8-4096.txt     # is the file the pattern defined in the paper? seconds
+python3 check_k8.py words k8-8192.txt     # the same for the larger pattern
 python3 check_k8.py test                  # small tables against the definition, seconds
 python3 check_k8.py exact k8-4096.txt     # exact value of the smaller pattern, about 5 minutes on 8 cores (estimate)
+```
+
+Both `words` commands should report 0 entries that differ. Run them first: a table and the same table with the two colours exchanged have the same value, so the value alone does not check the file.
+
+The exact value of the smaller pattern (Proposition 3) should be
+
+```
+246176610529948195467772514187732375664280110956345394855032827241077448197930721/390625000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
 Compare the fraction of Proposition 4 with the exact value of the larger pattern modulo two random primes, about 45 minutes on 8 cores (estimate):
@@ -46,6 +55,10 @@ The first line holds the clique size 8, the common denominator 1000, the number 
 There are 2^n parts of equal size, numbered from 0. A vertex in part x and a vertex in part y are joined by a red edge with probability W[x^y]/1000 and by a blue edge otherwise, also when x = y. Here x^y is the bitwise sum modulo 2.
 
 In the notation of the paper, the difference (u, z, t) is entry 256 t + 16 z + u, and (u, z, t, b) is entry 4096 b + 256 t + 16 z + u. The first bit of u and of z is the lowest bit of its number. The number of t is made from its first four bits in the same way.
+
+## Versions
+
+Second version, 26 December 2026: corrected credits and descriptions of earlier work in Sections 1, 5, 6 and 7 of the paper, and two more checks in this file. The bounds, the tables and the program are unchanged.
 
 ## Licence
 
