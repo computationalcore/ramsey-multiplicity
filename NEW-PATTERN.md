@@ -1,6 +1,6 @@
-# A lower value, 27 December 2026
+# A lower value, 28 December 2026
 
-    c8 <= 0.612587195867 * 2^-27
+    c8 <= 0.612580807024 * 2^-27
 
 This pattern is newer than version 1.2 of the paper and is not in the paper yet. The table is [k8-4096-b.txt](k8-4096-b.txt). It is a preprint result, not peer reviewed, and nobody outside the project has checked it.
 
@@ -18,15 +18,15 @@ where the dot counts the common 1 bits. The connection is red if f = 0 and blue 
 
 | z | which pairs with f = 0 | chance of red |
 |---|---|---|
-| 1 | those with u . 12 = 0 | 0.9810 |
-| 4 | all | 0.9923 |
-| 6 | all | 0.9794 |
-| 7 | all | 0.9726 |
-| 8 | those with u . 11 = 0 | 0.9450 |
-| 9 | all | 0.9948 |
-| 10 | all | 0.9729 |
-| 11 | all | 0.9963 |
-| 12 | those with u . 1 = 1 | 0.9357 |
+| 1 | those with u . 12 = 0 | 0.9838 |
+| 4 | all | 0.9926 |
+| 6 | all | 0.9796 |
+| 7 | all | 0.9725 |
+| 8 | those with u . 11 = 0 | 0.9416 |
+| 9 | all | 0.9961 |
+| 10 | all | 0.9739 |
+| 11 | those with u . 8 = 1 | 0.9821 |
+| 12 | those with u . 1 = 1 | 0.9374 |
 
 Without these chances, with only full red and full blue, the value is 21107420271/34359738368 = 0.6143067809...
 
@@ -37,7 +37,7 @@ The form of f comes from [King](https://github.com/kingworks-dev/ramsey-multipli
 ## The exact value
 
 ```
-263104197219666448905173366215553269449087963630733654817597214479757498312234364654600723881154066125133/429496729600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+5262029064649466513034609002734416846935043198087199178187948064677367214473206124020032428617139472087/8589934592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 ```
 
 Two programs of this project give this value. One computed the fraction, the other one a decimal number that agrees with it to 12 digits. They are not included here. The program `check_k8.py` in this repository gives the same decimal number:
