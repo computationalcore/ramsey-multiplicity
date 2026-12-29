@@ -1,8 +1,8 @@
-# A lower value, 28 December 2026
+# A lower value for eight points, December 28, 2026
 
     c8 <= 0.612580807024 * 2^-27
 
-This pattern is newer than version 1.2 of the paper and is not in the paper yet. The table is [k8-4096-b.txt](k8-4096-b.txt). It is a preprint result, not peer reviewed, and nobody outside the project has checked it.
+This pattern is newer than version 1.2 of the paper and is not in the paper yet. The table is [k8-4096-b.txt](k8-4096-b.txt). It is not peer reviewed, and nobody outside the project has checked it.
 
 ## The pattern
 
@@ -32,7 +32,7 @@ Without these chances, with only full red and full blue, the value is 2110742027
 
 ## Where it comes from
 
-The form of f comes from [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, published on 27 December 2026 with the values 0.6204308291 and, with chances, 0.6177881728. New here are the swaps p, the function h and the chances.
+The form of f comes from [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, published on December 27, 2026 with the values 0.6204308291 and, with chances, 0.6177881728. New here are the swaps p, the function h and the chances.
 
 ## The exact value
 

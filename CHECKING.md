@@ -12,7 +12,7 @@ python check_k8.py words k8-8192.txt
 python check_k8.py words k8-32768.txt
 ```
 
-The three `words` commands should report 0 entries that differ. Run them first: a table and the same table with the two colours exchanged have the same value, so the value alone does not check the file.
+The three `words` commands should report 0 entries that differ. Run them first: a table and the same table with the two colors exchanged have the same value, so the value alone does not check the file.
 
 Does the program agree with the definition on small tables? This takes seconds:
 

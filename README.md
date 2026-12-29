@@ -2,7 +2,7 @@
 
 This is a paper with a new upper bound for the Ramsey multiplicity of K8, with its tables and a program that checks them.
 
-Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color. The question is how few such groups there can be.
+Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color. The question is how few such groups there can be. The number c8 is the lowest possible share of them when the number of points grows.
 
     c8 <= 0.630198121848 * 2^-27
 
@@ -29,21 +29,28 @@ Some changes only help together. After our first two changes the result was wors
 
 ## The Record So Far
 
-Lower is better. These are the main steps, times 2^-27 and rounded up.
+Lower is better. These are the main steps up to the paper, times 2^-27 and rounded up. Lower values came later, see [Newer Patterns](#newer-patterns).
 
 | Value | Who | When |
 |---|---|---|
 | 1 | random colors | |
 | 0.835 | Jagger, Šťovíček and Thomason | 1996 |
 | 0.7002 | Deza, Franek and Liu | 2012 |
-| 0.6336918 | Eriksson | 10 December 2026 |
-| 0.6315083 | Mitchell | 17 December 2026 |
-| 0.6309941 | Shanahan | 23 December 2026 |
-| 0.6309937 | Tiruviluamala | 25 December 2026 |
-| 0.6305793 | Coleman | 26 December 2026 |
-| **0.6301982** | **this paper** | 26 December 2026 |
+| 0.6336918 | Eriksson | December 10, 2026 |
+| 0.6315083 | Mitchell | December 17, 2026 |
+| 0.6309941 | Shanahan | December 23, 2026 |
+| 0.6309937 | Tiruviluamala | December 25, 2026 |
+| 0.6305793 | Coleman | December 26, 2026 |
+| **0.6301982** | **this paper** | December 26, 2026 |
 
 The true answer is not known. The best proven lower bound we know, by [Shanahan](https://doi.org/10.5281/zenodo.25575626), is about 1,500 times smaller, so there is a lot of room between the two.
+
+## Newer Patterns
+
+These came after the paper and are not in it yet.
+
+* 8 points: c8 <= 0.612580807024 * 2^-27, in [NEW-PATTERN.md](NEW-PATTERN.md)
+* 9 points: c9 <= 0.593472801178 * 2^-35, in [NINE-POINTS.md](NINE-POINTS.md)
 
 ## Getting Started
 
@@ -53,6 +60,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 * [Python 3.9+](https://www.python.org/downloads)
 * [NumPy](https://numpy.org), installed below from `requirements.txt`
+* For the nine-point program only: a C++17 compiler, see [NINE-POINTS.md](NINE-POINTS.md)
 
 ### Installing
 
@@ -108,8 +116,8 @@ Both take seconds. The checks of the values take from minutes to days. They are 
 
 ## Limitations
 
-- Nobody outside the project has checked the value yet
-- The exact value comes from one program. A second one confirmed it modulo two random primes, on graphics cards. That variant is not included here
+- Nobody outside the project has checked these values yet
+- The exact value in the paper comes from one program. A second one confirmed it modulo two random primes, on graphics cards. That variant is not included here
 
 ## Authors
 Vin Busquet, Vinaverse
@@ -120,7 +128,7 @@ AI agents of Vina Science, a Vinaverse project I direct, ran the search and the 
 
 ## License
 
-The program is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. The paper and the tables are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt).
+The programs are licensed under the MIT License - see the [LICENSE](LICENSE) file for details. The paper and the tables are under [CC BY 4.0](LICENSE-CC-BY-4.0.txt).
 
 ## Contributing
 
