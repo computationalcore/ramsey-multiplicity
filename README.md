@@ -50,7 +50,7 @@ The true answer is not known. The best proven lower bound we know, by [Shanahan]
 These came after the paper and are not in it yet.
 
 * 8 points: c8 <= 0.612580807024 * 2^-27, in [NEW-PATTERN.md](NEW-PATTERN.md)
-* 9 points: c9 <= 0.593472801178 * 2^-35, in [NINE-POINTS.md](NINE-POINTS.md)
+* 9 points: c9 <= 0.591191325706 * 2^-35, in [NINE-POINTS.md](NINE-POINTS.md)
 
 ## Getting Started
 
