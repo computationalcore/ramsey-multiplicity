@@ -2,7 +2,7 @@
 
 ## Commands
 
-Install the project first, as the [README](README.md) says, and start the virtual environment. The last number of a long command is how many processes it uses. Set it to the cores of your computer.
+Install the project first, as the [README](../README.md) says, start the virtual environment and go to the folder `k8`. The last number of a long command is how many processes it uses. Set it to the cores of your computer.
 
 Is a table the one that the paper defines? This takes seconds:
 
@@ -54,4 +54,4 @@ The first line holds the clique size 8, the common denominator 1000, the number 
 
 There are 2^n parts of equal size, numbered from 0. A vertex in part x and a vertex in part y are joined by a red edge with probability W[x^y]/1000 and by a blue edge otherwise, also when x = y. Here x^y is the bitwise sum modulo 2.
 
-In the notation of the paper, the difference (u, z, t) is entry 256 t + 16 z + u, and (u, z, t, b) is entry 4096 b + 256 t + 16 z + u. In the largest table b has three bits and stands for the number b1 + 2 b2 + 4 b3. The first bit of u and of z is the lowest bit of its number. The number of t is made from its first four bits in the same way.
+In the notation of the paper, the difference (u, z, t) is entry 256 t + 16 z + u, and (u, z, t, b) is entry 4,096 b + 256 t + 16 z + u. In the largest table b has three bits and stands for the number b1 + 2 b2 + 4 b3. The first bit of u and of z is the lowest bit of its number. The number of t is made from its first four bits in the same way.

@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+- The repository is now called `ramsey-multiplicity`, because it holds results for 8 and for 9 points. The old address still leads here. Files for 8 points are in `k8`, for 9 points in `k9`, papers in `paper`.
+- For 8 points, two programs that count the exact value of the new pattern, with what they printed.
+- 2026-12-29: a lower value for 9 points, 0.591191325706.
+- 2026-12-28: a lower value for 8 points, 0.612580807024, and a first value for 9 points, 0.593472801178.
+
 ## [1.2](../../releases/tag/v1.2) - 2026-12-26
 
 - A new pattern with 32,768 parts lowers the upper bound from 0.630204388319 to 0.630198121848. The two earlier tables are unchanged. The program now also knows the new table.

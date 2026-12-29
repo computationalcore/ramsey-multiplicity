@@ -4,7 +4,7 @@ Corrections and independent checks are welcome.
 
 ## Report a mistake
 
-[Open an issue](https://github.com/computationalcore/ramsey-multiplicity-k8/issues) and tell which file or line, what you expected and what you got. With a wrong number, please add the command you ran, your Python version and its output.
+[Open an issue](https://github.com/computationalcore/ramsey-multiplicity/issues) and tell which file or line, what you expected and what you got. With a wrong number, please add the command you ran, your Python version and its output.
 
 ## Confirm a result
 
@@ -17,6 +17,7 @@ If you checked a value with your own program, I would like to know, also when it
 3. Run the checks:
 
    ```bash
+   cd k8
    python check_k8.py words k8-4096.txt
    python check_k8.py words k8-8192.txt
    python check_k8.py words k8-32768.txt

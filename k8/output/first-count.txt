@@ -1,0 +1,25 @@
+model name	: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+processors in use by the system: 32 all, 32 for this run
+turbo off: not known
+memory: 122 GB
+g++ (Debian 14.2.0-19) 14.2.0
+controls, primes 12
+   16 points, every z cut: 26472.443555485927959, all 8-tuples 26472.443555485927959 ok
+   16 points, one z cut, chances 0 and 1 beside: 49373.322956105827470, all 8-tuples 49373.322956105827470 ok
+   16 points, any numbers: 4605.601544204603319, all 8-tuples 4605.601544204603319 ok
+   public plain pattern: 5329460241/8589934592, 13 s ok
+   new pattern without probabilities: 21107420271/34359738368, 12 s ok
+   the same with four cuts whose halves have equal numbers: the same fraction, 17 s ok
+new-pattern from ../k8-4096-b.txt over 10000
+  z  1 forms [12] | 0:9838 1:10000
+  z  4 forms [13] | 0:0 1:9926
+  z  6 forms [10] | 0:0 1:9796
+  z  7 forms [8] | 0:0 1:9725
+  z  8 forms [7, 11] | 00:9416 01:10000 10:0 11:0
+  z  9 forms [12] | 0:0 1:9961
+  z 10 forms [6] | 0:9739 1:0
+  z 11 forms [5, 8] | 00:10000 01:9821 10:0 11:0
+  z 12 forms [1, 8] | 00:10000 01:0 10:0 11:9374
+EXACT 0.612580807023853 = 5262029064649466513034609002734416846935043198087199178187948064677367214473206124020032428617139472087/8589934592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  782447072 lists, 50 s
+time 92 s, processor time about 728 s, largest memory of all processes together 96 MB, of one process 89 MB, processes at once 2

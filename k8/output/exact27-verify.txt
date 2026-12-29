@@ -1,0 +1,7 @@
+  863262 cases of five points found, 431 s
+  all 863262 cases done, 541 s
+  9536516 cases of five points found, 1769 s
+  all 9536516 cases done, 10032 s
+  modulo 93473033: agrees
+  modulo 121144603: agrees
+the fraction agrees modulo both primes

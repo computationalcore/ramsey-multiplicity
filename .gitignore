@@ -2,3 +2,11 @@ __pycache__/
 *.py[cod]
 venv/
 .DS_Store
+whole
+*.value
+check_k9
+k8/second-count/count
+k8/second-count/table.txt
+k8/second-count/remainders.txt
+k8/second-count/result.txt
+k8/second-count/tenth.txt

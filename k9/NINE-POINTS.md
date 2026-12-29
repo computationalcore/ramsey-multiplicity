@@ -2,9 +2,9 @@
 
     c9 <= 0.591191325706 * 2^-35
 
-The [README](README.md) explains the question for groups of 8 points. Here it is for groups of 9: how few of them can have all their connections in one color? The number c9 is the lowest possible share of such groups when the number of points grows. With random colors, the share of these groups is 2^-35. This pattern has about 41% fewer.
+The [README](../README.md) explains the question for groups of 8 points. Here it is for groups of 9: how few of them can have all their connections in one color? The number c9 is the lowest possible share of such groups when the number of points grows. With random colors, the share of these groups is 2^-35. This pattern has about 41% fewer.
 
-The value is lower than every published value we found on December 29, 2026. It is not in a paper yet, not peer reviewed, and nobody outside the project has checked it.
+The value is lower than every published value we found on December 29, 2026. It is not peer reviewed, and nobody outside the project has checked it.
 
 | Value | Who | When |
 |---|---|---|
@@ -41,6 +41,7 @@ The program needs a C++17 compiler on a 64-bit computer and nothing else. It was
 **Build it**
 
 ```bash
+cd k9
 g++ -O3 -march=native -std=c++17 -pthread check_k9.cpp -o check_k9
 ```
 
@@ -71,7 +72,7 @@ value = 1326029352481 / 2^41 (times 2^-35)
 ```console
 $ ./check_k9 count pattern-k9.txt
 The shears keep every color for L = 5.
-13049105476 lists of z, their weights add up to 2^56, 178 s
+13049105476 lists of z, their weights add up to 2^56, 69 s
 value = 5200173894829 / 2^43 (times 2^-35)
       <= 0.591191325706 (rounded up)
 ```
