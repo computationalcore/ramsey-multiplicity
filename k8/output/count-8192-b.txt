@@ -1,0 +1,18 @@
+AMD RYZEN AI MAX+ 395, memory: 122 GB, 8 threads
+11 of 4160 parts, 62 s
+25 of 4160 parts, 126 s
+44 of 4160 parts, 190 s
+63 of 4160 parts, 253 s
+89 of 4160 parts, 316 s
+122 of 4160 parts, 377 s
+165 of 4160 parts, 438 s
+261 of 4160 parts, 499 s
+352 of 4160 parts, 559 s
+460 of 4160 parts, 619 s
+632 of 4160 parts, 680 s
+969 of 4160 parts, 741 s
+1379 of 4160 parts, 801 s
+2703 of 4160 parts, 861 s
+value 0.612540928502444 * 2^-27, 36911978172 branches, 872 s
+modulo 2^61 - 1: 1339805482960154503
+the fraction agrees

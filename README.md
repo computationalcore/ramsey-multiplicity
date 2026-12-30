@@ -4,16 +4,16 @@ These are upper bounds for the Ramsey multiplicity of K8 and K9, with their patt
 
 Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color, and so will some groups of 9. The question is how few such groups there can be. The numbers c8 and c9 are the lowest possible shares of them when the number of points grows.
 
-    8 points: c8 <= 0.612580807024 * 2^-27
+    8 points: c8 <= 0.612540928503 * 2^-27
     9 points: c9 <= 0.591191325706 * 2^-35
 
 With random colors, the shares are 2^-27 and 2^-35. The colorings here have about 39% fewer groups of 8 and about 41% fewer groups of 9.
 
-For 8 points King, an AI system, has a [lower value](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent) since December 29, 2026: 0.612541344340 * 2^-27. It builds on the pattern here.
+The value for 8 points stands on a [table by King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, which builds on our pattern of December 28. We changed how its random connections are made. That lowers it by 0.00007%.
 
 Nothing here is peer reviewed.
 
-* 8 points: [the pattern](k8/NEW-PATTERN.md) and [how to check it](k8/CHECKING.md)
+* 8 points: [the newest value and how to check it](k8/EXTRA-BIT.md), and [our pattern](k8/NEW-PATTERN.md) with [its checks](k8/CHECKING.md)
 * 9 points: [the pattern and how to check it](k9/NINE-POINTS.md), and [why the count is right](k9/WHY.md)
 * First paper, 8 points, with the older value 0.630198121848: [version 1.2](paper/ramsey-multiplicity-k8.pdf), with a [permanent record](https://doi.org/10.5281/zenodo.25667267)
 
@@ -23,7 +23,7 @@ Nothing here is peer reviewed.
 |---|---|
 | ![](assets/pattern-k8.png) | ![](assets/pattern-k9.png) |
 
-Every point gets a label with two numbers, u and z. The color of a connection depends only on the difference between the two labels. Each small square is one difference, with u from left to right and z from top to bottom. Dark red is always red, light blue is always blue. The yellow squares are red with a chance between 0.9374 and 0.9961.
+Every point gets a label with two numbers, u and z. The color of a connection depends only on the difference between the two labels. Each small square is one difference, with u from left to right and z from top to bottom. Dark red is always red, light blue is always blue. The yellow squares are red with a chance between 0.9374 and 0.9961. The picture for 8 points shows our pattern of December 28.
 
 Only the first rows are special. Below them, both pictures follow one simple rule.
 
@@ -43,8 +43,9 @@ Lower is better. These are the main steps for 8 points, times 2^-27 and rounded 
 | 0.6305793 | Coleman | December 26, 2026 |
 | 0.6301982 | our first paper | December 26, 2026 |
 | 0.6177882 | King | December 27, 2026 |
-| **0.6125809** | **the new pattern** | December 28, 2026 |
-| 0.6125414 | King, from the new pattern with three more mixed groups | December 29, 2026 |
+| 0.6125809 | our second pattern | December 28, 2026 |
+| 0.6125414 | King, from our second pattern with three more mixed groups | December 29, 2026 |
+| **0.6125410** | **King's table with one extra bit** | December 29, 2026 |
 
 The true answer is not known. The best proven lower bound we know, by [Shanahan](https://doi.org/10.5281/zenodo.25575626), is about 1,500 times smaller, so there is a lot of room between the two.
 
@@ -56,7 +57,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 * [Python 3.9+](https://www.python.org/downloads)
 * [NumPy](https://numpy.org), installed below from `requirements.txt`
-* For some of the exact counts only: a C++17 compiler such as g++, see [8 points](k8/NEW-PATTERN.md) and [9 points](k9/NINE-POINTS.md)
+* For some of the exact counts only: a C++17 compiler such as g++, see [8 points](k8/EXTRA-BIT.md) and [9 points](k9/NINE-POINTS.md)
 
 ### Installing
 
@@ -133,7 +134,7 @@ For details, check out [CONTRIBUTING.md](CONTRIBUTING.md).
 For details, check out [CHANGELOG.md](CHANGELOG.md).
 
 ## Acknowledgments
-* [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, for the form of the newer patterns
+* [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, for the form of the newer patterns and for the table under the newest value
 * [Thomas Shanahan](https://doi.org/10.5281/zenodo.25575628), for the pattern our first search started from
 * [Will Mitchell](https://doi.org/10.5281/zenodo.25615604), for the base coloring
 * [Optimization problems](https://github.com/teorth/optimizationproblems), the public table of Terence Tao

@@ -4,7 +4,7 @@
 
 This pattern is newer than version 1.2 of the first paper. The table is [k8-4096-b.txt](k8-4096-b.txt). It is not peer reviewed, and nobody outside the project has checked it.
 
-Since December 29, 2026, there is a [lower value](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), 0.612541344340 * 2^-27. King, an AI system, kept this pattern, mixed the colors in three more groups at z = 0 and tuned all the chances again.
+Since December 29, 2026, there is a [lower value](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), 0.612541344340 * 2^-27. King, an AI system, kept this pattern, mixed the colors in three more groups at z = 0 and tuned all the chances again. On the same day we made it [slightly lower](EXTRA-BIT.md) with one extra bit.
 
 ## The pattern
 
@@ -94,7 +94,7 @@ the fraction agrees modulo both primes
 
 It took 2.9 hours with 16 processes on the Intel machine, about 8218 MB of memory for each process. The exact count with this checker (`exact`) would take more than a day, and we stopped it before it had a value.
 
-**A quick look without the exact fraction.** The program `check_k8.py` in this repository gives the same decimal number:
+**The decimal number without the exact fraction.** The program `check_k8.py` in this repository gives the same decimal number. It took 2.4 hours with 8 processes:
 
 ```bash
 python check_k8.py decimal k8-4096-b.txt
