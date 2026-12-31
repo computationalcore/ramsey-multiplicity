@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- 2026-12-31: a slightly lower value for 8 points, 0.612537775923: King's pattern of December 30 with more digits in its chances.
 - 2026-12-31: draft 0.1 of a new paper on 9 and 8 points, with proofs that the counts are right.
 - 2026-12-31: a second program counts the exact value of our newest pattern for 8 points, 0.612540928503, and gets the same fraction.
 - The repository is now called `ramsey-multiplicity`, because it holds results for 8 and for 9 points. The old address still leads here. Files for 8 points are in `k8`, for 9 points in `k9`, papers in `paper`.

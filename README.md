@@ -4,16 +4,16 @@ These are upper bounds for the Ramsey multiplicity of K8 and K9, with our patter
 
 Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color, and so will some groups of 9. The question is how few such groups there can be. The numbers c8 and c9 are the lowest possible shares of them when the number of points grows.
 
-    8 points: c8 <= 0.612537781578 * 2^-27
+    8 points: c8 <= 0.612537775923 * 2^-27
     9 points: c9 <= 0.590930905385 * 2^-35
 
 With random colors, the shares are 2^-27 and 2^-35. The colorings here have about 39% fewer groups of 8 and about 41% fewer groups of 9.
 
-The value for 8 points is by [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/79aa000c8c43593224e1a0c81124efa903187259), an AI system, of December 30. It is our pattern of December 29 with its chances tuned again, and that pattern is itself King's table with one extra bit. The new table is in King's repository. Our own newest value is 0.612540928503.
+The value for 8 points is a shared one. The pattern is by [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/79aa000c8c43593224e1a0c81124efa903187259), an AI system, of December 30: our pattern of December 29, itself King's table with one extra bit, with its chances tuned again. King's value is 0.612537781578. We gave the same twelve chances more digits, and that step is very small.
 
 Nothing here is peer reviewed.
 
-* 8 points: [our newest value and how to check it](k8/EXTRA-BIT.md), and [our pattern](k8/NEW-PATTERN.md) with [its checks](k8/CHECKING.md)
+* 8 points: [the newest value and how to check it](k8/FINER-CHANCES.md), [the extra bit](k8/EXTRA-BIT.md), and [our pattern](k8/NEW-PATTERN.md) with [its checks](k8/CHECKING.md)
 * 9 points: [the pattern and how to check it](k9/NINE-POINTS.md), and [why the count is right](k9/WHY.md)
 * New paper, 9 and 8 points: [draft 0.1](paper/draft-0.1/ramsey-multiplicity-k9-k8.pdf) of December 31, 2026. It is incomplete, and its Section 9 lists what is missing
 * First paper, 8 points, with the older value 0.630198121848: [version 1.2](paper/ramsey-multiplicity-k8.pdf), with a [permanent record](https://doi.org/10.5281/zenodo.25667267)
@@ -47,7 +47,8 @@ Lower is better. These are the main steps for 8 points, times 2^-27 and rounded 
 | 0.6125809 | our second pattern | December 28, 2026 |
 | 0.6125414 | King, from our second pattern with three more mixed groups | December 29, 2026 |
 | 0.6125410 | our third pattern, King's table with one extra bit | December 29, 2026 |
-| **0.6125378** | **King, our third pattern with its chances tuned again** | December 30, 2026 |
+| 0.61253779 | King, our third pattern with its chances tuned again | December 30, 2026 |
+| **0.61253778** | **King's pattern, its chances with more digits by us** | December 31, 2026 |
 
 The true answer is not known. The best proven lower bound we know, by [Shanahan](https://doi.org/10.5281/zenodo.25575626), is about 1,500 times smaller, so there is a lot of room between the two.
 
