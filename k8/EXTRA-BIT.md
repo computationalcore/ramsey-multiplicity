@@ -46,14 +46,15 @@ The exact value, in units of 2^-27, is 0.6125409285024... or
 34482988716909349449882160689796671541157775432965232739726787/56294995342131200000000000000000000000000000000000000000000000
 ```
 
-One program in the folder [extra-bit](extra-bit) computes it, and a second one confirms it modulo a prime. The first is King's program with an addition of ours, the second is our own. We ran both, so a check by somebody else is still worth a lot.
+Two programs in the folder [extra-bit](extra-bit) compute it, and they share no code. The first, `exact.cpp`, is King's program with an addition of ours. The second, `count8.cpp`, is our own. Both give this fraction. We ran both, so a check by somebody else is still worth a lot.
 
 | Program | How it counts | Threads | Time | Memory |
 |---|---|---|---|---|
 | `exact.cpp` | from King's table, and adds the change by the extra bit. It gives the exact fraction | 10 | 32 minutes | not measured |
 | `count.cpp` | from the finished table with 8,192 parts alone, and shares no code with `exact.cpp`. It checks the fraction modulo the prime 2^61 - 1 | 8 | 15 minutes | 10 MB |
+| `count8.cpp` | like `count.cpp`, but modulo eight primes, so it gives the exact fraction | 6 | 59 minutes | not measured |
 
-Both ran on an AMD Ryzen AI Max+ 395 with 122 GB of memory. What they printed is in the folder [output](output). They need g++ and a processor that knows 128-bit integers in C++, such as x86-64 or ARM64.
+The first two ran on an AMD Ryzen AI Max+ 395 with 122 GB of memory, the third on an AMD Ryzen 5 5600X with 62 GB, beside other programs. What they printed is in the folder [output](output). They need g++ and a processor that knows 128-bit integers in C++, such as x86-64 or ARM64.
 
 **Get the exact fraction.** The 10 is the number of threads, the 8 the number of primes:
 
@@ -79,6 +80,19 @@ the fraction agrees
 ```
 
 This is a check modulo one prime of 19 digits, and not a second fraction.
+
+**Get the exact fraction a second time.** The 6 is the number of threads:
+
+```console
+$ g++ -O3 -march=native -std=c++17 -pthread count8.cpp -o count8
+$ ./count8 ../k8-8192-b.txt 6 > rests8.txt
+$ python join8.py rests8.txt 34482988716909349449882160689796671541157775432965232739726787 56294995342131200000000000000000000000000000000000000000000000
+34482988716909349449882160689796671541157775432965232739726787/56294995342131200000000000000000000000000000000000000000000000
+value 0.6125409285024359
+equal
+```
+
+`count8` also counted our pattern of December 28, in 20 minutes. Its fraction is known from [another program](second-count/METHOD.md) that counts in a different way. The two agree modulo all eight primes, and that is enough to make them equal. The output is in [count8-4096-b.txt](output/count8-4096-b.txt).
 
 ## Limits
 
