@@ -5,17 +5,17 @@ These are upper bounds for the Ramsey multiplicity of K8 and K9, with our patter
 Color every connection between many points red or blue. Some groups of 8 points will always have all their connections in one color, and so will some groups of 9. The question is how few such groups there can be. The numbers c8 and c9 are the lowest possible shares of them when the number of points grows.
 
     8 points: c8 <= 0.612537775923 * 2^-27
-    9 points: c9 <= 0.590930905385 * 2^-35
+    9 points: c9 <= 0.590860840223 * 2^-35
 
 With random colors, the shares are 2^-27 and 2^-35. The colorings here have about 39% fewer groups of 8 and about 41% fewer groups of 9.
 
-The value for 8 points is a shared one. The pattern is by [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/79aa000c8c43593224e1a0c81124efa903187259), an AI system, of December 30: our pattern of December 29, itself King's table with one extra bit, with its chances tuned again. King's value is 0.612537781578. We gave the same twelve chances more digits, and that step is very small.
+The value for 8 points is a shared one. The pattern is by [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/79aa000c8c43593224e1a0c81124efa903187259), an AI system, of December 30: our pattern of December 29, itself King's table with one extra bit, with its chances tuned again. King's value is 0.612537781578. We gave the same twelve chances more digits, and that step is very small. The value for 9 points is our pattern of December 30 with five more chances, in groups as King uses them for 8 points.
 
 Nothing here is peer reviewed.
 
 * 8 points: [the newest value and how to check it](k8/FINER-CHANCES.md), [the extra bit](k8/EXTRA-BIT.md), and [our pattern](k8/NEW-PATTERN.md) with [its checks](k8/CHECKING.md)
-* 9 points: [the pattern and how to check it](k9/NINE-POINTS.md), and [why the count is right](k9/WHY.md)
-* New paper, 9 and 8 points: [draft 0.1](paper/draft-0.1/ramsey-multiplicity-k9-k8.pdf) of December 31, 2026. It is incomplete, and its Section 9 lists what is missing
+* 9 points: [the pattern and how to check it](k9/NINE-POINTS.md), and why the count is right: [the older part](k9/WHY.md) and [the new part](k9/WHY-FIRST.md)
+* New paper, 9 and 8 points: [draft 0.1](paper/draft-0.1/ramsey-multiplicity-k9-k8.pdf) of December 31, 2026. It is incomplete, its Section 9 lists what is missing, and it does not have the two newest values yet
 * First paper, 8 points, with the older value 0.630198121848: [version 1.2](paper/ramsey-multiplicity-k8.pdf), with a [permanent record](https://doi.org/10.5281/zenodo.25667267)
 
 ## The Patterns
@@ -24,7 +24,7 @@ Nothing here is peer reviewed.
 |---|---|
 | ![](assets/pattern-k8.png) | ![](assets/pattern-k9.png) |
 
-Every point gets a label with two numbers, u and z. The color of a connection depends only on the difference between the two labels. Each small square is one difference, with u from left to right and z from top to bottom. Dark red is red, light blue is blue. The yellow squares are red with a chance between 0.9374 and 0.9961. The picture for 8 points shows our pattern of December 28. In the pattern for 9 points, the red squares from row 32 on are red only with the chance 0.99934, which the picture does not show.
+Every point gets a label with two numbers, u and z. The color of a connection depends only on the difference between the two labels. Each small square is one difference, with u from left to right and z from top to bottom. Dark red is red, light blue is blue. The yellow squares are red with a chance between 0.9374 and 0.9961. The picture for 8 points shows our pattern of December 28. In the pattern for 9 points, the red squares from row 32 on are red only with the chance 0.99934, which the picture does not show. The newest value for 9 points also has five chances in the first row, and 0.99966 in place of 0.99934. The picture does not show them either.
 
 Only the first rows are special. Below them, both pictures follow one simple rule.
 

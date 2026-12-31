@@ -1,6 +1,6 @@
 # Why the nine-point count is right
 
-This page belongs to [NINE-POINTS.md](NINE-POINTS.md) and the program [check_k9.cpp](check_k9.cpp).
+This page belongs to [NINE-POINTS.md](NINE-POINTS.md) and the program [check_k9.cpp](check_k9.cpp) of December 30, 2026, which counts patterns with one chance for the rows from 32 on. [WHY-FIRST.md](WHY-FIRST.md) continues it for chances in a part of row 0.
 
 All vectors are over F_2, + is XOR, and a.b is the scalar product.
 
