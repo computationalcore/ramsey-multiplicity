@@ -26,42 +26,48 @@
 \newcommand{\F}{\mathbb{F}_2}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\Nplain}{W_9^{\mathrm{plain}}}
-\newcommand{\Nprob}{W_9^{\mathrm{prob}}}
+\newcommand{\None}{W_9^{\mathrm{one}}}
+\newcommand{\Nsix}{W_9^{\mathrm{six}}}
 \newcommand{\Eplain}{W_8^{\mathrm{plain}}}
 \newcommand{\Eprob}{W_8^{\mathrm{prob}}}
 \newcommand{\Eking}{W_8^{\mathrm{King}}}
 \newcommand{\Esplit}{W_8^{\mathrm{split}}}
+\newcommand{\Ekk}{W_8^{\mathrm{KK}}}
+\newcommand{\Edig}{W_8^{\mathrm{digits}}}
 \title{\textbf{Upper bounds for the Ramsey multiplicity\\of $K_9$ and $K_8$}}
-\date{December 31, 2026, draft 0.1}
+\date{January 1, 2027, draft 0.1}
 \begin{document}
 \maketitle
 \begin{abstract}
 \noindent Let $c_t$ be the Ramsey multiplicity constant of $K_t$, that is, the limit as $N\to\infty$ of the minimum density of monochromatic copies of $K_t$ over all two-colorings of the edges of $K_N$. We show that
-\[c_9\le 0.590930905385\cdot 2^{-35}\qquad\text{and}\qquad c_8\le 0.612540928503\cdot 2^{-27},\]
-where the powers of two are the densities in a uniformly random coloring. For $c_9$, the smallest bound by others that we know of is $0.591168372717\cdot 2^{-35}$, by titi208, from an earlier pattern of ours. For $c_8$, King and L.~King have since given the smaller bound $0.612537781578\cdot2^{-27}$. The colorings are blow-ups of Cayley colorings of $\mathbb{F}_2^{2m}$ in which the color of a difference $(u,z)$ is $u\cdot p(z)+h(z)$ for a permutation $p$ of $\mathbb{F}_2^m$ and a Boolean function $h$. This form with a general permutation is taken from King. Some differences then get their color only with a probability. For $K_8$, we split every part of such a coloring by King in two, which adds one bit to the labels. The densities are exact rational numbers, computed by public programs, and the bounds are these numbers rounded up. We prove that the computed sums are the densities.
+\[c_9\le 0.590860840223\cdot 2^{-35}\qquad\text{and}\qquad c_8\le 0.612537775923\cdot 2^{-27},\]
+where the powers of two are the densities in a uniformly random coloring. For $c_9$, the smallest bound by others that we know of is $0.591168372717\cdot 2^{-35}$, by titi208, from an earlier pattern of ours. The bound for $c_8$ is shared: the pattern is that of King and L.~King, who gave $0.612537781578\cdot2^{-27}$, and ours are only further digits of its twelve probabilities. The colorings are blow-ups of Cayley colorings of $\mathbb{F}_2^{2m}$ in which the color of a difference $(u,z)$ is $u\cdot p(z)+h(z)$ for a permutation $p$ of $\mathbb{F}_2^m$ and a Boolean function $h$, a form taken from King. Some differences then get their color only with a probability. For $K_9$ there are six such probabilities, five of them for differences with $z=0$. The densities are exact rational numbers, computed by public programs and rounded up. We prove that the computed sums are the densities. For $K_9$, one program alone gives the exact number. Nobody outside the project has checked either value.
 \end{abstract}
 \noindent{\small\textbf{Keywords:} Ramsey multiplicity, monochromatic cliques, graphons, Cayley colorings, bent functions.\\ \textbf{MSC 2020:} 05D10, 05C55, 05C35.\quad \textbf{Status:} draft, incomplete, not peer reviewed.}
 
 
 \section{Introduction}\label{sec:intro}
-Color every connection between many points red or blue. Whatever the colors are, some sets of nine points will have all their connections in one color, and so will some sets of eight. How few such sets can there be? Coin flips are a natural first guess, and it was once conjectured that nothing does better. That is wrong. One coloring of this paper has about 41\% fewer such sets of nine than coin flips, and another one has about 39\% fewer such sets of eight. Nobody knows how far below that one can go.
+Color every connection between many points red or blue. Whatever the colors are, some sets of nine points will have all their connections in one color, and so will some sets of eight. How few such sets can there be? Coin flips are a natural guess, and it was once conjectured that nothing does better. That is wrong. One coloring of this paper has about 41\% fewer such sets of nine than coin flips. Another one, whose pattern is by King, an AI system, and L.~King, has about 39\% fewer such sets of eight. Nobody knows how far below that one can go.
 
 In exact terms, let $t\ge 3$. The \emph{Ramsey multiplicity constant} $c_t$ is the limit, as $N\to\infty$, of the minimum density of monochromatic copies of $K_t$ over all colorings of the edges of $K_N$ with the colors red and blue. The limit exists, because by averaging the minimum density does not decrease with $N$. A uniformly random coloring gives $c_t\le 2^{1-\binom t2}$, that is, $c_9\le 2^{-35}$ and $c_8\le 2^{-27}$, and we state upper bounds as multiples of these numbers. Erd\H{o}s~\cite{erdos} conjectured that random colorings are asymptotically optimal. Thomason~\cite{thomason} disproved this for every $t\ge 4$.
 
 \begin{theorem}\label{thm:main}
 The Ramsey multiplicity constants of $K_9$ and $K_8$ satisfy
 \begin{align*}
-c_9&\le 0.590930905385\cdot 2^{-35}<1.71984\cdot 10^{-11},\\
-c_8&\le 0.612540928503\cdot 2^{-27}<4.56379\cdot 10^{-9}.
+c_9&\le 0.590860840223\cdot 2^{-35}<1.71964\cdot 10^{-11},\\
+c_8&\le 0.612537775923\cdot 2^{-27}<4.56377\cdot 10^{-9}.
 \end{align*}
+The second bound comes from the pattern of King and L.~King~\cite{kingfour}, with more digits in its twelve probabilities.
 \end{theorem}
 
-Two things make the question hard. There are far too many colorings to try, and even for one given coloring the count is difficult. For a pattern of $16{,}384$ parts, the density of $K_9$ is a sum over $2^{126}$ choices of nine parts. For our pattern, Section~\ref{sec:count} reduces it to $4{,}284{,}106{,}948$ cases for each color, which take a computer minutes.
+The bound for $c_9$ is the main result. One public program gives its exact value, and a second program of ours, which is not public, agrees to about $6\cdot10^{-11}$. The bound for $c_8$ is a shared one. The pattern and an estimate of its smallest value are by King and L.~King~\cite{kingfour}. We only computed the probabilities to five digits in place of four and counted the result exactly, which lowers their bound by about $0.000001$ percent. Two programs of ours, one of them public, give this exact value.
 
-Tables~\ref{tab:nine} and~\ref{tab:eight} list the main upper bounds that we know of. The bound for $c_9$ is the main result. It is lower than every published value we found on December 30, 2026. The bound for $c_8$ is not the smallest one. We state it for its construction, which splits every part of a pattern by King~\cite{kingthree}, an AI system, by one additional bit. That pattern in turn starts from one of ours. On December 30, 2026, King and L.~King~\cite{kingfour} lowered our bound by new probabilities in the same construction. The largest lower bounds we know of, as densities and not as multiples, are $c_9\ge 7.75\cdot10^{-17}$ and $c_8\ge 3.04\cdot10^{-12}$, by Shanahan~\cite{shanahanlower} (preprint).
+Two things make the question hard. There are far too many colorings to try, and even for one given coloring the count is difficult. For a pattern of $16{,}384$ parts, the density of $K_9$ is a sum over $2^{126}$ choices of nine parts. For our pattern, Section~\ref{sec:count} reduces it to $4{,}284{,}106{,}948$ lists for each color, which took a computer $43$ minutes.
+
+Tables~\ref{tab:nine} and~\ref{tab:eight} list the main upper bounds that we know of. The bound for $c_9$ is lower than every published value we found on December 31, 2026. For $c_8$ we found no lower published bound on the same day. King and L.~King~\cite[Section~6]{kingfour} report an approximate numerical value of $0.612537774404$ for a variant with $24$ probabilities. It is not stated there as a bound, and we did not check it. The pattern for $c_8$ was built in turns. King~\cite{kingthree} started from a pattern of ours, $\Eprob$, and added three sets of differences. We split every part of King's pattern by one additional bit, and King and L.~King~\cite{kingfour} then gave this construction better probabilities. The largest lower bounds we know of, as densities and not as multiples, are $c_9\ge 7.75\cdot10^{-17}$ and $c_8\ge 3.04\cdot10^{-12}$, by Shanahan~\cite{shanahanlower} (preprint).
 
 \begin{table}[ht]\centering
-\caption{Upper bounds for $c_9$, times $2^{35}$. All dates without a year are in 2026. Values of others are given as printed there or rounded up, ours are rounded up to 12 digits. ``Refereed'' means published in a journal, ``preprint'' a paper that is not refereed, ``table entry'' a value that stands in the public table~\cite{tracker} and has no paper that we know of.}\label{tab:nine}
+\caption{Upper bounds for $c_9$, times $2^{35}$. All dates without a year are in 2026. Values of others are given as printed there or rounded up, ours are rounded up to 12 digits. ``Refereed'' means published in a journal, ``preprint'' a paper that is not refereed, ``table entry'' a value that stands in the public table~\cite{tracker} and has no paper that we know of, apart from this one.}\label{tab:nine}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llll}
 \toprule
@@ -74,10 +80,11 @@ Bound & Source & Date & Status\\
 0.601724208156 & Eriksson~\cite{erikssonninea} & December 22 & preprint\\
 0.601686369269 & Eriksson~\cite{erikssonnineb} & December 22 & preprint\\
 0.601682574750180 & Shanahan~\cite[Theorem~7.1]{shanahan} & December 23 & preprint\\
-0.593472801178 & Busquet~\cite{busquetrepo}, first pattern & December 28 & table entry\\
-0.591191325706 & Busquet~\cite{busquetrepo}, second pattern & December 29 & table entry\\
+0.593472801178 & Busquet~\cite{busquetrepo}, pattern of December 28 & December 28 & table entry\\
+0.591191325706 & Busquet~\cite{busquetrepo}, pattern of December 29 & December 29 & table entry\\
 0.591168372717 & titi208~\cite{titi} & December 30 & table entry\\
-\textbf{0.590930905385} & Theorem~\ref{thm:main}, $\Nprob$ & December 30 & this paper\\
+0.590930905385 & Proposition~\ref{prop:nineold}, $\None$ & December 30 & table entry\\
+\textbf{0.590860840223} & Theorem~\ref{thm:main}, $\Nsix$ & December 31 & this paper\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -102,36 +109,40 @@ Bound & Source & Date & Status\\
 0.617788172830 & King~\cite[Section~3]{king} & December 27, 28 & preprint\\
 0.612580807024 & Proposition~\ref{prop:eightold}, $\Eprob$ & December 28 & this paper\\
 0.612541344340 & King~\cite[Theorem~3]{kingthree}, $\Eking$ & December 29 & preprint\\
-\textbf{0.612540928503} & Theorem~\ref{thm:main}, $\Esplit$ & December 29 & this paper\\
-0.612537781578 & King and L.~King~\cite[Theorem~1]{kingfour} & December 30 & preprint\\
+0.612540928503 & Proposition~\ref{prop:eightold}, $\Esplit$, from King's $\Eking$ & December 29 & this paper\\
+0.612537781578 & King and L.~King~\cite[Theorem~1]{kingfour}, $\Ekk$ & December 30 & preprint\\
+\textbf{0.612537775923} & the same pattern, digits by us, $\Edig$ & December 31 & this paper\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{What is new.} The form of the colorings, and nearly every other idea, is older. Section~\ref{sec:credit} says who had which idea. Our patterns and their values were first made public in~\cite{busquetrepo}, on the dates in Tables~\ref{tab:nine} and~\ref{tab:eight}. The contributions of this paper are
+\paragraph{What is new.} The form of the colorings, and nearly every other idea, is older. Section~\ref{sec:credit} says who had which idea. Our patterns and their values were made public in~\cite{busquetrepo}, on the dates in Tables~\ref{tab:nine} and~\ref{tab:eight}. The contributions of this paper are
 \begin{itemize}
-\item the permutation $p$ and the function $h$ for $K_9$, with one probability for most of the red differences, and those for $K_8$, with nine probabilities (Section~\ref{sec:patterns}),
-\item for $K_8$, the step from King's pattern with $4{,}096$ parts to one with $8{,}192$ parts (Section~\ref{sec:patterns}),
-\item the reduction of the count to sorted lists with weights, also for patterns with probabilities strictly between $0$ and $1$, with proof (Section~\ref{sec:count}),
-\item the values of these patterns, computed exactly (Section~\ref{sec:comp}).
+\item for $K_9$, the permutation $p$ and the function $h$, and six probabilities: one for most of the red differences, and five for sets of differences with $z=0$. The split by $u\bmod16$ is King's idea~\cite{kingthree}, and Shanahan~\cite[Construction~2.4]{shanahan} had a probability in a part of $z=0$ for $K_9$ before. Ours are the sets and the numbers for our pattern (Section~\ref{sec:patterns}),
+\item for $K_8$, a permutation, a function $h$ and nine probabilities, from which King's pattern with $4{,}096$ parts starts, and the step from that pattern to one with $8{,}192$ parts, by a split that Even-Zohar and Feinstein~\cite{evenzohar} used for $K_4$ (Section~\ref{sec:patterns}),
+\item a reduction of the count to sorted lists with weights, with proof, for the form with a general permutation, also for patterns with probabilities strictly between $0$ and $1$ and for probabilities at $z=0$ that depend on $u$ (Section~\ref{sec:count}),
+\item the exact values of these patterns, and for the pattern of King and L.~King~\cite{kingfour} further digits of the probabilities with the exact value (Section~\ref{sec:comp}).
 \end{itemize}
 
-\paragraph{The patterns.} Table~\ref{tab:patterns} names the six patterns of this paper. A \emph{plain} pattern uses no probabilities. A pattern with probabilities also bounds the density in true two-colorings: color the edges at random as the pattern says, and some coloring is at most as bad as the mean (Lemma~\ref{lem:bound}). Section~\ref{sec:form} says what a pattern is and how it gives a bound, and Section~\ref{sec:patterns} defines the six. Section~\ref{sec:open} says what this draft still lacks.
+\paragraph{The patterns.} Table~\ref{tab:patterns} names the nine patterns of this paper. A \emph{plain} pattern uses no probabilities. A pattern with probabilities also bounds the density in true two-colorings: color the edges at random as the pattern says, and some coloring is at most as bad as the mean (Lemma~\ref{lem:bound}). Section~\ref{sec:form} says what a pattern is and how it gives a bound, and Section~\ref{sec:patterns} defines the nine. Section~\ref{sec:open} says what this draft still lacks.
 
 \begin{table}[ht]\centering
-\caption{The patterns. Each one is made from the one above it for the same $K_t$. ``Gain'' is in percent of the value before the step. For the two plain patterns, this is the value of the plain pattern they are compared with, $0.603008335239$ by Mitchell~\cite{mitchell} and $0.620430829120$ by King~\cite{king}. The last column says who computed the whole fraction.}\label{tab:patterns}
-\small\setlength{\tabcolsep}{5pt}
+\caption{The patterns. Each one is made from the one above it for the same $K_t$. ``Gain'' is in percent of the value before the step. For the two plain patterns, this is the value of the plain pattern they are compared with, $0.603008335239$ by Mitchell~\cite{mitchell} and $0.620430829120$ by King~\cite{king}. The last column says who computed the whole fraction. In the last line the pattern is that of King and L.~King, and only the further digits are ours.}\label{tab:patterns}
+\small\setlength{\tabcolsep}{3.3pt}
 \begin{tabular}{llrllrl}
 \toprule
 Pattern & By & Parts & What was changed & Value & Gain & Fraction\\
 \midrule
 $\Nplain$ & us & 16{,}384 & $p$ and $h$ & 0.591022400927 & 1.99 & three programs\\
-$\Nprob$ & us & 16{,}384 & one probability & \textbf{0.590930905385} & 0.015 & two programs\\
+$\None$ & us & 16{,}384 & one probability & 0.590930905385 & 0.015 & two programs\\
+$\Nsix$ & us & 16{,}384 & six probabilities & \textbf{0.590860840223} & 0.012 & one program\\
 \midrule
 $\Eplain$ & us & 4{,}096 & $p$ and $h$ & 0.614306780947 & 0.99 & three programs\\
 $\Eprob$ & us & 4{,}096 & nine probabilities & 0.612580807024 & 0.28 & two programs\\
-$\Eking$ & King & 4{,}096 & twelve probabilities & 0.612541344340 & 0.0064 & King~\cite{kingthree}\\
-$\Esplit$ & us & 8{,}192 & every part split in two & \textbf{0.612540928503} & 0.00007 & two programs\\
+$\Eking$ & King & 4{,}096 & twelve probabilities & 0.612541344340 & 0.0064 & in~\cite{kingthree}\\
+$\Esplit$ & us & 8{,}192 & every part split in two & 0.612540928503 & 0.00007 & two programs\\
+$\Ekk$ & King, L.~King & 8{,}192 & new probabilities & 0.612537781578 & 0.0005 & in~\cite{kingfour}\\
+$\Edig$ & the same & 8{,}192 & more digits, by us & \textbf{0.612537775923} & 0.000001 & two programs\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -167,13 +178,13 @@ Functions of the form~\eqref{eq:form} are the bent functions of Maiorana--McFarl
 \section{The patterns}\label{sec:patterns}
 \begin{figure}[t]\centering
 \includegraphics[width=0.46\textwidth]{pattern-k9.png}\hfill\includegraphics[width=0.46\textwidth]{pattern-k8.png}
-\caption{The patterns $\Nprob$ (left, $128\times128$ differences) and $\Eprob$ (right, $64\times64$ differences). Each small square is one difference $(u,z)$, with $u=0,1,\dots$ from left to right and $z=0,1,\dots$ from top to bottom. Dark red is always red and light blue is always blue. The lighter red squares on the left, all with $z\ge32$, are red with probability $0.99934$. The $240$ yellow squares on the right are red with a probability between $0.9374$ and $0.9961$. Only the part at the top, $z<32$ on the left and $z<16$ on the right, differs from the regular pattern below it.}\label{fig:patterns}
+\caption{The patterns $\Nsix$ (left, $128\times128$ differences) and $\Eprob$ (right, $64\times64$ differences). Each small square is one difference $(u,z)$, with $u=0,1,\dots$ from left to right and $z=0,1,\dots$ from top to bottom. Dark red is always red and light blue is always blue. The lighter red squares on the left, all with $z\ge32$, are red with probability $0.99966$. The $39$ yellow squares in the top row on the left have one of the five probabilities of Construction~\ref{con:six}. The $240$ yellow squares on the right are red with a probability between $0.9374$ and $0.9961$. Only the part at the top, $z<32$ on the left and $z<16$ on the right, differs from the regular pattern below it. The bound for $c_8$ in Theorem~\ref{thm:main} comes from a later pattern, by King and L.~King, which is not shown.}\label{fig:patterns}
 \end{figure}
 Figure~\ref{fig:patterns} shows two of the patterns. Table~\ref{tab:ph} defines two permutations $p_9,p_8$, each its own inverse, and two functions $h_9,h_8$. Let
 \[
 f_9(u,z)=u\cdot p_9(z)+h_9(z)\quad(m=7),\qquad f_8(u,z)=u\cdot p_8(z)+h_8(z)\quad(m=6).
 \]
-Let $\Nplain$ and $\Eplain$ be the plain patterns of $f_9$ and $f_8$. In all six patterns the edges inside a part are blue.
+Let $\Nplain$ and $\Eplain$ be the plain patterns of $f_9$ and $f_8$. In all nine patterns the edges inside a part are blue.
 
 \begin{table}[ht]\centering
 \caption{The permutations and functions of the patterns. For $K_9$, $p_9(z)=z+\eps$ for $16\le z<128$, and $h_9(z)=[z]_0$ for $32\le z<128$. For $K_8$, $p_8(z)=z+\eps$ and $h_8(z)=[z]_0$ for $16\le z<64$.}\label{tab:ph}
@@ -195,24 +206,35 @@ $h_9(z)$ & 0&1&1&0&0&1&0&1&1&0&1&0&1&0&0&1\\
 \end{tabular}
 \end{table}
 
-\begin{construction}[$K_9$, $16{,}384$ parts]\label{con:nine}
-Put $\theta=0.99934$. The pattern $\Nprob$ on $\F^{14}$ is
+\begin{construction}[$K_9$, one probability]\label{con:nine}
+Put $\theta=0.99934$. The pattern $\None$ on $\F^{14}$ is
 \[
-\Nprob(u,z)=\begin{cases}0&\text{if }f_9(u,z)=1,\\1&\text{if }f_9(u,z)=0\text{ and }z<32,\\\theta&\text{if }f_9(u,z)=0\text{ and }z\ge32.\end{cases}
+\None(u,z)=\begin{cases}0&\text{if }f_9(u,z)=1,\\1&\text{if }f_9(u,z)=0\text{ and }z<32,\\\theta&\text{if }f_9(u,z)=0\text{ and }z\ge32.\end{cases}
 \]
 \end{construction}
 There are $8{,}128$ differences with $f_9=1$ and $8{,}256$ with $f_9=0$, and $6{,}144$ of the latter have $z\ge32$.
 
+\begin{construction}[$K_9$, six probabilities]\label{con:six}
+Put $\theta'=0.99966$ and
+\[
+\theta_2=0.89765,\qquad\theta_4=0.94093,\qquad\theta_8=0.94902,\qquad\theta_{14}=0.95522,\qquad\theta_0=0.02612.
+\]
+The pattern $\Nsix$ on $\F^{14}$ is
+\[
+\Nsix(u,z)=\begin{cases}\theta'&\text{if }f_9(u,z)=0\text{ and }z\ge32,\\\theta_{u\bmod16}&\text{if }z=0,\ u\ne0\text{ and }u\bmod16\in\{0,2,4,8,14\},\\1-f_9(u,z)&\text{otherwise.}\end{cases}
+\]
+\end{construction}
+Since $p_9(0)=15$ and $h_9(0)=1$, the value $f_9(u,0)$ depends only on the four lowest bits of $u$. It is $0$, that is, red, for $u\bmod16\in\{2,4,8,14\}$, and it is $1$ for $u\bmod16=0$. So at $z=0$ the red differences in four sets of $8$ become blue with a small probability, and the $7$ blue differences $u=16,32,\dots,112$ become red with a small probability. The difference $0$ stays blue. To split the differences at $z=0$ by $u\bmod16$ is King's idea, who used it for $K_8$ (Table~\ref{tab:prob}). For $K_9$, Shanahan~\cite[Construction~2.4 and Section~4.3]{shanahan} used a probability in a part of $z=0$ before, on another pattern and in other coordinates (Section~\ref{sec:credit}). The sets and the numbers here are ours.
+
 \begin{proposition}\label{prop:nine}
-The values of the two patterns for $K_9$ are
-\begin{align*}
-v_9(\Nplain)&=\frac{20794752067021}{2^{45}}=0.59102240092616\ldots,\\
-v_9(\Nprob)&=\frac{Q_1}{2^{153}\cdot5^{148}}=0.59093090538436\ldots
-\end{align*}
+We have
+\[
+v_9(\Nsix)=\frac{Q_1}{2^{215}\cdot5^{178}}=0.59086084022222\ldots
+\]
 The integer $Q_1$ is given in Appendix~\ref{app:number}.
 \end{proposition}
 \begin{proof}
-These are exact computations with integers. Sections~\ref{sec:open-pairs} to~\ref{sec:sorted} prove that the computed sums are the values, and Section~\ref{sec:comp} describes the program.
+This is an exact computation with integers. Sections~\ref{sec:open-pairs} to~\ref{sec:row} prove that the computed sum is the value, and Section~\ref{sec:comp} describes the program.
 \end{proof}
 
 \begin{construction}[$K_8$, $4{,}096$ parts]\label{con:eight}
@@ -220,74 +242,89 @@ The patterns $\Eprob$ and $\Eking$ on $\F^{12}$ have the values in Table~\ref{ta
 \end{construction}
 
 \begin{table}[ht]\centering
-\caption{The differences $(u,z)$ on which $\Eprob$ or $\Eking$ is strictly between $0$ and $1$. Each line holds the differences with this $z$ and this value of $f_8(u,z)$ that also meet the extra condition. In $u\cdot12$ and the like, the number stands for a vector in $\F^6$.}\label{tab:prob}
+\caption{The probabilities for $K_8$. Shown are all differences $(u,z)$ on which $\Eprob$ or $\Eking$ is strictly between $0$ and $1$. The last two columns hold the means over the additional bit of Construction~\ref{con:bit}, for the patterns $\Ekk$ of King and L.~King and $\Edig$. Each line holds the differences with this $z$ and this value of $f_8(u,z)$ that also meet the extra condition. In $u\cdot12$ and the like, the number stands for a vector in $\F^6$.}\label{tab:prob}
 \small
-\begin{tabular}{rclrll}
+\begin{tabular}{rclrllll}
 \toprule
-$z$ & $f_8$ & Extra condition & Size & $\Eprob$ & $\Eking$\\
+$z$ & $f_8$ & Extra condition & Size & $\Eprob$ & $\Eking$ & $\Ekk$ & $\Edig$\\
 \midrule
-0 & 0 & $u\in\{7,23,39,55\}$ & 4 & 1 & 0.968\\
-0 & 0 & $u\in\{9,25,41,57\}$ & 4 & 1 & 0.947\\
-0 & 1 & $u\in\{16,32,48\}$ & 3 & 0 & 0.041\\
-1 & 0 & $u\cdot12=0$ & 32 & 0.9838 & 0.978\\
-4 & 0 & none & 32 & 0.9926 & 0.994\\
-6 & 0 & none & 32 & 0.9796 & 0.985\\
-7 & 0 & none & 32 & 0.9725 & 0.971\\
-8 & 0 & $u\cdot11=0$ & 16 & 0.9416 & 0.947\\
-9 & 0 & none & 32 & 0.9961 & 0.996\\
-10 & 0 & none & 32 & 0.9739 & 0.971\\
-11 & 0 & $u\cdot8=1$ & 16 & 0.9821 & 0.989\\
-12 & 0 & $u\cdot1=1$ & 16 & 0.9374 & 0.937\\
+0 & 0 & $u\in\{7,23,39,55\}$ & 4 & 1 & 0.968 & 0.9632 & 0.96317\\
+0 & 0 & $u\in\{9,25,41,57\}$ & 4 & 1 & 0.947 & 0.9306 & 0.93065\\
+0 & 1 & $u\in\{16,32,48\}$ & 3 & 0 & 0.041 & 0.0444 & 0.04431\\
+1 & 0 & $u\cdot12=0$ & 32 & 0.9838 & 0.978 & 0.9754 & 0.97534\\
+4 & 0 & none & 32 & 0.9926 & 0.994 & 0.9978 & 0.99772\\
+6 & 0 & none & 32 & 0.9796 & 0.985 & 0.9886 & 0.98853\\
+7 & 0 & none & 32 & 0.9725 & 0.971 & 0.9680 & 0.96797\\
+8 & 0 & $u\cdot11=0$ & 16 & 0.9416 & 0.947 & 0.9418 & 0.94181\\
+9 & 0 & none & 32 & 0.9961 & 0.996 & 0.9984 & 0.99839\\
+10 & 0 & none & 32 & 0.9739 & 0.971 & 0.9726 & 0.97259\\
+11 & 0 & $u\cdot8=1$ & 16 & 0.9821 & 0.989 & 0.9932 & 0.99319\\
+12 & 0 & $u\cdot1=1$ & 16 & 0.9374 & 0.937 & 0.9306 & 0.93056\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{construction}[$K_8$, $8{,}192$ parts]\label{con:bit}
-Cut every part of $\Eking$ into two halves, labeled by a bit. The pattern $\Esplit$ on $\F^{12}\times\F$ is
+Let $V$ be a pattern on $\F^{12}$ that is nowhere equal to $\frac12$. Cut every part into two halves, labeled by a bit. The \emph{split} of $V$ is the pattern $\widehat V$ on $\F^{12}\times\F$ with
 \[
-\Esplit(X,0)=\begin{cases}1&\text{if }\Eking(X)>\frac12,\\0&\text{if }\Eking(X)<\frac12,\end{cases}\qquad \Esplit(X,1)=2\Eking(X)-\Esplit(X,0).
+\widehat V(X,0)=\begin{cases}1&\text{if }V(X)>\frac12,\\0&\text{if }V(X)<\frac12,\end{cases}\qquad \widehat V(X,1)=2V(X)-\widehat V(X,0).
 \]
+The pattern $\Esplit$ is the split of $\Eking$. The patterns $\Ekk$ and $\Edig$ are the splits of the two patterns that have the values in the last two columns of Table~\ref{tab:prob} on the differences listed there, and are equal to $\Eplain$ elsewhere. The pattern $\Ekk$ is due to King and L.~King~\cite{kingfour}. The pattern $\Edig$ is the same one with five digits in the probabilities in place of four.
 \end{construction}
-No value of $\Eking$ is $\frac12$. Where $\Eking$ is $0$ or $1$, nothing changes. Elsewhere the mean over the last bit is still $\Eking(X)$, but the less likely color now appears only between halves with different bits. For example, $0.968$ becomes $1$ and $0.936$. In a triangle of three such pairs the bits differ on an even number of sides, so the less likely color is never on all three.
+Where $V$ is $0$ or $1$, nothing changes. Elsewhere the mean over the last bit is still $V(X)$, but the less likely color now appears only between halves with different bits. For example, $0.968$ becomes $1$ and $0.936$. In a triangle of three such pairs the bits differ on an even number of sides, so the less likely color is never on all three.
 
 \begin{proposition}\label{prop:eight}
 We have
 \[
-v_8(\Esplit)=\frac{Q_2}{2^{96}\cdot5^{47}}=0.61254092850243\ldots
+v_8(\Edig)=\frac{Q_2}{2^{128}\cdot5^{79}}=0.61253777592248\ldots
 \]
 The integer $Q_2$ is given in Appendix~\ref{app:number}.
 \end{proposition}
 \begin{proof}
-This is an exact computation with integers. Section~\ref{sec:counteight} proves that the computed sum is the value, and Section~\ref{sec:comp} describes the programs.
+This is an exact computation with integers. Section~\ref{sec:counteight} proves that the computed sum is the value, and Section~\ref{sec:comp} describes the program.
 \end{proof}
+King and L.~King~\cite{kingfour} had estimated that the best probabilities in their pattern give about $0.612537775902$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Apply Lemma~\ref{lem:bound} to $\Nprob$ with $t=9$ and to $\Esplit$ with $t=8$, and use Propositions~\ref{prop:nine} and~\ref{prop:eight}. The decimals in the theorem are rounded up.
+Apply Lemma~\ref{lem:bound} to $\Nsix$ with $t=9$ and to $\Edig$ with $t=8$, and use Propositions~\ref{prop:nine} and~\ref{prop:eight}. The decimals in the theorem are rounded up.
 \end{proof}
 
-The theorem does not use the next two values. We give them for comparison.
-\begin{proposition}\label{prop:eightold}
-The values of our two patterns for $K_8$ with $4{,}096$ parts are
+The theorem does not use the values of our earlier patterns. We give them because the patterns above are built on them.
+\begin{proposition}\label{prop:nineold}
+The values of our two earlier patterns for $K_9$ are
 \begin{align*}
-v_8(\Eplain)&=\frac{21107420271}{2^{35}}=0.61430678094620\ldots,\\
-v_8(\Eprob)&=\frac{Q_3}{2^{33}\cdot10^{93}}=0.61258080702385\ldots
+v_9(\Nplain)&=\frac{20794752067021}{2^{45}}=0.59102240092616\ldots,\\
+v_9(\None)&=\frac{Q_3}{2^{153}\cdot5^{148}}=0.59093090538436\ldots
 \end{align*}
 The integer $Q_3$ is given in Appendix~\ref{app:number}.
 \end{proposition}
 \begin{proof}
-These are exact computations, each done by at least two programs (Section~\ref{sec:comp}). This draft does not describe these programs in full (Section~\ref{sec:open}).
+These are exact computations with integers. Sections~\ref{sec:open-pairs} to~\ref{sec:sorted} prove that the computed sums are the values, and Section~\ref{sec:comp} describes the program.
+\end{proof}
+
+\begin{proposition}\label{prop:eightold}
+The values of our three earlier patterns for $K_8$ are
+\begin{align*}
+v_8(\Eplain)&=\frac{21107420271}{2^{35}}=0.61430678094620\ldots,\\
+v_8(\Eprob)&=\frac{Q_5}{2^{33}\cdot10^{93}}=0.61258080702385\ldots,\\
+v_8(\Esplit)&=\frac{Q_4}{2^{96}\cdot5^{47}}=0.61254092850243\ldots
+\end{align*}
+The integers $Q_4$ and $Q_5$ are given in Appendix~\ref{app:number}. The pattern $\Esplit$ is made from King's pattern $\Eking$~\cite{kingthree}.
+\end{proposition}
+\begin{proof}
+These are exact computations, each done by at least two programs (Section~\ref{sec:comp}). For $\Esplit$, Section~\ref{sec:counteight} proves that the computed sum is the value. This draft does not describe the programs for the other two in full (Section~\ref{sec:open}).
 \end{proof}
 
 \section{Why the count is right}\label{sec:count}
-The sum~\eqref{eq:value} for $\Nprob$ has $2^{126}$ terms. Sections~\ref{sec:open-pairs} to~\ref{sec:sorted} reduce it to a sum that a computer finishes in minutes. Section~\ref{sec:counteight} treats $\Esplit$.
+The sum~\eqref{eq:value} for $K_9$ has $2^{126}$ terms. Sections~\ref{sec:open-pairs} to~\ref{sec:sorted} reduce it, for $\Nplain$ and $\None$, to a sum that a computer finishes in minutes. Section~\ref{sec:row} adds the step that $\Nsix$ needs, for lists in which some $z_i$ are equal. Section~\ref{sec:counteight} treats the patterns for $K_8$.
 
-\paragraph{What holds for which patterns.} Lemma~\ref{lem:zero} holds for every pattern, and the count with trees in Proposition~\ref{prop:tree} for every pattern on elements $(u,z)$. Lemma~\ref{lem:solve} and Algorithm~\ref{alg:list} need the form~\eqref{eq:rho}, but $p$ and $h$ can be any functions there. Only the work depends on them. Sections~\ref{sec:sym} and~\ref{sec:sorted} make the number of cases small. They need the regular form of $p$, $h$ and the probabilities wherever the high bits of $z$ are not all $0$. These are the conditions (a) to (c) below, which $\Nplain$ and $\Nprob$ satisfy. Corollary~\ref{cor:falling} also needs that there are exactly two high bits.
+\paragraph{What holds for which patterns.} Lemma~\ref{lem:zero} holds for every pattern, and the count with trees in Proposition~\ref{prop:tree} for every pattern on elements $(u,z)$. Lemma~\ref{lem:solve} and Algorithm~\ref{alg:list} need the form~\eqref{eq:rho}, but $p$ and $h$ can be any functions there. Only the work depends on them. Sections~\ref{sec:sym} and~\ref{sec:sorted} make the number of cases small. They need the regular form of $p$, $h$ and the probabilities wherever the high bits of $z$ are not all $0$. These are the conditions (a) to (c) below, which $\Nplain$ and $\None$ satisfy. In $\Nsix$ the probability at $z=0$ also depends on $u$, and Section~\ref{sec:row} says what changes. Corollary~\ref{cor:falling} also needs that there are exactly two high bits.
 
 \begin{lemma}[One label is $0$]\label{lem:zero}
 The value $v_t(W)$ of a pattern on $\F^n$ does not change if in~\eqref{eq:value} the sum runs only over the $(X_1,\dots,X_t)$ with $X_1=0$, and the factor $2^{-nt}$ is replaced by $2^{-n(t-1)}$.
 \end{lemma}
 \begin{proof}
-Adding $X_1$ to all labels changes no sum of two labels. Every tuple with first entry $0$ arises in this way from exactly $2^{n}$ tuples.
+Adding $X_1$ to all labels changes no sum of two labels. Every tuple with $X_1=0$ arises in this way from exactly $2^{n}$ tuples.
 \end{proof}
 
 \subsection{The \texorpdfstring{$u_i$}{u} are solved}\label{sec:open-pairs}
@@ -295,7 +332,7 @@ Let $f$ be of the form~\eqref{eq:form}. In this and the next two subsections we 
 \begin{equation}\label{eq:rho}
 W(u,z)=\rho_{f(u,z)}(z)\qquad\text{with two functions }\rho_0,\rho_1\colon\F^m\to[0,1].
 \end{equation}
-So the probability may depend on $z$ and on the value of $f$, and on nothing else. The plain pattern has $\rho_0=1$ and $\rho_1=0$. The pattern $\Nprob$ has $\rho_1=0$, and $\rho_0(z)$ is $1$ for $z<32$ and $\theta$ for $z\ge32$.
+So the probability may depend on $z$ and on the value of $f$, and on nothing else. The plain pattern has $\rho_0=1$ and $\rho_1=0$. The pattern $\None$ has $\rho_1=0$, and $\rho_0(z)$ is $1$ for $z<32$ and $\theta$ for $z\ge32$.
 
 Write $X_i=(u_i,z_i)$ with $u_1=z_1=0$, and call $\mathbf z=(z_1,\dots,z_t)$ a \emph{list}. There are $2^{m(t-1)}$ lists. Fix a list and a color $c\in\{0,1\}$, with $0$ for red and $1$ for blue. For a pair $i<j$ put $z_{ij}=z_i+z_j$ and
 \[
@@ -326,12 +363,12 @@ T_c(\mathbf z)=2^{-r}\prod_{ij\in H}\tau_{ij}(\varphi_{ij})\sum_{J\in\mathcal J}
 A choice of the $u_i$ that violates an equation gives the product $0$. So let there be a solution. The solutions form an affine space, and they are a proportion of exactly $2^{-r}$ of all $(u_2,\dots,u_t)$. On them the factors of the pairs in $H$ are constant. It remains to find the mean of $\prod_{ij\in O}(\alpha_{ij}+(-1)^{f_{ij}}\beta_{ij})$ over the solutions. Multiply out. The set $J\subseteq O$ gives $\prod_J\beta_{ij}\prod_{O\setminus J}\alpha_{ij}$ times the mean of $(-1)^{\sum_Jf_{ij}}$. The sum $\sum_Jf_{ij}$ is the form $\lambda_J=\sum_J\lambda_{ij}$ plus a constant. If $\lambda_J$ is in the span of the forms of $H$, the equations fix its value, and the mean is the sign $(-1)^{\sigma(J)}$. If it is not, there is a vector on which all forms of $H$ vanish and $\lambda_J$ does not. Adding this vector pairs the solutions with $\lambda_J=0$ and those with $\lambda_J=1$, so the mean is $0$.
 \end{proof}
 
-For a plain pattern no pair is open, and $T_0(\mathbf z)+T_1(\mathbf z)=q(\mathbf z)\,2^{-r(\mathbf z)}$, where $r(\mathbf z)$ is the rank of all $M$ forms and $q(\mathbf z)$ is the number of colors for which the $M$ equations have a common solution. For $\Nprob$ and red, all pairs are fixed with $\varphi_{ij}=0$, and a pair gives the factor $\theta$ if $z_{ij}\ge32$ and $1$ if not. For $\Nprob$ and blue, a pair with $z_{ij}<32$ is fixed with $\varphi_{ij}=1$. A pair with $z_{ij}\ge32$ is open, because it is blue with probability $1-\theta$ if $f_{ij}=0$ and with probability $1$ if $f_{ij}=1$. So $\alpha_{ij}=1-\theta/2$ and $\beta_{ij}=-\theta/2$.
+For a plain pattern no pair is open, and $T_0(\mathbf z)+T_1(\mathbf z)=q(\mathbf z)\,2^{-r(\mathbf z)}$, where $r(\mathbf z)$ is the rank of all $M$ forms and $q(\mathbf z)$ is the number of colors for which the $M$ equations have a common solution. For $\None$ and red, all pairs are fixed with $\varphi_{ij}=0$, and a pair gives the factor $\theta$ if $z_{ij}\ge32$ and $1$ if not. For $\None$ and blue, a pair with $z_{ij}<32$ is fixed with $\varphi_{ij}=1$. A pair with $z_{ij}\ge32$ is open, because it is blue with probability $1-\theta$ if $f_{ij}=0$ and with probability $1$ if $f_{ij}=1$. So $\alpha_{ij}=1-\theta/2$ and $\beta_{ij}=-\theta/2$.
 
 The next algorithm finds $r$ and $\mathcal J$ for one list and one color. It treats the fixed and the open pairs in one elimination. A \emph{row} $(\lambda,s,J)$ holds a linear form $\lambda$, a bit $s$ and a set $J$ of open pairs. It states that $\lambda+\sum_{ij\in J}f_{ij}=s$. Rows are added as vectors, with the symmetric difference of the sets $J$. The \emph{leading bit} of a form $\lambda\ne0$ is its last unknown in a fixed order.
 
 \begin{algorithm}[One list, one color]\label{alg:list}
-Start with $\omega=0$, no stored rows, and an empty collection $\mathcal S$. For $j=2,\dots,t$ and $i=1,\dots,j-1$ do steps 1 to 3. Then do steps 4 and 5.
+Start with $\omega=0$, no stored rows, and an empty list $\mathcal S$. An element that comes twice stays in the list twice until step 4. For $j=2,\dots,t$ and $i=1,\dots,j-1$ do steps 1 to 3. Then do steps 4 and 5.
 \begin{enumerate}
 \item If $\tau_{ij}(0)=\tau_{ij}(1)=0$, stop with the result $T_c=0$. If the pair is open, form the row $(\lambda_{ij},\,h(z_{ij}),\,\{ij\})$. If it is fixed, form the row $(\lambda_{ij},\,h(z_{ij})+\varphi_{ij},\,\emptyset)$ and add $1$ to $\omega$.
 \item While the form of this row is not $0$ and a stored row has the same leading bit, add that stored row to it.
@@ -354,7 +391,7 @@ For the next step choose $1\le L\le m$ and write $z=(e,x)$, where $x\in\F^L$ hol
 \item[(b)] if $e\ne0$, then $p(z)=z+\eps$ and $h(z)=[x]_0+g(e)$ for some function $g$, and
 \item[(c)] each of $\rho_0$ and $\rho_1$ is constant on the set of all $z$ with $e\ne0$.
 \end{itemize}
-Condition (a) follows from (b): the permutation $p$ maps the set of all $z$ with $e\ne0$ onto itself, and so also the set of all $z$ with $e=0$. We state it because the proofs use it. For $\Nplain$ and $\Nprob$ take $L=5$. Then $e\ne0$ means $z\ge32$, and Table~\ref{tab:ph} and Construction~\ref{con:nine} show (a), (b) with $g=0$, and (c).
+Condition (a) follows from (b): the permutation $p$ maps the set of all $z$ with $e\ne0$ onto itself, and so also the set of all $z$ with $e=0$. We state it because the proofs use it. For $\Nplain$ and $\None$ take $L=5$. Then $e\ne0$ means $z\ge32$, and Table~\ref{tab:ph} and Construction~\ref{con:nine} show (a), (b) with $g=0$, and (c).
 
 \begin{lemma}[Shears]\label{lem:shear}
 Assume {\rm(a)}, {\rm(b)} and {\rm(c)}. Let $A\colon\F^{m-L}\to\F^L$ be linear, let $A^{\top}$ be its transpose, let $a$ be the vector with $a\cdot e=[Ae]_0$ for all $e$, and let $D$ be the diagonal matrix with diagonal $a$. Then
@@ -377,7 +414,7 @@ We have $(B^{-\top}d)\cdot(Be)=d\cdot e$, and $Be=0$ only for $e=0$. If $e\ne0$,
 Let $S$ be a map as in Lemma~\ref{lem:shear}. Since $S$ is linear and $W\circ S=W$, applying $S$ to all $t$ labels keeps the probability of every pair, and it keeps $X_1=0$. For fixed $z_i=(e_i,x_i)$ it maps the $u_i$ one-to-one. So the lists with entries $(e_i,x_i)$ and $(e_i,x_i+Ae_i)$ have the same $T_c$ for each color. In the same way, by Lemma~\ref{lem:swap}, the lists with entries $(e_i,x_i)$ and $(Be_i,x_i)$ have the same $T_c$. Changing the order of $z_2,\dots,z_t$ does not change $T_c$ either.
 
 \subsection{Sorted lists}\label{sec:sorted}
-Fix the high parts $e_2,\dots,e_t$. The \emph{group} of a value $e$ consists of the indices $i\ge2$ with $e_i=e$. Go through the different values in increasing order as numbers, and call a value \emph{pinned} if it is not in the span of the smaller ones. The value $0$ is never pinned, since the span of no vectors is $\{0\}$. Let $k$ be the number of pinned values. They are linearly independent. Call a list \emph{sorted} if $z_2,\dots,z_t$ are ordered by $e$ and then by $x$, and if the first entry in each pinned group has $x=0$.
+Fix the high parts $e_2,\dots,e_t$. The \emph{group} of a value $e$ consists of the indices $i\ge2$ with $e_i=e$. Go through the different values in increasing order as numbers, and call a value \emph{pinned} if it is not in the span of the smaller ones. The value $0$ is never pinned, since the span of no vectors is $\{0\}$. Let $k$ be the number of pinned values. They are linearly independent. Call a list \emph{sorted} if $z_2,\dots,z_t$ are ordered by $e$ and then by $x$, and if the entry with the smallest index in each pinned group has $x=0$.
 
 \begin{proposition}\label{prop:weights}
 Assume {\rm(a)}, {\rm(b)} and {\rm(c)}. Then
@@ -385,7 +422,7 @@ Assume {\rm(a)}, {\rm(b)} and {\rm(c)}. Then
 v_t(W)=2^{M-1-m(t-1)}\sum_{\mathbf z\text{ sorted}}w(\mathbf z)\bigl(T_0(\mathbf z)+T_1(\mathbf z)\bigr),\qquad
 w(\mathbf z)=\frac{(t-1)!\;2^{Lk}}{\prod_{e\text{ pinned}}s_e\;\prod_{e}\prod_{x}\mu_{e,x}!},
 \]
-where $s_e$ is the size of the group of $e$, and $\mu_{e,x}$ is the number of indices in this group with low part $x$, not counting the first index of a pinned group. More precisely, for each choice of the group sizes $s_e$, the sum of $T_c$ over all lists with these sizes is the sum of $w(\mathbf z)T_c(\mathbf z)$ over the sorted lists with these sizes. The weights $w(\mathbf z)$ of all sorted lists add up to $2^{m(t-1)}$.
+where $s_e$ is the size of the group of $e$, and $\mu_{e,x}$ is the number of indices in this group with low part $x$, not counting the smallest index of a pinned group. More precisely, for each choice of the group sizes $s_e$, the sum of $T_c$ over all lists with these sizes is the sum of $w(\mathbf z)T_c(\mathbf z)$ over the sorted lists with these sizes. The weights $w(\mathbf z)$ of all sorted lists add up to $2^{m(t-1)}$.
 \end{proposition}
 \begin{proof}
 Fix the high parts. In each pinned group take the smallest index, and let $\xi\in(\F^L)^k$ hold the low parts of these $k$ indices. This divides the lists into $2^{Lk}$ classes. Since the pinned values are linearly independent, there is a linear $A$ with $Ae=x$ for each pinned $e$ and the corresponding low part $x$ in $\xi$. By Lemma~\ref{lem:shear} the shear for this $A$ maps the class of $\xi$ one-to-one to the class of $0$ and keeps $T_c$. So the sum over all lists with these high parts is $2^{Lk}$ times the sum over the lists with $\xi=0$.
@@ -394,7 +431,7 @@ It remains to count the lists with $\xi=0$ that become a given sorted list when 
 \end{proof}
 
 \begin{remark}[An example for the weights]\label{rem:example}
-Take $t=4$, $m=2$, $L=1$ and the sorted list $(z_2,z_3,z_4)=(1,2,2)$. In terms of $(e,x)$ it is $(0,1),(1,0),(1,0)$. The value $e=1$ is pinned and has $s_1=2$. Its group has two low parts $0$, but the first one belongs to the pinned index and is not counted, so $\mu_{1,0}=1$. With $\mu_{0,1}=1$ the weight is $3!\cdot2^1/2=6$. The six lists are the three orders of $1,2,2$ and the three orders of $1,3,3$, which the shear with $A=1$ gives. Counting both zeros in $\mu$ would give the wrong weight $3$. The sorted list $(1,2,3)$ also has the weight $6$. It stands for the six orders of $1,2,3$, and the same shear exchanges $2$ and $3$.
+Take $t=4$, $m=2$, $L=1$ and the sorted list $(z_2,z_3,z_4)=(1,2,2)$. In terms of $(e,x)$ it is $(0,1),(1,0),(1,0)$. The value $e=1$ is pinned and has $s_1=2$. Its group has two low parts $0$, but one of them belongs to the smallest index and is not counted, so $\mu_{1,0}=1$. With $\mu_{0,1}=1$ the weight is $3!\cdot2^1/2=6$. The six lists are the three orders of $1,2,2$ and the three orders of $1,3,3$, which the shear with $A=1$ gives. Counting both zeros in $\mu$ would give the wrong weight $3$. The sorted list $(1,2,3)$ also has the weight $6$. It stands for the six orders of $1,2,3$, and the same shear exchanges $2$ and $3$.
 \end{remark}
 
 \begin{corollary}\label{cor:falling}
@@ -407,14 +444,86 @@ The corollary compares the sums for whole sets of group sizes. It does not say t
 
 For $t=9$, $m=7$ and $M=36$ we get
 \begin{equation}\label{eq:nine}
-v_9(W)=2^{-57}\sum_{\mathbf z}w(\mathbf z)\,2^{36}\bigl(T_0(\mathbf z)+T_1(\mathbf z)\bigr)\qquad\text{for }W=\Nplain\text{ and }W=\Nprob,
+v_9(W)=2^{-57}\sum_{\mathbf z}w(\mathbf z)\,2^{36}\bigl(T_0(\mathbf z)+T_1(\mathbf z)\bigr)\qquad\text{for }W=\Nplain\text{ and }W=\None,
 \end{equation}
-where $\mathbf z$ runs over the sorted lists, and the $w(\mathbf z)$ add up to $2^{56}$. By the corollary the same holds with fewer lists and larger weights. For $\Nplain$ all terms are integers, since $r\le36$. For $\Nprob$ all terms are integers divided by $(2\cdot10^6)^{36}$. Here $2\cdot10^5$ would be enough, but the program stores probabilities with six digits.
+where $\mathbf z$ runs over the sorted lists, and the $w(\mathbf z)$ add up to $2^{56}$. By the corollary the same holds with fewer lists and larger weights. For $\Nplain$ all terms are integers, since $r\le36$. For $\None$ all terms are integers divided by $(2\cdot10^6)^{36}$. Here $2\cdot10^5$ would be enough, but the program stores probabilities with six digits.
+
+\subsection{Probabilities at \texorpdfstring{$z=0$}{z=0} that depend on \texorpdfstring{$u$}{u}}\label{sec:row}
+Let $1\le\ell\le L\le m$, and write $\langle u\rangle=u\bmod2^{\ell}$ for the vector of the $\ell$ lowest bits of $u$. In this subsection~\eqref{eq:rho} holds for all $z\ne0$, and (a), (b), (c) hold with this $L$. At $z=0$ we assume only that $W(u,0)$ for $u\ne0$ depends on $\langle u\rangle$ alone. The value $W(0,0)$ may be different. The pattern $\Nsix$ is of this kind with $\ell=4$ and $L=5$.
+
+\paragraph{What stays.} The maps of Lemma~\ref{lem:shear} and, if $g=0$, those of Lemma~\ref{lem:swap} still keep $W$. For $z\ne0$ nothing changes in the proofs. For $z=0$ the map $S$ sends $u=(d,y)$ to $(d+A^{\top}y,y)$, and $R$ sends it to $(B^{-\top}d,y)$. Both keep $y$, which contains the $\ell$ lowest bits, and both map $u=0$ and no other $u$ to $0$. So Proposition~\ref{prop:weights} holds here too, and so do Corollary~\ref{cor:falling} and~\eqref{eq:nine} under their own conditions, with the same lists and the same weights. If $z_1,\dots,z_t$ are different, no pair has $z_{ij}=0$, and Lemma~\ref{lem:solve} and Algorithm~\ref{alg:list} give $T_c(\mathbf z)$ as before. It remains to find $T_c(\mathbf z)$ for lists with equal entries.
+
+Fix such a list and a color $c$. A \emph{cluster} is the set of all indices $i\in\{1,\dots,t\}$ with the same $z_i$. Two indices in one cluster have $z_{ij}=0$. If $u_i\ne u_j$, they have color $c$ with a probability $\tau^*(\langle u_i+u_j\rangle)$, and if $u_i=u_j$, with a probability $\tau^*_{=}$. The case $u_i=u_j$ is the difficulty, because it is not seen by $\langle u_i+u_j\rangle$. The next lemma removes this difficulty. If $\ell=m$, then $\tau^*(0)$ never occurs as a probability, and any number can be taken for it. Put $\varpi_1=1$ and define $\varpi_s$ for $s\ge2$ by
+\begin{equation}\label{eq:corr}
+(\tau^*_{=})^{\binom s2}=\sum_{\mathcal E}\tau^*(0)^{e(\mathcal E)}\prod_{E\in\mathcal E}\varpi_{|E|},
+\end{equation}
+where $\mathcal E$ runs over the partitions of a set of $s$ elements into classes $E$, and $e(\mathcal E)$ is the number of pairs of elements in different classes. The partition with one class gives $\varpi_s$, and all other terms contain only smaller indices. The number $\varpi_s$ is a correction and not a probability. It can be negative.
+
+\begin{lemma}[Equal labels]\label{lem:equal}
+Let $I$ be a cluster. For all values of the $u_i$, the product of the probabilities of color $c$ over all pairs in $I$ is
+\[
+\sum_{\mathcal E}\ \prod_{E\in\mathcal E}\varpi_{|E|}\ \prod_{ij}\tau^*(\langle u_i+u_j\rangle),
+\]
+where $\mathcal E$ runs over the partitions of $I$ for which $u_i$ is constant on every class, and $ij$ over the pairs in different classes of $\mathcal E$.
+\end{lemma}
+\begin{proof}
+Divide $I$ into the sets on which $u_i$ is constant. The partitions in the sum consist of one partition of each of these sets. A pair in two different sets has the factor $\tau^*(\langle u_i+u_j\rangle)$ on both sides. What is left is a product over the sets. For a set of $s$ indices the left side has the factor $(\tau^*_{=})^{\binom s2}$, and the right side has the right side of~\eqref{eq:corr}.
+\end{proof}
+
+By the lemma, $T_c(\mathbf z)$ is a sum over the ways to divide every cluster into classes. Let $\mathcal E$ be the set of all classes, and $\mathcal E_I$ the set of those in the cluster $I$. The $u_i$ are constant on all classes for a proportion $2^{-m(t-|\mathcal E|)}$ of all $(u_2,\dots,u_t)$. Write $u_E$ for the common value on the class $E$. In every cluster $I$ choose one class $E_I$, in the cluster of the index $1$ the class that contains $1$. Put $u_I=u_{E_I}$, so that $u_I=0$ for the cluster of the index $1$.
+
+Let $I\ne I'$ be two clusters. All pairs between them have the same $z_{ij}=z_I+z_{I'}\ne0$, where $z_I$ is the common value of $z_i$ in $I$. So they have the same vector $p_{II'}=p(z_I+z_{I'})$, the same $h_{II'}=h(z_I+z_{I'})$ and the same function $\tau_{II'}=\tau_{ij}$. If $\tau_{II'}(0)=\tau_{II'}(1)=0$ for some two clusters, then $T_c(\mathbf z)=0$. Otherwise $I$ and $I'$ are \emph{fixed} or \emph{open} to each other, as in Section~\ref{sec:open-pairs}. Let $\varphi_{II'}$ be the value with $\tau_{II'}(\varphi_{II'})\ne0$ for fixed ones, and let $r$ be the rank of the system
+\begin{equation}\label{eq:clusters}
+(u_I+u_{I'})\cdot p_{II'}=h_{II'}+\varphi_{II'}\qquad\text{for all $I,I'$ fixed to each other}
+\end{equation}
+in the bits of the $u_I$. Let $\Lambda=\{0,\dots,2^{\ell}-1\}\subseteq\F^m$ be the space of vectors with low bits only, and let $\Lambda_I$ be the span of the $p_{II'}$ for all $I'$ fixed to $I$. For classes $E\in\mathcal E_I$ and $E'\in\mathcal E_{I'}$ in clusters open to each other put
+\[
+\alpha_{EE'}=\tfrac12\bigl(\tau_{II'}(0)^{|E||E'|}+\tau_{II'}(1)^{|E||E'|}\bigr),\qquad\beta_{EE'}=\tfrac12\bigl(\tau_{II'}(0)^{|E||E'|}-\tau_{II'}(1)^{|E||E'|}\bigr).
+\]
+Let $J$ be a set of such pairs $EE'$. For a class $E$ let $\lambda_E$ be the sum of the vectors $p_{II'}$ of the pairs in $J$ that contain $E$, and put $\lambda_I=\sum_{E\in\mathcal E_I}\lambda_E$. Call $J$ \emph{admissible} if
+\begin{itemize}
+\item[(i)] the form $\sum_Iu_I\cdot\lambda_I$ is in the span of the left sides of~\eqref{eq:clusters}, and
+\item[(ii)] for every $I$ and every class $E\ne E_I$ in $\mathcal E_I$ there is a vector $\lambda'_E\in\Lambda$ with $\lambda_E+\lambda'_E\in\Lambda_I$.
+\end{itemize}
+If~\eqref{eq:clusters} has a solution and $J$ is admissible, let $\sigma(J)\in\F$ be the sum of the $h_{II'}$ over the pairs in $J$ plus the value of $\sum_Iu_I\cdot\lambda_I$, which is the same at all solutions. Finally, let $\Gamma_I(J)$ be the mean of
+\[
+\prod_{E\ne E_I}(-1)^{y_E\cdot\lambda'_E}\prod_{\{E,E'\}\subseteq\mathcal E_I}\tau^*(y_E+y_{E'})^{|E||E'|}
+\]
+over all choices of vectors $y_E\in\F^{\ell}$, one for each $E\ne E_I$ in $\mathcal E_I$, that are orthogonal to $\Lambda_I\cap\Lambda$, with $y_{E_I}=0$. It does not depend on the choice of the $\lambda'_E$, because two choices differ by a vector in $\Lambda_I\cap\Lambda$.
+
+\begin{proposition}[Lists with equal entries]\label{prop:row}
+If~\eqref{eq:clusters} has no solution, then $T_c(\mathbf z)=0$. Otherwise
+\[
+T_c(\mathbf z)=\prod_{II'\text{ fixed}}\tau_{II'}(\varphi_{II'})^{|I||I'|}\ \sum_{\mathcal E}2^{-\kappa(\mathcal E)}\prod_{E\in\mathcal E}\varpi_{|E|}\ \sum_{J}(-1)^{\sigma(J)}\prod_{EE'\in J}\beta_{EE'}\prod_{EE'\notin J}\alpha_{EE'}\prod_I\Gamma_I(J),
+\]
+where $\mathcal E$ runs over the divisions of all clusters into classes and $J$ over the admissible sets. Here $\kappa(\mathcal E)=m(t-|\mathcal E|)+r+\sum_I(|\mathcal E_I|-1)\dim\Lambda_I$, and $EE'\notin J$ runs over the other pairs of classes in clusters open to each other.
+\end{proposition}
+\begin{proof}
+Fix $\mathcal E$. For $E\in\mathcal E_I$ write $u_E=u_I+\bar u_E$ with $\bar u_{E_I}=0$. The $u_I$ and the $\bar u_E$ with $E\ne E_I$ are independent and uniform in $\F^m$, except that $u_I=0$ for the cluster of the index $1$.
+
+Let $I$ and $I'$ be fixed to each other. Their pairs contribute only if $(u_E+u_{E'})\cdot p_{II'}=h_{II'}+\varphi_{II'}$ for all $E\in\mathcal E_I$ and $E'\in\mathcal E_{I'}$. This holds if and only if it holds for $E_I$ and $E_{I'}$, which is~\eqref{eq:clusters}, and $\bar u_E\cdot p_{II'}=\bar u_{E'}\cdot p_{II'}=0$ for all these $E$ and $E'$. Then the pairs give the factor $\tau_{II'}(\varphi_{II'})^{|I||I'|}$. So all these conditions together say that the $u_I$ solve~\eqref{eq:clusters} and that each $\bar u_E$ with $E\in\mathcal E_I$ is orthogonal to $\Lambda_I$. If~\eqref{eq:clusters} has a solution, this holds for a proportion of exactly $2^{-r-\sum_I(|\mathcal E_I|-1)\dim\Lambda_I}$ of all choices. With the factor $2^{-m(t-|\mathcal E|)}$ this gives $2^{-\kappa(\mathcal E)}$.
+
+It remains to find the mean, over the choices that satisfy these conditions, of the product over the pairs in clusters open to each other and over the pairs inside the clusters. As in Lemma~\ref{lem:solve}, a pair $EE'$ of the former kind gives $\alpha_{EE'}+(-1)^f\beta_{EE'}$ with $f=(u_E+u_{E'})\cdot p_{II'}+h_{II'}$. Multiply out. The set $J$ gives the product of the $\beta_{EE'}$ in $J$ and of the other $\alpha_{EE'}$, times the sign with the exponent
+\[
+\sum_{EE'\in J}h_{II'}+\sum_Iu_I\cdot\lambda_I+\sum_I\sum_{E\ne E_I}\bar u_E\cdot\lambda_E .
+\]
+The pairs inside a cluster depend only on the vectors $\langle\bar u_E\rangle$. So the mean is a product of a mean over the $u_I$ and of means over the $\bar u_E$ of each cluster. The mean over the $u_I$ is $0$ if (i) fails, as in Lemma~\ref{lem:solve}, and otherwise the sign is constant. Suppose that (ii) fails for a class $E$. Then $\lambda_E\notin\Lambda_I+\Lambda$, and there is a vector that is orthogonal to $\Lambda_I$ and to $\Lambda$, but not to $\lambda_E$. Adding it to $\bar u_E$ keeps all conditions and $\langle\bar u_E\rangle$ and changes the sign, so the mean is $0$. If (ii) holds, then $\bar u_E\cdot\lambda_E=\bar u_E\cdot\lambda'_E=\langle\bar u_E\rangle\cdot\lambda'_E$, since $\bar u_E$ is orthogonal to $\Lambda_I$. The linear map $u\mapsto\langle u\rangle$ sends the vectors orthogonal to $\Lambda_I$ onto the vectors of $\F^{\ell}$ orthogonal to $\Lambda_I\cap\Lambda$, and it takes each value equally often. So the mean over the $\bar u_E$ of the cluster $I$ is $\Gamma_I(J)$.
+\end{proof}
+
+If all $z_i$ are different, every class has one element, and the proposition is Lemma~\ref{lem:solve}. The choice of the classes $E_I$ plays no role for the result. The program uses this to collect equal terms.
+
+\begin{remark}[An example for equal labels]\label{rem:equal}
+Take $t=3$ and $\mathbf z=(0,0,0)$, and let $\tau^*_{=}=0$. There is one cluster, and nothing is fixed or open. By~\eqref{eq:corr}, $\varpi_2=-\tau^*(0)$ and $\varpi_3=2\tau^*(0)^3$. One partition has three classes, three have two and one has one, so Proposition~\ref{prop:row} gives
+\[
+T_c(\mathbf z)=\Gamma_3-3\cdot2^{-m}\,\tau^*(0)\,\Gamma_2+2\cdot2^{-2m}\,\tau^*(0)^3,
+\]
+where $\Gamma_3$ is the mean of $\tau^*(y)\tau^*(y')\tau^*(y+y')$ and $\Gamma_2$ that of $\tau^*(y)^2$ over all $y,y'\in\F^{\ell}$. If $\tau^*$ has one constant value $\tau$, this is $\tau^3(1-2^{-m})(1-2\cdot2^{-m})$, which is $\tau^3$ times the probability that $u_1,u_2,u_3$ are different, as it must be.
+\end{remark}
 
 \subsection{The patterns for \texorpdfstring{$K_8$}{K8}}\label{sec:counteight}
-In $\Eking$ the probability also depends on other linear forms of $u$ than $u\cdot p_8(z)$, so~\eqref{eq:rho} does not hold. The following way of counting works for every pattern on elements $(u,z)$ with $u\in\F^{\ell}$ and $z\in\F^m$. It uses none of the symmetries of Section~\ref{sec:sym}.
+In $\Eking$ the probability also depends on other linear forms of $u$ than $u\cdot p_8(z)$, so~\eqref{eq:rho} does not hold. King counted $\Eking$ with a tree of questions~\cite{kingthree}. The following way of counting is of this kind and works for every pattern on elements $(u,z)$ with $u\in\F^{m'}$ and $z\in\F^m$. It uses none of the symmetries of Section~\ref{sec:sym}.
 
-Take $X_1=0$, and fix $z_2,\dots,z_t$ and a color. For fixed $z$, the probability of this color is a function of $u$. Describe it by a tree of questions ``what is $a\cdot u$?'' with vectors $a\in\F^{\ell}$, whose leaves carry the probability. Go through the $M$ pairs one after the other, and for each pair $ij$ walk through the tree of $z_i+z_j$ with $u=u_i+u_j$. Each question asks for the value of a linear form in the bits of $u_2,\dots,u_t$. If this form is in the span of the forms asked before, the earlier answers decide it. If not, the walk branches into both answers. A branch that reaches the probability $0$ ends. A branch is \emph{complete} if it has passed all $M$ pairs. Then let $\nu$ be the number of questions at which it was split, and let $\gamma_{ij}$ be the leaf that it reached for the pair $ij$.
+Take $X_1=0$, and fix $z_2,\dots,z_t$ and a color. For fixed $z$, the probability of this color is a function of $u$. Describe it by a tree of questions ``what is $a\cdot u$?'' with vectors $a\in\F^{m'}$, whose leaves carry the probability. Go through the $M$ pairs one after the other, and for each pair $ij$ walk through the tree of $z_i+z_j$ with $u=u_i+u_j$. Each question asks for the value of a linear form in the bits of $u_2,\dots,u_t$. If this form is in the span of the forms asked before, the earlier answers decide it. If not, the walk branches into both answers. A branch that reaches the probability $0$ ends. A branch is \emph{complete} if it has passed all $M$ pairs. Then let $\nu$ be the number of questions at which it was split, and let $\gamma_{ij}$ be the leaf that it reached for the pair $ij$.
 
 \begin{proposition}[Count with trees]\label{prop:tree}
 The mean of the product of the $M$ probabilities over all $u_2,\dots,u_t$ is the sum of $2^{-\nu}\prod_{i<j}\gamma_{ij}$ over all complete branches.
@@ -423,7 +532,7 @@ The mean of the product of the $M$ probabilities over all $u_2,\dots,u_t$ is the
 Let a branch have certain answers so far. They are values of linearly independent forms, together with values that follow from these. If the next form is not in their span, each of its two values holds for exactly half of the $(u_2,\dots,u_t)$ that agree with the earlier answers. So a complete branch belongs to a proportion of exactly $2^{-\nu}$ of all $(u_2,\dots,u_t)$, and on these the product is $\prod\gamma_{ij}$. Every choice of the $u_i$ belongs to exactly one branch. If this branch ended early, the product is $0$.
 \end{proof}
 
-The order of $z_2,\dots,z_t$ plays no role, so only lists with $z_2\le\dots\le z_t$ are needed, each with the number of its orders as weight. The proposition applies to $\Esplit$ directly, with the additional bit as a seventh bit of $u$. It can also be applied to $\Eking$, followed by a correction for the additional bits. For this, let $b_1,\dots,b_t$ be the additional bits of the labels, and for a complete branch of $\Eking$ put
+The order of $z_2,\dots,z_t$ plays no role, so only lists with $z_2\le\dots\le z_t$ are needed, each with the number of its orders as weight. The proposition applies to $\Esplit$ directly, with the additional bit as a seventh bit of $u$. It applies to $\Ekk$ and $\Edig$ in the same way. For $\Esplit$ it can also be applied to $\Eking$, followed by a correction for the additional bits. For this, let $b_1,\dots,b_t$ be the additional bits of the labels, and for a complete branch of $\Eking$ put
 \[
 \delta_{ij}=\begin{cases}1-\gamma_{ij}&\text{if }\gamma_{ij}>\frac12,\\-\gamma_{ij}&\text{if }\gamma_{ij}<\frac12.\end{cases}
 \]
@@ -443,30 +552,46 @@ So only the branches with a cycle of pairs with $\delta_{ij}\ne0$ need a correct
 \section{Computation and verification}\label{sec:comp}
 We use four expressions in a fixed sense. A program computes a value \emph{exactly} if it gives the whole fraction in integer arithmetic. It checks a fraction \emph{modulo a prime} if it computes the value modulo this prime only. Two programs are \emph{separate} if they share no code. A run is \emph{repeated} if the same program ran on another computer.
 
-\paragraph{The values for $K_9$.} The program \file{check\_k9.cpp} computes the sum~\eqref{eq:nine}. It builds the sorted lists one entry after the other and carries out Algorithm~\ref{alg:list} along the way. For $\Nplain$ it treats both colors in one elimination. For $\Nprob$ it treats each color alone.
+\paragraph{The value of $\Nsix$.} The program \file{check\_k9\_first.cpp} computes the sum~\eqref{eq:nine} for $\Nsix$. It extends the program \file{check\_k9.cpp}, which is described below, and takes from it the walk over the sorted lists, their weights and the count for lists with different entries. New are the count for lists with equal entries, by Proposition~\ref{prop:row}, and the final sum. It uses Corollary~\ref{cor:falling} and goes through $4{,}284{,}106{,}948$ lists for each color, and it checks that the weights add up to $2^{56}$ for each color. On all $2^{14}$ labels it checks that the maps of Section~\ref{sec:sym} keep the color, the probabilities, and at $z=0$ also $u\bmod16$ and whether $u$ is $0$. On January 1, 2027, two mistakes in the use of the computer's memory were repaired in this program. The repaired program gave the same fraction.
 
-All numbers are integers, so nothing is rounded. For $\Nplain$ they have at most $128$ bits. There are at most two pinned values, so a weight before its division is at most $8!\cdot 2^{10}$, and the whole sum is at most $2^{56}\cdot 2\cdot 2^{36}=2^{93}$. For $\Nprob$ the probabilities are put in only at the end. Before that, the program counts with sign, for each number of pairs with $z_{ij}\ge32$ and each size of $J$, the terms $\pm w(\mathbf z)\,2^{36-r}$. These counts stay below $2^{127}$ for the following reason. If there is an open pair, two different high parts occur. The nine indices lie in at most four classes of equal high parts, so at least six pairs are not open, and $|O|\le30$. By Lemma~\ref{lem:alg}, $\mathcal J$ has $2^{|O|-r'+r}$ elements. Two indices with different high parts have $z_{ij}\ge32$, so $p_9(z_{ij})\ne0$. These pairs connect all nine indices. The forms of a spanning tree are independent, so $r'\ge8$. Hence a list adds at most $w(\mathbf z)\,2^{36-r}\,2^{|O|-r'+r}\le w(\mathbf z)\,2^{58}$ in absolute value, and all lists together at most $2^{114}$. If no pair is open, a list adds at most $w(\mathbf z)\,2^{36}$. The final sum uses integers of any length.
+All numbers are integers, and nothing is rounded. During the walk the program only counts, with sign, how often each combination occurs of the numbers of pairs of each kind, the power of $2$ and the data of the clusters. There are $2^{56}$ lists with their weights, $21{,}147$ partitions of nine elements and at most $2^{36}$ sets $J$, so such a number is below $2^{107}$. For lists with nine different entries the numbers also carry a power of $2$. They stay below $2^{56+72-7}=2^{121}$, because the forms of the pairs of the index $1$ with the eight others have different unknowns, and at most one of these forms is $0$, so the rank $r'$ is at least $7$. The program has $127$ bits for them. The probabilities are put in at the end, as integers over $10^6$, modulo $2^{1024}$. For each color, the probability that all pairs have this color is then an integer divided by $2^{184}\cdot10^{216}$, and it is at most $1$. So the sum of the two integers is not negative and below $2^{903}$, and the computation modulo $2^{1024}$ gives it exactly, also when some terms are negative.
 
-The program does not take the symmetries on trust, and $L$ is not given to it. It takes the smallest $L$ for which the shears keep the pattern, which is $L=5$ here. On all $2^{14}$ labels it checks that $f$ and the probabilities are kept by the shear of every matrix $A$ with a single entry $1$, and by two maps of Lemma~\ref{lem:swap}. The shears of these matrices generate all the changes $x\mapsto x+Ae$, and the two maps generate all permutations of the three nonzero values of $e$. It also checks that the weights add up to $2^{56}$. For $\Nplain$ it goes through all $13{,}049{,}105{,}476$ sorted lists. For $\Nprob$ it uses Corollary~\ref{cor:falling} and goes through $4{,}284{,}106{,}948$ lists for each color.
+The tests of the program compare it with the definition~\eqref{eq:value} on small random patterns. In $117$ cases the probabilities at $z=0$ depend on the $\ell$ lowest bits of $u$, with $1\le\ell\le m$ and $4\le t\le7$ for $m=2$, $4\le t\le6$ for $m=3$ and $4\le t\le5$ for $m=4$. In $69$ of them other rows have probabilities too. Nine of them test Corollary~\ref{cor:falling}. All $117$ agree as fractions. In $87$ of them $m\le3$. Only three have $\ell=4$ as in $\Nsix$, and these have $L=m=4$, so that no symmetry is used. Another $21$ cases have $t=8$ or $t=9$, $m\le3$ and probabilities with six digits. They are compared modulo two primes near $2^{31}$. In one of them the program compares with stored numbers, and only its longer test computes them again from the definition. None of these cases agrees anymore when one number is changed on purpose. The reference count sets $X_1=0$ in the larger cases and takes each choice once up to order. It uses no other symmetry. The $104$ cases described below for \file{check\_k9.cpp} are part of the tests too. With a separate command the program counts Mitchell's pattern for $K_9$ and gives the published fraction. For $\Nsix$ itself and $t=4$, the small separate program \file{definition\_4.cpp} computes the value from the definition, with $X_1=0$ and a Fourier transform for the sum over two of the labels. It uses no lists, equations or classes. Both programs give
+\[
+v_4(\Nsix)=\frac{266643831393542364944064905457460590651}{2^{58}\cdot5^{30}}\le0.993325678236 .
+\]
+This covers four vertices and not nine. It is the test with $\ell=4$ together with the symmetries. The tests also hold one count for $t=4$ with the same $p_9$ and $h_9$ and other probabilities, whose fraction \file{definition\_4.cpp} gives too.
+
+For nine vertices, \file{check\_k9\_first.cpp} is the only program that gives the exact value. Another program of ours shares no code with it and works with rounded decimals. It gives $0.590860840162$, which is about $6\cdot10^{-11}$ lower. On $\None$, whose exact value is known, it gives $0.590930905446$, which is about $6\cdot10^{-11}$ too high. So we think that the difference is its rounding. We have no proof of that. Both programs use the symmetries of Section~\ref{sec:sym} and the sum over open pairs, so an error there would not show. The other program is not public. So this agreement is our word, and a reader cannot repeat it.
+
+\paragraph{The earlier values for $K_9$.} The program \file{check\_k9.cpp} computes the sum~\eqref{eq:nine} for $\Nplain$ and $\None$. It builds the sorted lists one entry after the other and carries out Algorithm~\ref{alg:list} along the way. For $\Nplain$ it treats both colors in one elimination. For $\None$ it treats each color alone.
+
+All numbers are integers, so nothing is rounded. For $\Nplain$ they have at most $128$ bits. There are at most two pinned values, so a weight before its division is at most $8!\cdot 2^{10}$, and the whole sum is at most $2^{56}\cdot 2\cdot 2^{36}=2^{93}$. For $\None$ the probabilities are put in only at the end. Before that, the program counts with sign, for each number of pairs with $z_{ij}\ge32$ and each size of $J$, the terms $\pm w(\mathbf z)\,2^{36-r}$. These counts stay below $2^{127}$ for the following reason. If there is an open pair, two different high parts occur. The nine indices lie in at most four classes of equal high parts, so at least six pairs are not open, and $|O|\le30$. By Lemma~\ref{lem:alg}, $\mathcal J$ has $2^{|O|-r'+r}$ elements. Two indices with different high parts have $z_{ij}\ge32$, so $p_9(z_{ij})\ne0$. These pairs connect all nine indices. The forms of a spanning tree are independent, so $r'\ge8$. Hence a list adds at most $w(\mathbf z)\,2^{36-r}\,2^{|O|-r'+r}\le w(\mathbf z)\,2^{58}$ in absolute value, and all lists together at most $2^{114}$. If no pair is open, a list adds at most $w(\mathbf z)\,2^{36}$. The final sum uses integers of any length.
+
+The program does not take the symmetries on trust, and $L$ is not given to it. It takes the smallest $L$ for which the shears keep the pattern, which is $L=5$ here. On all $2^{14}$ labels it checks that $f$ and the probabilities are kept by the shear of every matrix $A$ with a single entry $1$, and by two maps of Lemma~\ref{lem:swap}. The shears of these matrices generate all the changes $x\mapsto x+Ae$, and the two maps generate all permutations of the three nonzero values of $e$. It also checks that the weights add up to $2^{56}$. For $\Nplain$ it goes through all $13{,}049{,}105{,}476$ sorted lists. For $\None$ it uses Corollary~\ref{cor:falling} and goes through $4{,}284{,}106{,}948$ lists for each color.
 
 The numbers of lists can be checked by hand. Here $e$ takes the values $0,1,2,3$. The values $1$ and $2$ are pinned whenever they occur, and $3$ is pinned unless both $1$ and $2$ occur. Each pinned group has one entry with $x=0$, and the other entries are any multiset. Count the lists in which none, one, two or all three of the values $1,2,3$ occur. Their numbers are $\binom{39}{8}$, $3\binom{70}{7}$, $3\binom{101}{6}$ and $\binom{133}{6}-\binom{101}{6}$, and the sum is
 \[
 \tbinom{39}{8}+3\tbinom{70}{7}+2\tbinom{101}{6}+\tbinom{133}{6}=13{,}049{,}105{,}476.
 \]
-With $s_1\ge s_2\ge s_3$, the value $3$ is never pinned. Put $\kappa(0)=1$ and $\kappa(s)=\binom{s+30}{31}$ for $s\ge1$. Then the number of lists is
+With $s_1\ge s_2\ge s_3$, the value $3$ is never pinned. Put $\Phi(0)=1$ and $\Phi(s)=\binom{s+30}{31}$ for $s\ge1$. Then the number of lists is
 \[
-\sum_{\substack{s_0+s_1+s_2+s_3=8\\s_1\ge s_2\ge s_3}}\tbinom{s_0+31}{31}\,\kappa(s_1)\,\kappa(s_2)\,\tbinom{s_3+31}{31}=4{,}284{,}106{,}948.
+\sum_{\substack{s_0+s_1+s_2+s_3=8\\s_1\ge s_2\ge s_3}}\tbinom{s_0+31}{31}\,\Phi(s_1)\,\Phi(s_2)\,\tbinom{s_3+31}{31}=4{,}284{,}106{,}948.
 \]
 
-Two tests come with the program. The first one compares its count with the definition~\eqref{eq:value} for small random patterns that satisfy (a), (b) and (c). There are $64$ plain patterns, with $4\le t\le9$ for $m=2$, $4\le t\le7$ for $m=3$ and $4\le t\le5$ for $m=4$. Another $40$ patterns have probabilities strictly between $0$ and $1$, with $4\le t\le8$ for $m=2$, $4\le t\le5$ for $m=3$ and $t=4$ for $m=4$. The reference count goes through all choices of $X_1,\dots,X_t\in G$. It does not fix $X_1=0$ and uses no elimination. For the $40$ patterns it takes each choice once up to order, times the number of its orders. All $104$ cases agree as fractions. None agrees anymore when the color or the probability of one difference is changed on purpose. In $40$ of the $104$ cases $L=m$, so that $e=0$ is the only high part and no symmetry is used. The other $64$ cases test the symmetries, and $3$ of them test Corollary~\ref{cor:falling}. Equal labels and pairs with $\lambda_{ij}=0$ occur in every case, since all labels are used and $p$ takes the value $0$. The program does not record how often contradictions and dependencies without open pairs occur. The second test counts Mitchell's pattern for $K_9$ (see Section~\ref{sec:credit}) and gives the published fraction $1326029352481/2^{41}$. The program itself compares only the first $12$ decimals.
+Two tests come with the program. One compares its count with the definition~\eqref{eq:value} for small random patterns that satisfy (a), (b) and (c). There are $64$ plain patterns, with $4\le t\le9$ for $m=2$, $4\le t\le7$ for $m=3$ and $4\le t\le5$ for $m=4$. Another $40$ patterns have probabilities strictly between $0$ and $1$, with $4\le t\le8$ for $m=2$, $4\le t\le5$ for $m=3$ and $t=4$ for $m=4$. The reference count goes through all choices of $X_1,\dots,X_t\in G$. It does not fix $X_1=0$ and uses no elimination. For the $40$ patterns it takes each choice once up to order, times the number of its orders. All $104$ cases agree as fractions. None agrees anymore when the color or the probability of one difference is changed on purpose. In $40$ of the $104$ cases $L=m$, so that $e=0$ is the only high part and no symmetry is used. The other $64$ cases test the symmetries, and $3$ of them test Corollary~\ref{cor:falling}. Equal labels and pairs with $\lambda_{ij}=0$ occur in every case, since all labels are used and $p$ takes the value $0$. The program does not count how often contradictions and dependencies without open pairs occur. The other one counts Mitchell's pattern for $K_9$ (see Section~\ref{sec:credit}) and gives the published fraction $1326029352481/2^{41}$. The program itself compares only $12$ decimals.
 
-Two more programs of ours, which are not public, counted $\Nprob$. Program~2 is separate from \file{check\_k9.cpp} and gives the same fraction. Program~3 works with decimals and gives $0.5909309054$. For $\Nplain$, program~2 and the program of the search give the fraction in Proposition~\ref{prop:nine}. All these programs use the symmetries of Section~\ref{sec:sym}, so an error in that argument would not show in their agreement. The programs of titi208~\cite{titi} give our value $0.591191325706$ for the earlier pattern in Table~\ref{tab:nine}. They were not used on $\Nplain$ or $\Nprob$. Our records do not name the computer on which programs~2 and~3 counted these two patterns.
+Two more programs of ours, which are not public, counted $\None$. Program~2 is separate from \file{check\_k9.cpp} and gives the same fraction. Program~3 works with decimals and gives $0.5909309054$. For $\Nplain$, program~2 and the program of the search give the fraction in Proposition~\ref{prop:nineold}. All these programs use the symmetries of Section~\ref{sec:sym}, so an error in that argument would not show in their agreement. The programs of titi208~\cite{titi} give our value $0.591191325706$ for the earlier pattern in Table~\ref{tab:nine}. They were not used on $\Nplain$ or $\None$. The computer on which programs~2 and~3 counted these two patterns was not recorded.
 
-\paragraph{The values for $K_8$.} Two public programs count $\Esplit$ as described in Section~\ref{sec:counteight}. The program \file{exact.cpp} is King's program for $\Eking$ with our addition of the correction for the bits. In each branch it looks for a cycle among the pairs with $\delta_{ij}\ne0$. If there is one, it does not evaluate~\eqref{eq:cycles} but takes the mean over the $128$ choices of $b_2,\dots,b_8$ with $b_1=0$ and subtracts the old product. By Proposition~\ref{prop:bits} this is the same. It computes the integer $2^{91}\cdot1000^{28}$ times the probability of a monochromatic $K_8$, modulo eight primes just below $2^{61}$. This integer is smaller than $2^{371}$, so seven of the primes determine it, and the eighth agrees. The eight primes with their remainders are public in \file{k8/output/exact-8192-b.txt}. The program \file{count.cpp} is separate. It starts from the finished table of $\Esplit$ with $8{,}192$ entries and goes through $36{,}911{,}978{,}172$ branches. Modulo the prime $2^{61}-1$ it agrees with the fraction. The program \file{count8.cpp} is \file{count.cpp} with the eight primes in place of one. It is published with this version of the paper, together with \file{join8.py}, which computes the fraction from seven of the remainders and compares the eighth. It gives the whole fraction a second time, and it is the fraction of Proposition~\ref{prop:eight}.
+\paragraph{The value of $\Edig$.} The public program \file{count8.cpp} counts the finished table of $\Edig$ with $8{,}192$ entries, as described in Section~\ref{sec:counteight}, with the additional bit as a seventh bit of $u$. It goes through $36{,}911{,}978{,}172$ branches and works modulo eight primes just below $2^{61}$. The program \file{join8.py} makes the fraction from seven of the remainders, and the eighth agrees. The size of the integer allows this. Pairs of labels with equal last bits have probability $0$ or $1$. At most $16$ of the $28$ pairs have different last bits, and their probabilities are multiples of $1/50{,}000$. So $2^{64}\cdot50{,}000^{16}\cdot v_8(\Edig)$ is an integer, and it is smaller than $2^{341}$, because $v_8(\Edig)\le2^{27}$. The program uses the multiple $2^{64}\cdot1{,}000^{28}$ of this denominator, for which the integer is smaller than $2^{371}$. The product of seven of the primes is larger than $2^{426}$. The remainders are public in \file{k8/output/count8-8192-c.txt}.
 
-The programs \file{exact.cpp} and \file{count.cpp} share no code, but they share the method. Both set one label to $0$, go through sorted lists of the $z_i$ with the number of orders as weight, and walk through trees as in Proposition~\ref{prop:tree}. They differ in the additional bit, which is a correction in the first program and a seventh bit of $u$ in the second. An error in the common argument would not show in their agreement. We have no record of a test of either program against the definition~\eqref{eq:value} on small patterns. As a control of the method, \file{count8.cpp} also counted $\Eprob$, whose fraction is known from the program \file{second-count} below, which uses no such trees. Its remainders modulo the eight primes are those of the known fraction. The product of these primes is larger than $2^{487}$, and the numerator over the denominator $2^{64}\cdot10{,}000^{28}$ is smaller than $2^{437}$, so the two fractions are equal. King and L.~King~\cite[Section~4]{kingfour} ran both programs on their own table, with other probabilities, and report that the two agree there. This speaks for the programs. It says nothing about our value.
+Before this count we had the same fraction from another program of ours, which computes the value as a polynomial in the twelve probabilities. That program is not public. So for a reader the check is the count with \file{count8.cpp}, whose tests are described next. We know of no count of $\Edig$ by others.
 
-For $\Eprob$, two separate public programs give the fraction in Proposition~\ref{prop:eightold}. The first one solves the linear conditions on the $u_i$ for each list. The second one turns the sum over the $u_i$ into a sum of signs, by a Fourier transform in $u$. It works modulo $16$ primes, and one more prime agrees. A third program, \file{exact27.py}, checks the fraction modulo two random primes. It runs \file{check\_k8.py}, the program of an earlier paper~\cite{busquet}, with smaller primes. For $\Eplain$, the program of the search and a second one of ours, which are not public, give the same fraction. The public program \file{first-count} counts this pattern as one of its controls and gives this fraction too.
+\paragraph{The earlier values for $K_8$.} Two public programs count $\Esplit$ as described in Section~\ref{sec:counteight}. The program \file{exact.cpp} is King's program for $\Eking$ with our addition of the correction for the bits. In each branch it looks for a cycle among the pairs with $\delta_{ij}\ne0$. If there is one, it does not evaluate~\eqref{eq:cycles} but takes the mean over the $128$ choices of $b_2,\dots,b_8$ with $b_1=0$ and subtracts the old product. By Proposition~\ref{prop:bits} this is the same. It computes the integer $2^{91}\cdot1{,}000^{28}$ times the probability of a monochromatic $K_8$, modulo eight primes just below $2^{61}$. This integer is smaller than $2^{371}$, so seven of the primes determine it, and the eighth agrees. The eight primes with their remainders are public in \file{k8/output/exact-8192-b.txt}. The program \file{count.cpp} is separate. It starts from the finished table of $\Esplit$ with $8{,}192$ entries and goes through $36{,}911{,}978{,}172$ branches. Modulo the prime $2^{61}-1$ it agrees with the fraction. The program \file{count8.cpp} is \file{count.cpp} with the eight primes in place of one. With \file{join8.py} it gives the whole fraction a second time, and it is the fraction of Proposition~\ref{prop:eightold}.
+
+The programs \file{exact.cpp} and \file{count.cpp} share no code, but they share the method. Both set one label to $0$, go through sorted lists of the $z_i$ with the number of orders as weight, and walk through trees as in Proposition~\ref{prop:tree}. They differ in the additional bit, which is a correction in \file{exact.cpp} and a seventh bit of $u$ in \file{count.cpp}. An error in the common argument would not show in their agreement. No test of either program against the definition~\eqref{eq:value} on small patterns was recorded. As a control of the method, \file{count8.cpp} also counted $\Eprob$, whose fraction is known from the program \file{second-count} below, which uses no such trees. Its remainders modulo the eight primes are those of the known fraction. The product of these primes is larger than $2^{487}$, and the numerator over the denominator $2^{64}\cdot10{,}000^{28}$ is smaller than $2^{464}$, so the two fractions are equal. King and L.~King~\cite[Section~4]{kingfour} ran both programs on their own table, with other probabilities, and report that the two agree there. This speaks for the programs. It says nothing about the values in this paper.
+
+For $\Eprob$, two separate public programs give the fraction in Proposition~\ref{prop:eightold}. The program \file{first-count} solves the linear conditions on the $u_i$ for each list. The program \file{second-count} turns the sum over the $u_i$ into a sum of signs, by a Fourier transform in $u$. It works modulo $16$ primes, and one more prime agrees. A third program, \file{exact27.py}, checks the fraction modulo two random primes. It runs \file{check\_k8.py}, the program of an earlier paper~\cite{busquet}, with smaller primes. For $\Eplain$, the program of the search and a second one of ours, which are not public, give the same fraction. The program \file{first-count} counts this pattern as one of its controls and gives this fraction too.
 
 \paragraph{Summary and repetition.} Table~\ref{tab:checks} says for each value which program gives it, Table~\ref{tab:times} gives the times, and Table~\ref{tab:commands} the commands.
 
@@ -477,12 +602,18 @@ For $\Eprob$, two separate public programs give the fraction in Proposition~\ref
 \toprule
 Value & Program & What it gives & Public\\
 \midrule
-$v_9(\Nprob)$ & \file{check\_k9.cpp} & exact, repeated & yes\\
+$v_9(\Nsix)$ & \file{check\_k9\_first.cpp} & exact & yes\\
+ & program with decimals & agrees up to $6.1\cdot10^{-11}$ & no\\
+$v_4(\Nsix)$ & \file{check\_k9\_first.cpp} & exact & yes\\
+ & \file{definition\_4.cpp} & exact & yes\\
+$v_9(\None)$ & \file{check\_k9.cpp} & exact, repeated & yes\\
  & program 2 & exact & no\\
  & program 3 & 10 decimals & no\\
 $v_9(\Nplain)$ & \file{check\_k9.cpp} & exact, repeated & yes\\
  & program 2, program of the search & exact & no\\
 \midrule
+$v_8(\Edig)$ & \file{count8.cpp} with \file{join8.py} & exact & yes\\
+ & program with the polynomial & exact & no\\
 $v_8(\Esplit)$ & \file{exact.cpp} with \file{fraction.py} & exact & yes\\
  & \file{count.cpp} & modulo one prime & yes\\
  & \file{count8.cpp} with \file{join8.py} & exact & yes\\
@@ -496,27 +627,40 @@ $v_8(\Eplain)$ & \file{first-count} & exact & yes\\
 \end{tabular}
 \end{table}
 
-The C++ programs need more than the C++17 standard: they use integers of $128$ bits and built-in functions for bits, which g++ provides on 64-bit computers. The program for $K_9$ was run on 64-bit Linux with g++~13.3 on computer~2 and with g++~15.2 on computer~4, and not with other compilers. The programs are built with
+The C++ programs need more than the C++17 standard: they use integers of $128$ bits and built-in functions for bits, which g++ provides on 64-bit computers. The program \file{check\_k9.cpp} was run on 64-bit Linux with g++~13.3 on computer~2 and with g++~15.2 on computer~4, and the programs \file{check\_k9\_first.cpp} and \file{definition\_4.cpp} on 64-bit Linux with g++~15.2. None of them was tried with other compilers. The programs are built with
 \begin{center}
+\file{g++ -O3 -march=native -std=c++17 -pthread check\_k9\_first.cpp -o check\_k9\_first}\\
+\file{g++ -O3 -march=native -std=c++17 definition\_4.cpp -o definition\_4}\\
 \file{g++ -O3 -march=native -std=c++17 -pthread check\_k9.cpp -o check\_k9}\\
 \file{g++ -O3 -march=native -std=c++17 -fopenmp exact.cpp -o exact}\\
 \file{g++ -O3 -march=native -std=c++17 -pthread count.cpp -o count}\\
 \file{g++ -O3 -march=native -std=c++17 -pthread count8.cpp -o count8}
 \end{center}
-The Python programs need Python~3.9 or later.
+The Python programs need Python~3.9 or later. The value of $\Nsix$ is computed by the command
+\begin{center}
+\file{./check\_k9\_first count pattern-k9.txt -points 9 -t 3 -red 32-127 0.99966}\\
+\file{-first 2 0.89765 -first 4 0.94093 -first 8 0.94902}\\
+\file{-first 14 0.95522 -first 0 0.02612}
+\end{center}
+in one line. With \file{-points 4} it computes $v_4(\Nsix)$, and so does \file{./definition\_4 pattern-k9.txt} with the same options from \file{-red} on.
 
 \begin{table}[ht]\centering
-\caption{Commands. The first four belong to the folder \file{k9}, and \file{-t 6} asks for $6$ threads. The others belong to the folder \file{k8/extra-bit}, and the numbers after the table are threads and primes. \file{NUM} and \file{DEN} stand for the numerator and the denominator in Proposition~\ref{prop:eight}.}\label{tab:commands}
-\small\setlength{\tabcolsep}{5pt}
+\caption{Further commands. Those above the line belong to the folder \file{k9}, and \file{-t} gives the number of threads. The others belong to the folder \file{k8/extra-bit}, and the numbers after the table are threads and primes. \file{NUM} and \file{DEN} stand for the numerator and the denominator in Proposition~\ref{prop:eight} for $\Edig$ and in Proposition~\ref{prop:eightold} for $\Esplit$.}\label{tab:commands}
+\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{>{\ttfamily\footnotesize}ll}
 \toprule
 \normalfont Command & Result\\
 \midrule
+./check\_k9\_first test -t 1 & $242$ cases agree, about 2 min\\
+./check\_k9\_first published -t 3 & Mitchell's value, 770 s\\
 ./check\_k9 test -t 6 & $104$ cases agree, about 1 min\\
 ./check\_k9 published -t 6 & Mitchell's value, 614 s\\
 ./check\_k9 count pattern-k9.txt -t 6 & $v_9(\Nplain)$\\
-./check\_k9 count pattern-k9.txt -red 32-127 0.99934 -t 6 & $v_9(\Nprob)$\\
+./check\_k9 count pattern-k9.txt -red 32-127 0.99934 -t 6 & $v_9(\None)$\\
 \midrule
+python make\_finer\_table.py halves.tab OUT & the table of $\Edig$\\
+./count8 ../k8-8192-c.txt 6 > rests.txt & remainders for $\Edig$\\
+python join8.py rests.txt NUM DEN & equal\\
 ./exact lower.tab 10 8 > rests.txt & remainders for $\Esplit$\\
 python fraction.py rests.txt & $v_8(\Esplit)$\\
 ./count ../k8-8192-b.txt 8 NUM DEN & agrees modulo $2^{61}-1$\\
@@ -542,9 +686,11 @@ The bits from $[z]_4$ on do not change, so $C$ maps each of the sets $z<16$, $z\
 A linear bijection does not change the sum~\eqref{eq:value}. For $z\ge2^j$ we get $h'(z)=[Cz]_0+a\cdot z=[z]_0$, so $h'\in\mathcal F$. The map $h\mapsto h'$ is one-to-one, and $\mathcal F$ is finite.
 \end{proof}
 
-\paragraph{$K_9$, the plain pattern.} Here $m=7$. In a first pass each pairing got its best $h$ on the $16$ values $z<16$, with $h(z)=[z]_0$ elsewhere. In a second pass $h$ could also change on $16\le z<32$. In this pass at most $24$ values of $h$ were free at the same time, so the $h$ found need not be the best one. Every value in both passes was computed exactly. At first only the $40$ best pairings of the first pass got the second one. This gave our first pattern in Table~\ref{tab:nine}. Then the pairings that had been left out got the second pass too. This gave the second pattern, and later $\Nplain$. So the first pass had been a poor guide.
+\paragraph{$K_9$, the plain pattern.} Here $m=7$. In pass~1 each pairing got its best $h$ on the $16$ values $z<16$, with $h(z)=[z]_0$ elsewhere. In pass~2 $h$ could also change on $16\le z<32$. In this pass at most $24$ values of $h$ were free at the same time, so the $h$ found need not be the best one. Every value in both passes was computed exactly. In the beginning only the $40$ best pairings of pass~1 got pass~2. This gave our pattern of December 28 in Table~\ref{tab:nine}. Then the pairings that had been left out got pass~2 too. This gave the pattern of December 29, and later $\Nplain$. So pass~1 had been a poor guide.
 
-\paragraph{$K_9$, the probability.} All red differences with $z\ge32$ got one common probability, which keeps condition (c) and so the fast count. A few values near the smallest one were compared, each by an exact count with program~2 of Table~\ref{tab:checks}, which took $10$ to $14$ seconds with $6$ threads, and $0.99934$ was kept.
+\paragraph{$K_9$, one probability.} All red differences with $z\ge32$ got one common probability, which keeps condition (c) and so the fast count. A few values near the smallest one were compared, each by an exact count with program~2 of Table~\ref{tab:checks}, which took $10$ to $14$ seconds with $6$ threads, and $0.99934$ was kept.
+
+\paragraph{$K_9$, six probabilities.} The permutation and $h$ were kept. Following King's pattern for $K_8$, the differences at $z=0$ were split by $u\bmod16$. Five of these sets got a probability strictly between $0$ and $1$, and the probability for $z\ge32$ was optimized again. This draft does not describe this search further (Section~\ref{sec:open}).
 
 \paragraph{$K_8$, the plain pattern.} Here $m=6$, and $h(z)=[z]_0$ for $z\ge16$. The $1{,}344$ invertible linear maps of the $16$ values $z<16$ that keep $\eps$ put the $2{,}027{,}025$ pairings into $1{,}661$ classes. For one pairing of every class the program computed the exact value for all $2^{16}$ functions $h$ at once, with a Hadamard transform. By Lemma~\ref{lem:pairing} this covers all pairings with all these $h$. The smallest value was that of $\Eplain$. A random local search had found the same value a few minutes earlier. So within these limits no plain pattern is better, but this statement rests on one run of one program, and we do not use it.
 
@@ -552,43 +698,48 @@ A linear bijection does not change the sum~\eqref{eq:value}. For $z\ge2^j$ we ge
 
 \paragraph{$K_8$, the additional bit.} The step from $\Eking$ to $\Esplit$ was not a search. It came from the remark on triangles after Construction~\ref{con:bit}. In cycles of four pairs the effect goes the other way and takes back a part of the gain, and the exact count shows that a small gain is left. We kept King's probabilities as they were. King and L.~King~\cite{kingfour} then changed the twelve probabilities and kept the rest of the construction.
 
-\paragraph{The gains.} Table~\ref{tab:patterns} gives the gain of each step. Against the smallest bounds by others before our first pattern for $K_9$ and before $\Eprob$, which are $0.601682574750180$ and $0.617788172830$, the whole gain is $1.79$ percent for $K_9$ and $0.85$ percent for $K_8$. Against the bound of titi208 for $K_9$ it is $0.040$ percent.
+\paragraph{$K_8$, further digits.} King and L.~King gave their probabilities with four digits and estimated the smallest value of their pattern. We computed the value as a polynomial in the twelve probabilities, took the place where it was smallest, rounded the probabilities to five digits and counted that pattern exactly. The result lies about $2\cdot10^{-11}$ above their estimate. So almost nothing is left to gain from these twelve numbers.
+
+\paragraph{The gains.} Table~\ref{tab:patterns} gives the gain of each step. Before our pattern of December 28 for $K_9$, the smallest bound by others was $0.601682574750180$. Against it the whole gain is $1.80$ percent, and against the bound of titi208 it is $0.052$ percent. For $K_8$ the bounds decreased by $0.85$ percent from King's $0.617788172830$ to the value in Theorem~\ref{thm:main}. Our patterns, King's and the one of King and L.~King took turns in this. Our last step, the further digits, is only about $0.000001$ percent.
 
 \paragraph{What did not help.} For $K_9$, a pattern built from $p_8$ and $h_8$ was worse than Mitchell's. Patterns that differ from $\Nplain$ by one exchange between two pairs of $p_9$, and random pairings of the $32$ values $z<32$, gave nothing smaller than $\Nplain$. These were partial searches. For $K_8$, the following gave nothing smaller than $\Eplain$: permutations that come from powers in a finite field, random permutations of all values of $z$, pairings that leave the $16$ values, other permutations of the $16$ values, changes on $32$ values, and patterns with $2^{14}$ parts of the same kind. Most of these were partial searches too.
 
-\paragraph{Computers and times.} Tables~\ref{tab:computers} and~\ref{tab:times} list the computers and the time of each step. No graphics card was used. The second pass for $K_9$ ran from the morning of December 29 to midnight. For $K_8$, the count of all $h$ for one pairing took about half a second on one thread. The three runs that led from the plain pattern to the nine probabilities took $231$, $325$ and $1{,}543$ seconds. The number of threads was not recorded for the first runs and changed during the second pass. The total time of the tries that did not help was not recorded.
+\paragraph{Computers and times.} Tables~\ref{tab:computers} and~\ref{tab:times} list the computers and the time of each step. No graphics card was used for these steps. Pass~2 for $K_9$ ran from the morning of December 29 to midnight. For $K_8$, the count of all $h$ for one pairing took about half a second on one thread. The three runs that led from the plain pattern to the nine probabilities took $231$, $325$ and $1{,}543$ seconds. The number of threads was not recorded for the early runs and changed during pass~2. The total time of the tries that did not help was not recorded. The search for the six probabilities of $\Nsix$ and the one for the digits of $\Edig$ are missing in the tables.
 
 \begin{table}[ht]\centering
-\caption{The computers. Computer~2 ran without turbo mode, at a base clock of $3.2$~GHz, and with $28$ of its $32$ threads, because two of its cores had shown errors and were switched off. For this reason the counts of $\Nplain$ and $\Nprob$ were repeated on computer~4, while other programs ran there. Computer~3 ran Debian~12 with g++~12.2, up to $123$ threads were available to us, and its clock was not recorded.}\label{tab:computers}
+\caption{The computers. Computer~2 ran without turbo mode, at a base clock of $3.2$~GHz, and with $28$ of its $32$ threads, because two of its cores had shown errors and were switched off. For this reason the counts of $\Nplain$ and $\None$ were repeated on computer~4, while other programs ran there. Computer~3 ran Debian~12 with g++~12.2, up to $123$ threads were available to us, and its clock was not recorded.}\label{tab:computers}
 \small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lllll}
 \toprule
  & Processor & Cores & Memory & Used for\\
 \midrule
 1 & AMD Ryzen AI Max+ 395 & 16 & 122 GB & counts of $\Eprob$ and $\Esplit$\\
-2 & Intel Core i9-14900K & 24 & 188 GB & search for $K_9$, counts of $\Nplain$, $\Nprob$, $\Eprob$\\
+2 & Intel Core i9-14900K & 24 & 188 GB & search for $K_9$, counts of $\Nplain$, $\None$, $\Eprob$\\
 3 & two AMD EPYC 7Y83 & $2\times64$ & 503 GB & search for $K_8$\\
-4 & AMD Ryzen 5 5600X & 6 & 62 GB & second counts of $\Nplain$, $\Nprob$, $\Eprob$, $\Esplit$\\
+4 & AMD Ryzen 5 5600X & 6 & 62 GB & counts of $\Edig$, second counts of four others\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[ht]\centering
-\caption{Time, threads and memory of each step. ``n.r.'' means that it was not recorded. The memory is that of all processes together, unless the line says otherwise. For the pairings for $K_8$ the time is processor time.}\label{tab:times}
-\small\setlength{\tabcolsep}{5pt}
+\caption{Time, threads and memory of each step. ``n.r.'' means that it was not recorded, and a dash that the public description of the run does not name the computer. The memory is that of all processes together, unless the line says otherwise. For the pairings for $K_8$ the time is processor time.}\label{tab:times}
+\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrll}
 \toprule
 Step & Computer & Threads & Time & Memory\\
 \midrule
-Search $K_9$, up to the first pattern & 2 & n.r. & under 1 h 40 min & n.r.\\
+Search $K_9$, December 28 pattern & 2 & n.r. & under 1 h 40 min & n.r.\\
 Search $K_9$, other pairings & 2 & n.r. & about 16 h & n.r.\\
+Value of $\Nsix$, \file{check\_k9\_first.cpp} & -- & 3 & 2{,}575 s & n.r.\\
+Value of $\Nsix$, earlier run there & -- & n.r. & 70 min & n.r.\\
 Value of $\Nplain$, \file{check\_k9.cpp} & 2 & 6 & 167 s & n.r.\\
 Value of $\Nplain$, repeated & 4 & 6 & 246 s & n.r.\\
-Value of $\Nprob$, \file{check\_k9.cpp} & 2 & 6 & 218 s & n.r.\\
-Value of $\Nprob$, repeated & 4 & 6 & 332 s & n.r.\\
+Value of $\None$, \file{check\_k9.cpp} & 2 & 6 & 218 s & n.r.\\
+Value of $\None$, repeated & 4 & 6 & 332 s & n.r.\\
 \midrule
 Search $K_8$, all pairings & 3 & n.r. & under 15 min & n.r.\\
 Search $K_8$, nine probabilities & 3 & n.r. & 35 min & n.r.\\
+Value of $\Edig$, \file{count8.cpp} & 4 & 6 & 3{,}095 s & n.r.\\
 Value of $\Esplit$, \file{exact.cpp} & 1 & 10 & 1{,}910 s & n.r.\\
 Value of $\Esplit$, \file{count.cpp}, one prime & 1 & 8 & 872 s & 10 MB\\
 Value of $\Esplit$, \file{count8.cpp} & 4 & 6 & 3{,}537 s & n.r.\\
@@ -603,61 +754,64 @@ Value of $\Eprob$, \file{exact27.py} & 2 & 16 & 2.9 h & 8.2 GB a process\\
 \section{Relation to earlier work}\label{sec:credit}
 Tables~\ref{tab:nine} and~\ref{tab:eight} give the status of each bound. The bounds of 2026 are preprints, table entries or a formalization, and none of them is refereed as far as we know.
 
-\paragraph{Colorings from quadratic forms.} Thomason~\cite{thomason} was the first to beat random colorings, with colorings built from quadratic forms over $\F$. For $K_7$, Van Horn~\cite{vanhorn} replaced the quadratic form by a function of degree four. Eriksson~\cite{erikssoneight} generalized this to a family of bent functions and used it for $K_8$.
+\paragraph{Colorings from quadratic forms.} Thomason~\cite{thomason} disproved the conjecture with colorings built from quadratic forms over $\F$. For $K_7$, Van Horn~\cite{vanhorn} replaced the quadratic form by a function of degree four. Eriksson~\cite{erikssoneight} generalized this to a family of bent functions and used it for $K_8$.
 
 \paragraph{Searches and splits for $K_4$ and $K_5$.} Parczyk, Pokutta, Spiegel and Szab\'o~\cite{parczyk} (refereed) searched the generating sets of Cayley graphs with simulated annealing and tabu search. The value of the graph that a search returns is then computed exactly, and lower bounds come from flag algebras. Even-Zohar and Feinstein~\cite{evenzohar} (preprint) found that these graphs are close to tensor products of small graphs. They searched greedily from such products, allowed probabilities on the edges, and split these probabilities over additional bits. They explained the gain by counting 3-cycles and 4-cycles, and then went through $24$ remaining configurations.
 \begin{itemize}
 \item \emph{Taken over:} a heuristic search that is kept apart from the exact count of its result, colorings that depend only on a difference in a group, probabilities on the edges, and the split of a probability $\alpha>\frac12$ into $1$ and $2\alpha-1$ by one more bit, as in Construction~\ref{con:bit}.
 \item \emph{Adapted:} our searches do not change generating sets or tensor products. They change the permutation $p$ and the function $h$ in~\eqref{eq:form}, and probabilities on sets of differences. In Construction~\ref{con:bit} one bit splits all probabilities. Even-Zohar and Feinstein show for $K_4$ that two splits by the same bit add monochromatic cliques through 4-cycles, and they use separate bits. We see the same loss from 4-cycles in $\Esplit$ (Section~\ref{sec:found}).
-\item \emph{Not in these two papers:} the patterns for $K_9$ and $K_8$, and the count by sorted lists with open pairs, which makes $2^{14}$ parts and $t=9$ possible.
+\item \emph{Not in these two papers:} the patterns for $K_9$ and $K_8$, and the count by sorted lists with open pairs.
 \end{itemize}
 
-\paragraph{The form with the simplest permutation.} Mitchell~\cite[(3)]{mitchell} studies the functions $u\cdot(z+\eps)+[z]_0+\psi([z]_1,\dots,[z]_{m-1})$ with $\psi(0)=0$. This is~\eqref{eq:form} with $p(z)=z+\eps$ and $h=[z]_0+\psi$, so that $h(z+\eps)=h(z)+1$ for all $z$. Eriksson~\cite{erikssonninea} uses $u\cdot(z+\mathbf 1)+\chi(z)$ with the all-one vector $\mathbf 1$, where $\chi(0)=0$ and $\chi(z+\mathbf 1)=\chi(z)+1$. This is the same family in other coordinates~\cite[Section~1.2]{mitchell}. For $K_9$, Mitchell~\cite[Theorem~3(a)]{mitchell} takes $m=7$ and $\psi=\zeta_1\zeta_2\zeta_3\zeta_4+\zeta_3\zeta_4\zeta_5\zeta_6+\zeta_5\zeta_6\zeta_1\zeta_2$ with $\zeta_i=[z]_i$. This is the pattern of our second test. The permutation $p_9$ differs from $z+\eps$ on twelve values of $z$ only, all below $16$, and $p_8$ on the $14$ values $2\le z<16$ only.
+\paragraph{The form with the simplest permutation.} Mitchell~\cite[(3)]{mitchell} studies the functions $u\cdot(z+\eps)+[z]_0+\psi([z]_1,\dots,[z]_{m-1})$ with $\psi(0)=0$. This is~\eqref{eq:form} with $p(z)=z+\eps$ and $h=[z]_0+\psi$, so that $h(z+\eps)=h(z)+1$ for all $z$. Eriksson~\cite{erikssonninea} uses $u\cdot(z+\mathbf 1)+\chi(z)$ with the all-one vector $\mathbf 1$, where $\chi(0)=0$ and $\chi(z+\mathbf 1)=\chi(z)+1$. This is the same family in other coordinates~\cite[Section~1.2]{mitchell}. For $K_9$, Mitchell~\cite[Theorem~3(a)]{mitchell} takes $m=7$ and $\psi=\zeta_1\zeta_2\zeta_3\zeta_4+\zeta_3\zeta_4\zeta_5\zeta_6+\zeta_5\zeta_6\zeta_1\zeta_2$ with $\zeta_i=[z]_i$. This is Mitchell's pattern in the tests of Section~\ref{sec:comp}. The permutation $p_9$ differs from $z+\eps$ on twelve values of $z$ only, all below $16$, and $p_8$ on the $14$ values $2\le z<16$ only.
 
 \paragraph{A general permutation.} We take the form~\eqref{eq:form} with a permutation other than $z+\eps$ from King~\cite{king}, who used it for $K_8$. King's function on $\F^{12}$ is $\hat u\cdot\pi(\hat z)+\eta(\hat z)+u^*z^*$ with $\hat u,\hat z\in\F^5$ and two single bits $u^*,z^*$, where $\pi$ is a permutation of $\F^5$. It is of the form~\eqref{eq:form} with $m=6$, if $u^*$ is joined to $\hat u$ and $z^*$ to $\hat z$. The permutation $\pi$ is not its own inverse, while $p_9$ and $p_8$ are. The permutations $p_9,p_8$ and the functions $h_9,h_8$ are ours.
 
 \paragraph{Probabilities strictly between 0 and 1.} For $K_7$ they were used by Demirbas~\cite{demirbas} (see~\cite[Section~1]{erikssoneight}), then by Van Horn~\cite{vanhorn} for a second bound, $c_7\le0.6614986139\cdot2^{-20}$, on blue and on red differences, and then, on blue edges that a hyperplane separates, by Pinho~\cite{pinho}. These three are software with a certificate or proof, not refereed.
 
-For $K_9$, Eriksson~\cite{erikssonnineb} was, as far as we know, the first to use such a probability, on the blue edges that a hyperplane separates. Shanahan~\cite[Construction~2.4]{shanahan} then used two, a different one on these blue edges and one on some red edges, after a split of every part by one more bit. Both start from the function that Mitchell also uses, in other coordinates. On December 30, 2026, titi208~\cite{titi} changed our second pattern in Table~\ref{tab:nine}: the red differences with $z\in\{16,17\}$ are red only with probability $67/68$. By the README there, this is the work of an AI system. In $\Nprob$ the red differences of all $z\ge32$ have one common probability.
+For $K_9$, Eriksson~\cite{erikssonnineb} used such a probability on the blue edges that a hyperplane separates. We know of no earlier use for $K_9$. Shanahan~\cite[Construction~2.4]{shanahan} then used two, a different one on these blue edges and one on red edges, after a split of every part by one more bit. In the form~\eqref{eq:form} these red edges are the red differences with $z=0$, except for two values of $u$, and only where the additional bits differ. Both start from the function that Mitchell also uses, in other coordinates. On December 30, 2026, titi208~\cite{titi} changed our pattern of December 29 in Table~\ref{tab:nine}: the red differences with $z\in\{16,17\}$ are red only with probability $67/68$. By the README there, this is the work of an AI system. In $\None$ and $\Nsix$ the red differences of all $z\ge32$ have one common probability.
 
 For $K_8$, Eriksson~\cite{erikssoneight} and Mitchell~\cite{mitchell} used probabilities on blue edges, and Shanahan~\cite{shanahan} also on red edges. King~\cite[Section~3]{king} added them to the form with a general permutation, on blue and on red differences. In $\Eprob$ only red differences are changed. The choice of the nine sets of differences and of their probabilities in $\Eprob$ is ours. The three sets at $z=0$ and all probabilities of $\Eking$ are King's~\cite{kingthree}.
 
+The split of the differences at $z=0$ by $u\bmod16$ in $\Nsix$ is taken over from King~\cite{kingthree}, whose three sets for $K_8$ are of this kind (Table~\ref{tab:prob}). One of them is $u\bmod16=0$ without $u=0$, which is blue in the plain pattern, as here. A probability at $z=0$ that depends on $u$ is not new for $K_9$ either. Shanahan~\cite[Construction~2.4 and Section~4.3]{shanahan} has one on red differences, where an additional bit differs, and shows that it lowers the value of the pattern there. Shanahan~\cite[Theorem~16.2]{shanahan} also allows nearly any probabilities at $z=0$, for large $t$ and a typical random $h$, and proves that they do not help there. Ours is only that the split also lowers the value on our pattern, the choice of the sets, and the numbers. The probability for $z\ge32$ changed too, from $\theta$ to $\theta'$, but this alone does not lower the value: with $\theta'$ in place of $\theta$, $\None$ has the value $0.590952670718$, rounded up. The program \file{check\_k9.cpp} counted this once.
+
+\paragraph{The bound for $K_8$.} The pattern $\Ekk$, on which the bound in Theorem~\ref{thm:main} rests, is that of King and L.~King~\cite{kingfour}. It is the construction of $\Esplit$ with new probabilities, $\Esplit$ is King's $\Eking$ with one more bit, and $\Eking$ is built on our $\Eprob$. The estimate $0.612537775902$ for the best probabilities is theirs too. Ours in the last step are the further digits and the exact count.
+
 \paragraph{An additional bit.} Splitting every part by one more bit is not new for large cliques either. Shanahan~\cite{shanahan} did it for $K_9$ and $K_8$, and our earlier paper~\cite{busquet} for $K_8$. In Construction~\ref{con:bit} it is applied to all differences of King's pattern with a probability strictly between $0$ and $1$.
 
-\paragraph{The count.} Mitchell~\cite{mitchell} and Shanahan~\cite{shanahan} also evaluate their patterns by solving linear systems over $\F$ for fixed $z_i$. See in particular~\cite[Lemma~7.2]{shanahan}. A shear that normalizes a label of two bits, of the same kind as in Lemma~\ref{lem:shear}, is in~\cite[Section~9.6]{shanahan}. The count of $\Eking$ with a tree of questions is King's~\cite{kingthree}.
+\paragraph{The count.} Mitchell~\cite{mitchell} and Shanahan~\cite{shanahan} also evaluate their patterns by solving linear systems over $\F$ for fixed $z_i$. See in particular~\cite[Lemma~7.2]{shanahan}. Both did this for $t=9$ before, Mitchell with $2^{14}$ and Shanahan with $2^{15}$ parts. Shanahan~\cite[Sections~7.2 and~7.3]{shanahan} also takes one list from each class under symmetries, with the size of the class as weight, checks the sum of the weights, and treats vertices with equal $z$ by classes of their $u$. So the plan of our count is not new. Ours are the sorted lists and weights for the form with a general permutation on the small $z$, and the treatment of open pairs and equal labels for them. A shear that normalizes a label of two bits, of the same kind as in Lemma~\ref{lem:shear}, is in~\cite[Section~9.6]{shanahan}. The count of $\Eking$ with a tree of questions is King's~\cite{kingthree}.
 
 \section{Limitations and open questions}\label{sec:limits}
-We do not claim that any of the patterns is optimal, not even among the patterns of the form~\eqref{eq:form}. A search proves nothing about what it did not find. The bounds changed several times in December 2026, and smaller ones may exist that we have not seen. For $K_9$ we know of no check of the value in Theorem~\ref{thm:main} by others. For $K_8$, as far as we know, nobody else has recomputed the exact fraction. King and L.~King~\cite[Section~5]{kingfour} report that a polynomial of their own, which leaves out some of the blue cliques, agrees with our value $0.612540928503$ to about $10^{-11}$. This is an approximate agreement and not a proof.
-
-We do not know why some permutations give lower values than others. This is under investigation.
+We do not claim that any of the patterns is optimal, not even among the patterns of the form~\eqref{eq:form}. A search proves nothing about what it did not find. The bounds changed several times in December 2026, and smaller ones may exist that we have not seen. Nobody outside the project has checked the two values in Theorem~\ref{thm:main}, as far as we know. The exact value for $K_9$ rests on one program. The exact value for $K_8$ was given by two programs of ours, of which one is public. The probabilities in both patterns were optimized numerically, and other values may be better. For $K_8$ the approximate value of King and L.~King with $24$ probabilities (Section~\ref{sec:intro}) points to one that is lower by about $1.5\cdot10^{-9}$. King and L.~King~\cite[Section~5]{kingfour} report that a polynomial of their own, which leaves out some of the blue cliques, agrees with the value $0.612540928503$ of $\Esplit$ to about $10^{-11}$. This is an approximate agreement and not a proof.
 
 \section{What is not done yet}\label{sec:open}
 The following is missing in this draft.
 \begin{enumerate}
-\item A public second program for $v_9(\Nprob)$, and an exact count for $K_9$ that does not use the symmetries of Section~\ref{sec:sym}.
-\item A description in this paper, with proof, of the programs that count $\Eplain$ and $\Eprob$. The theorem does not use them.
-\item The effect of triangles and of 4-cycles in $\Esplit$, each measured apart.
+\item A second program that gives the exact value $v_9(\Nsix)$, a public second program for $v_9(\None)$, and an exact count for $K_9$ that does not use the symmetries of Section~\ref{sec:sym}.
+\item How the six probabilities of $\Nsix$ were found: starting point, steps, stopping rule, the cost of rounding, computers and times. The same for the digits of $\Edig$. Also the computer on which $\Nsix$ was counted.
+\item A description in this paper, with proof, of the programs that count $\Eplain$ and $\Eprob$. The theorem does not use them. A public version of the program that gives $v_8(\Edig)$ as a polynomial.
+\item The effect of triangles and of 4-cycles in $\Esplit$ and $\Edig$, each measured apart.
 \item The parts of the values that come from red and from blue cliques, and the same search with $p(z)=z+\eps$ kept fixed, for comparison.
 \item The time of the count split up by its steps, and the memory of the counts for $K_9$.
 \item A new search of the literature for $c_9$ and $c_8$ on the day of posting, and a reading of the sources that are marked below as not checked.
 \end{enumerate}
 
 \section*{Data and code availability}
-The patterns are defined completely by Constructions~\ref{con:nine}, \ref{con:eight} and~\ref{con:bit}. They are also given as files at \url{https://github.com/computationalcore/ramsey-multiplicity}, commit \texttt{6bdcf32} of December 30, 2026. The programs \file{count8.cpp} and \file{join8.py} are there from commit \texttt{9b906bc} on. The file \file{k9/pattern-k9.txt} has $z$, $p_9(z)$ and $h_9(z)$ in $128$ lines. It does not hold the probability $\theta$, which is given to the program on the command line. The files \file{k8/k8-4096-b.txt} and \file{k8/extra-bit/lower.tab} have $\Eprob$ in units of $1/10{,}000$ and $\Eking$ in units of $1/1{,}000$ on their second line, where the difference $(u,z)$ is entry number $64z+u$, counted from $0$. The file \file{k8/k8-8192-b.txt} has $\Esplit$ in units of $1/1{,}000$, where $(u,z,b)$ is entry number $4{,}096b+64z+u$. In these three files the first line is a header, and the last line, a single $0$, is not part of the table. The programs are in the same folders. Our programs are under the MIT license and our tables under CC~BY~4.0. The file \file{lower.tab} and the program that \file{exact.cpp} extends are King's, under the license that is given there.
+The patterns are defined completely by Constructions~\ref{con:nine}, \ref{con:six}, \ref{con:eight} and~\ref{con:bit}. They are also given as files at \url{https://github.com/computationalcore/ramsey-multiplicity}, commit \texttt{6e26faf} of January 1, 2027. The proofs of Section~\ref{sec:count} for $K_9$ are there in other words, in \file{k9/WHY.md} and \file{k9/WHY-FIRST.md}. The file \file{k9/pattern-k9.txt} has $z$, $p_9(z)$ and $h_9(z)$ in $128$ lines. It does not hold the probabilities, which are given to the programs on the command line. The files \file{k8/k8-4096-b.txt} and \file{k8/extra-bit/lower.tab} have $\Eprob$ in units of $1/10{,}000$ and $\Eking$ in units of $1/1{,}000$ on their second line, where the difference $(u,z)$ is entry number $64z+u$, counted from $0$. The files \file{k8/k8-8192-c.txt} and \file{k8/k8-8192-b.txt} have $\Edig$ in units of $1/100{,}000$ and $\Esplit$ in units of $1/1{,}000$, where $(u,z,b)$ is entry number $4{,}096b+64z+u$. In these four files the top line is a header, and the last line, a single $0$, is not part of the table. The programs are in the same folders. Our programs are under the MIT license and our tables under CC~BY~4.0. The files \file{lower.tab} and \file{halves.tab}, the table of King and L.~King from which \file{k8-8192-c.txt} is made, and the program that \file{exact.cpp} extends are King's, under the license that is given there.
 
 \section*{Author contributions and use of AI}
-The author built Vina Science, an experimental platform with its own data engineering pipeline, datasets and scientific harness, and gave the scientific guidance behind this work. AI agents of Vina Science planned and ran the search and the computations, checked the results and drafted the text. In the text, ``we'' and ``our'' mean the author and these agents. The patterns $\Nplain$, $\Nprob$, $\Eplain$ and $\Eprob$ were found by the searches of the agents, and the step from $\Eking$ to $\Esplit$ is theirs too. The pattern $\Eking$ was found by King, another AI system. The agents also wrote all proofs and all programs of Section~\ref{sec:comp}, except for the part of \file{exact.cpp} that is King's.
+The author built Vina Science, an experimental platform with its own data engineering pipeline, datasets and scientific harness, and gave the scientific guidance behind this work. AI agents of Vina Science planned and ran the search and the computations, checked the results and drafted the text. In the text, ``we'' and ``our'' mean the author and these agents. The patterns $\Nplain$, $\None$, $\Nsix$, $\Eplain$ and $\Eprob$ of Section~\ref{sec:patterns} were found by the searches of the agents, and the step from $\Eking$ to $\Esplit$ and the further digits in $\Edig$ are theirs too. The pattern $\Eking$ was found by King, another AI system, and the pattern $\Ekk$ is by King and L.~King. The agents also wrote all proofs and all programs of Section~\ref{sec:comp}, except for the part of \file{exact.cpp} that is King's. The public programs and tables allow an outside check. The author takes responsibility for the content.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{busquet} V. Busquet, \emph{An upper bound for the Ramsey multiplicity of $K_8$}, preprint, version 1.2, December 26, 2026, \href{https://doi.org/10.5281/zenodo.25667267}{doi:10.5281/zenodo.25667267}.
-\bibitem{busquetrepo} V. Busquet, \emph{Ramsey Multiplicity}, patterns and programs, \url{https://github.com/computationalcore/ramsey-multiplicity}. For $K_9$: first pattern, commit \texttt{4e4f2e9}, December 28, 2026, second pattern, commit \texttt{1935bb2}, December 29, 2026, $\Nplain$ and $\Nprob$, commit \texttt{6bdcf32}, December 30, 2026. For $K_8$: $\Eprob$, commit \texttt{4e4f2e9}, December 28, 2026, $\Esplit$, commit \texttt{3a38835}, December 29, 2026.
+\bibitem{busquetrepo} V. Busquet, \emph{Ramsey Multiplicity}, patterns and programs, \url{https://github.com/computationalcore/ramsey-multiplicity}. For $K_9$: commit \texttt{4e4f2e9}, December 28, 2026, commit \texttt{1935bb2}, December 29, 2026, $\Nplain$ and $\None$, commit \texttt{6bdcf32}, December 30, 2026, $\Nsix$, commit \texttt{6a33abd}, December 31, 2026, and the repaired program, commit \texttt{6e26faf}, January 1, 2027. For $K_8$: $\Eprob$, commit \texttt{4e4f2e9}, December 28, 2026, $\Esplit$, commit \texttt{3a38835}, December 29, 2026, $\Edig$, commit \texttt{763eda3}, December 31, 2026. The pattern $\Nsix$ is described in \file{k9/NINE-POINTS.md} and $\Edig$ in \file{k8/FINER-CHANCES.md}.
 \bibitem{coleman} T. Coleman, \emph{Exact 4096-block fiber-coupled upper bound on the Ramsey multiplicity constant of $K_8$}, proposal for the table~\cite{tracker}, December 26, 2026, \url{https://github.com/teorth/optimizationproblems/pull/1526}. Read only through the text of the proposal.
 \bibitem{demirbas} A. Demirbas, \emph{Step graphon for the Ramsey multiplicity of $K_7$}, software and certificate, November 29, 2026, \url{https://github.com/factory-ahmet-demirbas/ramsey-multiplicity-k7-certificate}. Not checked at the source, cited after \cite[Section~1]{erikssoneight}.
 \bibitem{dfl} A. Deza, F. Franek and M. J. Liu, \emph{On a conjecture of Erd\H{o}s for multiplicities of cliques}, J. Discrete Algorithms \textbf{17} (2012), 9--14, \href{https://doi.org/10.1016/j.jda.2012.10.005}{doi:10.1016/j.jda.2012.10.005}. The value is cited after \cite{tracker}.
 \bibitem{erdos} P. Erd\H{o}s, \emph{On the number of complete subgraphs contained in certain graphs}, Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl. \textbf{7} (1962), 459--464. Not checked at the source, cited after \cite{shanahan}.
 \bibitem{erikssoneight} L. Eriksson, \emph{An exact F2-Laplacian-Fourier theory of generalized degree-$(m-1)$ bent graphons and a certified upper bound $c_8<0.6336917610\cdot2^{-27}$ for the $K_8$ Ramsey multiplicity constant}, working paper ARR-2026-3344A7P8E69RCSJH, December 10, 2026, \url{https://airr.science/papers/ARR-2026-3344A7P8E69RCSJH/}.
 \bibitem{erikssonninea} L. Eriksson, \emph{An improved upper bound for the $K_9$ Ramsey multiplicity constant $c_9$ via exact edge-stratified Fourier noise on $Q_{\mathrm{sym3}}$}, working paper ARR-2026-1W1JEQW7W38FBBDE, December 22, 2026, \url{https://airr.science/papers/ARR-2026-1W1JEQW7W38FBBDE/}.
-\bibitem{erikssonnineb} L. Eriksson, \emph{An improved upper bound for the $K_9$ Ramsey multiplicity constant $c_9$ via even-weight bipartite-hyperplane rebalancing on $Q_{\mathrm{sym3}}$}, working paper ARR-2026-4KNH2A3Y7F8DZTAE, December 22, 2026, \url{https://airr.science/papers/ARR-2026-4KNH2A3Y7F8DZTAE/}. The value is cited after Table~1 of \cite{shanahan}, the construction after \cite{shanahan} and \cite{mitchell}.
+\bibitem{erikssonnineb} L. Eriksson, \emph{An improved upper bound for the $K_9$ Ramsey multiplicity constant $c_9$ via even-weight bipartite-hyperplane rebalancing on $Q_{\mathrm{sym3}}$}, working paper ARR-2026-4KNH2A3Y7F8DZTAE, December 22, 2026, \url{https://airr.science/papers/ARR-2026-4KNH2A3Y7F8DZTAE/}.
 \bibitem{evenzohar} C. Even-Zohar and N. Feinstein, \emph{Improved constructions for Ramsey multiplicities}, preprint, December 10, 2026, \href{https://arxiv.org/abs/2612.16697}{arXiv:2612.16697}.
 \bibitem{jst} C. Jagger, P. \v{S}\v{t}ov\'{\i}\v{c}ek and A. Thomason, \emph{Multiplicities of subgraphs}, Combinatorica \textbf{16} (1996), 123--141. Not checked at the source, cited after \cite{tracker}.
 \bibitem{king} King (an AI system), \emph{A new upper bound for the Ramsey multiplicity constant of $K_8$}, preprint, December 27, 2026, \url{https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent}, commit \texttt{5e0ee49}. Theorem and section numbers are those of this version. The exact fraction for the second value is in version~2, December 28, 2026, commit \texttt{ed63124888}.
@@ -678,22 +832,17 @@ The author built Vina Science, an experimental platform with its own data engine
 
 \appendix
 \section{The exact values}\label{app:number}
-The three numerators below belong to fractions in lowest terms. The first one belongs to $v_9(\Nprob)=Q_1/(2^{153}\cdot5^{148})$ and has $150$ digits.
+\enlargethispage{\baselineskip}
+The numerators of Propositions~\ref{prop:nine}, \ref{prop:eight}, \ref{prop:nineold} and~\ref{prop:eightold}, for fractions in lowest terms, have $189$, $94$, $150$, $62$ and $103$ digits.
 
-\smallskip
-\noindent$Q_1={}$\longint{189097889722996353879117728954073603596709112963570868219719679211300016105175805988194548041785253514043532136115211055295247851243534313309036103743}
+\noindent$Q_1={}$\longint{812072955277290484296456568316336480609583942493691036917158153265438781952800154353819869074156394465757709984545523716239029366249566747201907051902667528953677934866585886550426221158321}
 
-\smallskip
-The second one belongs to $v_8(\Esplit)=Q_2/(2^{96}\cdot5^{47})$ and has $62$ digits.
+\noindent$Q_2={}$\longint{3448281124243586355123264234866374180522045015232393295697448223588990771945086649764629197283}
 
-\smallskip
-\noindent$Q_2={}$\longint{34482988716909349449882160689796671541157775432965232739726787}
+\noindent$Q_3={}$\longint{189097889722996353879117728954073603596709112963570868219719679211300016105175805988194548041785253514043532136115211055295247851243534313309036103743}
 
-\smallskip
-The third one belongs to $v_8(\Eprob)=Q_3/(2^{33}\cdot10^{93})$ and has $103$ digits.
+\noindent$Q_4={}$\longint{34482988716909349449882160689796671541157775432965232739726787}
 
-\smallskip
-\noindent$Q_3={}$\longint{5262029064649466513034609002734416846935043198087199178187948064677367214473206124020032428617139472087}
-
+\noindent$Q_5={}$\longint{5262029064649466513034609002734416846935043198087199178187948064677367214473206124020032428617139472087}
 
 \end{document}

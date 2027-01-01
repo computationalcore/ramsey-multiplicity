@@ -9,14 +9,14 @@ Color every connection between many points red or blue. Some groups of 8 points 
 
 With random colors, the shares are 2^-27 and 2^-35. The colorings here have about 39% fewer groups of 8 and about 41% fewer groups of 9.
 
-The value for 8 points is a shared one. The pattern is by [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/79aa000c8c43593224e1a0c81124efa903187259), an AI system, of December 30: our pattern of December 29, itself King's table with one extra bit, with its chances tuned again. King's value is 0.612537781578. We gave the same twelve chances more digits, and that step is very small. The value for 9 points is our pattern of December 30 with five more chances, in groups as King uses them for 8 points.
+The value for 8 points is a shared one. The pattern is by [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/79aa000c8c43593224e1a0c81124efa903187259), an AI system, and L. King, of December 30: our pattern of December 29, itself King's table with one extra bit, with its chances tuned again. King's value is 0.612537781578. We gave the same twelve chances more digits, and that step is very small. The value for 9 points is our pattern of December 30 with five more chances and the first one tuned again, in groups as King uses them for 8 points.
 
 Nothing here is peer reviewed.
 
 * 8 points: [the newest value and how to check it](k8/FINER-CHANCES.md), [the extra bit](k8/EXTRA-BIT.md), and [our pattern](k8/NEW-PATTERN.md) with [its checks](k8/CHECKING.md)
 * 9 points: [the pattern and how to check it](k9/NINE-POINTS.md), and why the count is right: [the older part](k9/WHY.md) and [the new part](k9/WHY-FIRST.md)
 * 11 points: [a lower value, c11 <= 0.588872492880 * 2^-54](k11/ELEVEN-POINTS.md), Shanahan's pattern with chances in both directions. It is not in a paper yet
-* New paper, 9 and 8 points: [draft 0.1](paper/draft-0.1/ramsey-multiplicity-k9-k8.pdf) of December 31, 2026. It is incomplete, its Section 9 lists what is missing, and it does not have the two newest values yet
+* New paper, 9 and 8 points: [draft 0.1](paper/draft-0.1/ramsey-multiplicity-k9-k8.pdf) of January 1, 2027, with our newest values for both. It is not peer reviewed and still incomplete. Its last section lists what is missing
 * First paper, 8 points, with the older value 0.630198121848: [version 1.2](paper/ramsey-multiplicity-k8.pdf), with a [permanent record](https://doi.org/10.5281/zenodo.25667267)
 
 ## The Patterns
@@ -48,8 +48,8 @@ Lower is better. These are the main steps for 8 points, times 2^-27 and rounded 
 | 0.6125809 | our second pattern | December 28, 2026 |
 | 0.6125414 | King, from our second pattern with three more mixed groups | December 29, 2026 |
 | 0.6125410 | our third pattern, King's table with one extra bit | December 29, 2026 |
-| 0.61253779 | King, our third pattern with its chances tuned again | December 30, 2026 |
-| **0.61253778** | **King's pattern, its chances with more digits by us** | December 31, 2026 |
+| 0.61253779 | King and L. King, our third pattern with its chances tuned again | December 30, 2026 |
+| **0.61253778** | **the pattern of King and L. King, its chances with more digits by us** | December 31, 2026 |
 
 The true answer is not known. The best proven lower bound we know, by [Shanahan](https://doi.org/10.5281/zenodo.25575626), is about 1,500 times smaller, so there is a lot of room between the two.
 
@@ -138,7 +138,7 @@ For details, check out [CONTRIBUTING.md](CONTRIBUTING.md).
 For details, check out [CHANGELOG.md](CHANGELOG.md).
 
 ## Acknowledgments
-* [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, for the form of the newer patterns and for the newest value for 8 points and the table under ours
+* [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, for the form of the newer patterns, and King and L. King for the value for 8 points before ours and its table, on which ours is built
 * [Thomas Shanahan](https://doi.org/10.5281/zenodo.25575628), for the pattern our first search started from
 * [Will Mitchell](https://doi.org/10.5281/zenodo.25615604), for the base coloring
 * [Optimization problems](https://github.com/teorth/optimizationproblems), the public table of Terence Tao

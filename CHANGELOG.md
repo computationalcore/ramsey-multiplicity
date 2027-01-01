@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- 2027-01-01: draft 0.1 of the paper on 9 and 8 points now has the two newest values, the proofs for their counts, and credits that were missing.
+- 2027-01-01: for 9 points, two memory mistakes in `check_k9_first.cpp` are repaired and the new pattern was counted again, with the same exact value. The explanation, the checks in three small programs and a few credits are clearer. No value changes.
 - 2027-01-01: credits added. Shanahan on the pages for 11 and 9 points, Even-Zohar and Feinstein on the page on the extra bit for 8 points, and King's tests with 24 chances on the page on the newest 8-point value. For 11 points the proof and the first program are corrected, and the largest part was counted again. No value changes.
 - 2027-01-01: for 11 points, the first program with the exact fractions and the proof of the bound (`k11/WHY.md`). The value stays the same.
 - 2026-12-31: a lower value for 11 points, 0.588872492880: Shanahan's pattern with chances in both directions.
