@@ -19,6 +19,7 @@ python3 first_k11.py check pattern-k11.txt arrangements-k11.txt
 at "ranks 5 to 7, $T threads"
 ./first_k11_high arrangements-k11.txt $T $(python3 first_k11.py primes 36) 35 38 10 6 460 2000 -1 > high.txt
 cat high.txt
+[ "$(grep -c '^prime' high.txt)" = 36 ] || { echo "high.txt does not have 36 lines with a prime"; exit 1; }
 
 at "ranks 0 to 4, short, $T threads"
 ./first_k11_low arrangements-k11.txt $T 2 2 1 > low-short.txt

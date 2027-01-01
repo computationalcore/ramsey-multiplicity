@@ -53,7 +53,8 @@ p and h are those of our pattern of December 30. New are the chances in row 0, a
 * **The form of f**, with a p other than the swap of z and z + 1, comes from [King](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent), an AI system, who used it for 8 points. Without chances and with the plain swap, this form was used for 9 points by Mitchell (December 17) and, in other coordinates, by Eriksson (December 22). The swaps p and the function h are ours, from a computer search.
 * **Splitting row 0 by u mod 16** is King's idea too. [King's pattern of December 29](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/8d2e6dd74d8bc84049eb553e0aa1a8b8e6d995ce) for 8 points has a chance for three such groups in this row. One of them is u mod 16 = 0 without u = 0, which is blue by f, as here.
 * **One chance for the red places of several other rows** is not new either. titi208 used it for 9 points, in the rows 16 and 17 of our second pattern. Eriksson and Shanahan had chances for 9 points before that.
-* **Ours** is that the split of row 0 also helps with 9 points on our pattern, which groups it needs, and the numbers.
+* **Chances in a part of this row for 9 points** are not new either. Shanahan has them, in other coordinates (Construction 2.4 and Section 4.3).
+* **Ours** is that the split of row 0 also helps on our pattern, which groups it needs, and the numbers.
 
 The new chances lower the value from 0.590930905385 to 0.590860840223, by about 0.012%. We do not know why the pattern is better than others, and a still lower one may exist.
 

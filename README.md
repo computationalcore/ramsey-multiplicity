@@ -115,7 +115,7 @@ This takes seconds. The checks of the values take from minutes to days. They are
 
 ## Limitations
 
-- The programs of [titi208](https://github.com/titi208/ramsey-k9/tree/5ffab7a08e13d0f31a88287b5ac7a861b81b765a) give our 9-point value of December 29. We know of no other check from outside the project
+- The programs of [titi208](https://github.com/titi208/ramsey-k9/tree/5ffab7a08e13d0f31a88287b5ac7a861b81b765a) give our 9-point value of December 29. King and L. King report that an approximate calculation of theirs agrees with our 8-point value of December 29 to about 11 digits. We know of no other check from outside the project
 - The search does not show that a pattern is the best possible
 
 ## Authors

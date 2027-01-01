@@ -23,7 +23,7 @@ On average each chance stays the same. The other connections do not change.
 
 In a random connection, the color with the small chance now appears only between halves with different numbers. Take three points whose three connections are all random. Going around the triangle, the half changes zero or two times, never three times. So the rare color can never be on all three connections. With independent chances it can. A group of 8 points holds many such triangles, so fewer groups have one color. In a circle of four connections the opposite happens and takes back a part of the gain. The exact count shows that a small gain is left.
 
-Extra bits are not a new idea. Shanahan and our first paper used them for older patterns.
+Extra bits are not a new idea. [Even-Zohar and Feinstein](https://arxiv.org/abs/2612.16697) split chances over extra bits for groups of 4 points, and explained the gain with triangles and circles of four connections, as above. Shanahan and our first paper used extra bits for older patterns.
 
 ## Make the table
 

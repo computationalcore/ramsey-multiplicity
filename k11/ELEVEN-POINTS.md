@@ -41,19 +41,21 @@ h(z) for z = 0 to 127, in this order:
 
 **Nearly all of this pattern is Shanahan's:** the form of f with t and a, the choice of the bit in z, the chance from red to blue there and the chance at z = 0. The function h, of degree 4, comes from Eriksson. The way of counting in our first program is mostly Shanahan's too: the count by rank, the sum by characters and the tied pairs of the blue part. [WHY.md](WHY.md) says what is written new. The program reads the list of the 597 arrangements from [Shanahan's repository](https://github.com/tee-20190/ramsey-multiplicity-upper-bounds). Shanahan's tables and data and Eriksson's paper are published under CC BY 4.0. We changed the chances.
 
-**Chances in both directions are not new in themselves.** Shanahan has them for 8 and 9 points and King for 8 points, there in different places of the pattern. For 11 points Shanahan's pattern changes only red to blue.
+**Chances in both directions are not new.** Shanahan has them for 8 and 9 points and King for 8 points, there in different places of the pattern. Changes in both directions at the same places are in Shanahan's paper too: Section 15 and Theorem 16.2 treat them in general, for very large groups. With a typical random h they do not help there. For 11 points Shanahan's pattern changes only red to blue. [Eriksson](https://airr.science/papers/ARR-2026-0CHYZ7ADFZ83Y8Y0/) looked at blue to red alone for 11 points and found that it makes the value worse.
 
-**Ours** are the three lines in bold, so that the same places change in both directions, and the five numbers. In Shanahan's pattern only red changes to blue, with the chance 0.00256 in the first line and 0.24334 in the last. Once blue may change to red as well, the chance in the first line can be about seven times as large.
+**Ours** are the use of this rule for 11 points, so the three lines in bold, and the five numbers. In Shanahan's pattern only red changes to blue, with the chance 0.00256 in the first line and 0.24334 in the last. Once blue may change to red as well, the chance in the first line can be about seven times as large.
+
+Corrections, January 1, 2027: an earlier version of this page called the changes in both directions at the same places ours. That was wrong, and the credit is Shanahan's. One step of the proof claimed too much, one change of coordinates was missing, and the first program had two faults in how it uses memory. They are repaired. The largest part was counted again and is the same. The bound does not change.
 
 What the new chances do, as far as we counted: they break one-colored groups whose points lie in a small part of the pattern, and they add some that are spread over all of it. The first effect is the larger one. We do not know the best chances, and a lower value may exist.
 
 ## What is proved and what is counted
 
 * **The bound is an exact number.** It is a fraction for the largest part of the count, a second fraction for most of the rest, and a proven limit of 0.000000187742146 for what is left out. All of it is rounded up. [WHY.md](WHY.md) has the proof.
-* **The count itself rests on programs.** Two programs that share no code agree. The second, `check_k11`, gives 0.588872305177 with nothing left out, in rounded decimals. The first gives 0.588872305136 for the counted part. Each was written from its own reading of the pattern.
-* **For the largest part, 0.588096824220, the agreement is exact:** the second program gives the same remainder as the fraction for three prime numbers of about 62 bits, and a fraction made wrong on purpose was refused each time.
+* **The count itself rests on programs.** Two programs that share no code agree. The second, `check_k11`, gives 0.588872305177 with nothing left out, in rounded decimals. The first gives 0.588872305136 (rounded down) for the counted part. Each was written from its own reading of the pattern.
+* **For the largest part, 0.588096824220,** the second program gives the same remainder as the fraction for three prime numbers of about 62 bits (4611686018427387847, 4611686018427387817 and 4611686018427387787). This is a strong test and not a proof that the fractions are equal. The same test refused a fraction made wrong on purpose each time.
 * **The second program was tried on Shanahan's own pattern** before. It gives the published value, 0.595243915825.
-* **A random test by the definition** agrees too. It draws groups of eleven points, looks at the colors of all their connections and corrects for the way the groups were drawn. After 423,100 groups for each color it gives 0.58892 with a standard error of 0.00032. Shanahan's value lies 19 errors away. This test and the second program were written from the same reading of the pattern.
+* **A random test by the definition** agrees too. It draws groups of eleven points, looks at the colors of all their connections and corrects for the way the groups were drawn. After 423,100 groups for each color it gives 0.58892 with a standard error of 0.00032. Shanahan's value lies 19 errors away. This test and the second program were written from the same reading of the pattern. The program leaves out places whose share of the weight is under about 1 in 100,000, so its value is not perfectly unbiased. It is a test and not part of the proof. The command was `./random_k11 pattern-k11.txt 11 100 41 3 300 1`. It stops after a time, so the number of groups differs from computer to computer.
 
 ## How to check it
 
@@ -112,7 +114,7 @@ This program gives the exact fractions and the limit for what is left out. [WHY.
 | `arrangements-k11.txt` | the 597 arrangements of eleven points, the file `verification/eight_to_eleven/k11/arrangements.txt` of [Shanahan's repository](https://github.com/tee-20190/ramsey-multiplicity-upper-bounds), unchanged, CC BY 4.0 |
 | `run-all.sh` | all commands of this section in order |
 
-Rank is the number of dimensions that the values z of the eleven points span. The number 6 in the commands is the number of threads.
+Rank is the number of dimensions that the differences of the eleven values z span. The number 6 in the commands is the number of threads.
 
 **Build**
 
@@ -157,7 +159,7 @@ There is one line for each of the 36 primes. The word "rest" has no meaning here
 
 **Count the smaller part, first the short way**
 
-Here at most two connections may change their color in a group. This took 3 seconds with one thread, and the last command about 5 seconds.
+Here at most two connections between points with different z may change their color in a group. Changes between points with the same z are counted in full. This took 3 seconds with one thread, and the last command about 5 seconds.
 
 ```console
 $ ./first_k11_low arrangements-k11.txt 6 2 2 1 > low-short.txt
@@ -179,7 +181,7 @@ This is already lower than the published values in the table. Most of the distan
 
 **Count the smaller part the long way**
 
-Now up to eight connections may change, where one without the bit of value 16 in z costs two. In ranks 0 to 2 the limit is five. This took about 7 minutes with six threads. The file has 7 MB.
+Now up to eight connections between points with different z may change, where one without the bit of value 16 in z costs two. In ranks 0 to 2 the limit is five. This took about 7 minutes with six threads. The file has 7 MB.
 
 ```console
 $ ./first_k11_low arrangements-k11.txt 6 8 5 2 > low.txt

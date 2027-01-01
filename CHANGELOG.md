@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- 2027-01-01: credits added. Shanahan on the pages for 11 and 9 points, Even-Zohar and Feinstein on the page on the extra bit for 8 points, and King's tests with 24 chances on the page on the newest 8-point value. For 11 points the proof and the first program are corrected, and the largest part was counted again. No value changes.
 - 2027-01-01: for 11 points, the first program with the exact fractions and the proof of the bound (`k11/WHY.md`). The value stays the same.
 - 2026-12-31: a lower value for 11 points, 0.588872492880: Shanahan's pattern with chances in both directions.
 - 2026-12-31: a lower value for 9 points, 0.590860840223, with five chances in the first row of the pattern.

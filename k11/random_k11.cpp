@@ -1,5 +1,6 @@
 // A random test from the definition. It grows one-colored groups point by point: each next point is drawn with
-// weight = product of the chances of its pairs with the points before it. The product of the mean weights is an unbiased value.
+// weight = product of the chances of its pairs with the points before it. The product of the mean weights is the value.
+// Places with a share of the weight under about 1 in 100,000 are left out, so it is not perfectly unbiased. It is a test and not part of the proof.
 // MIT License, Copyright (c) 2026 Vin Busquet, see LICENSE in the main folder
 // random_k11 PATTERN T SAMPLES_PER_BATCH SEED THREADS SECONDS [RED_DRAWS_FOR_EACH_BLUE_DRAW]
 // It prints value and standard error for red, blue and the sum, times 2^(T(T-1)/2-1)
@@ -40,7 +41,7 @@ static void load(const char*fn){
   for(int a=0;a<L;a++) for(u32 d=0;d<N;d++) if(P[(size_t)a*N+d]!=P[(size_t)((L-a)%L)*N+d]){ fprintf(stderr,"da set not symmetric\n"); exit(2);} }
 struct Rng{ u64 s; u64 next(){ u64 z=(s+=0x9e3779b97f4a7c15ull); z=(z^(z>>30))*0xbf58476d1ce4e5b9ull; z=(z^(z>>27))*0x94d049bb133111ebull; return z^(z>>31);} double u(){ return (next()>>11)*0x1p-53; } };
 static vector<float> Q[2]; // Q[c][ (k*L+a)*N + x ] = weight(x ^ k), k<16
-// V[c][j][r][q]: guess of the value still to come when j points span r dimensions of z and q of (u,z,t). It only steers the draws, any positive guess is unbiased.
+// V[c][j][r][q]: guess of the value still to come when j points span r dimensions of z and q of (u,z,t). It only steers the draws, the guess adds no bias.
 static double V[2][16][8][17][12];
 struct Learn{ double s[2][16][8][17][12]={}, n[2][16][8][17][12]={}; };
 static thread_local int ERZ,ERD; static thread_local string HI;

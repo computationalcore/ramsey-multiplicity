@@ -6,7 +6,7 @@ The [README](../README.md) explains the question. This is a very small step: the
 
 ## What changed
 
-Nothing but digits. The pattern is King's table of December 30, 2026, which is [our pattern with one extra bit](EXTRA-BIT.md) with its twelve chances tuned again. King gave the chances with four digits. King's [paper](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/2a363fc2) estimated that the best chances would give about 0.612537775902. We computed the value as an exact formula in the twelve chances, took the lowest place, rounded the chances to five digits and counted that table exactly.
+Nothing but digits. The pattern is King's table of December 30, 2026, which is [our pattern with one extra bit](EXTRA-BIT.md) with its twelve chances tuned again. King gave the chances with four digits. King's [paper](https://github.com/kingworks-dev/ramsey-multiplicity-k8-bent/tree/2a363fc2) estimated that the best chances would give about 0.612537775902. The same paper reports tests with 24 chances instead of twelve that end at about 0.612537774404, slightly lower. That is an approximate number, not an exact count, and we did not check it. We computed the value as an exact formula in the twelve chances, took the lowest place, rounded the chances to five digits and counted that table exactly.
 
 So the idea and the estimate are King's, and the finer digits and the exact count are ours.
 

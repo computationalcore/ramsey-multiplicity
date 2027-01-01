@@ -10,6 +10,7 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import comb, factorial as f, lcm
 from collections import Counter
+if not __debug__: sys.exit("Start Python without -O: with it the checks of this program are off.")
 
 # ---- the pattern
 PRODUCTS = ["1 2 4 8", "2 8 16 64", "1 4 16 64", "4 8 32 64", "1 4 32 64", "1 2 32 64"]   # part of degree 4 of h, as the two programs have it, by the values of the bits of z
@@ -163,7 +164,8 @@ def bound(ys, ch, K, K2, C0):
 
 # ---- ranks 5 to 7: one fraction from its remainders, the bottom is known to divide 2^187 * DEN^55
 def high(name, den):
-    L = [(int(a), int(b)) for a, b in re.findall(r"prime (\d+) value (\d+)", open(name).read())]; assert len({p for p, _ in L}) == len(L) and all(prime(p) for p, _ in L)
+    text = open(name).read(); assert all(re.fullmatch(r"prime \d+ value \d+ rest \S+", l) for l in text.splitlines() if l.startswith("prime")), "a damaged line with a prime"
+    L = [(int(a), int(b)) for a, b in re.findall(r"prime (\d+) value (\d+)", text)]; assert len({p for p, _ in L}) == len(L) and all(prime(p) for p, _ in L)
     D = 2**187 * den**55; M, x, n = 1, 0, 0
     for p, v in L:
         if M > D * 2**54: break                  # the number lies between 0 and 2^54
@@ -182,7 +184,7 @@ def main(a):
         ch, d = pattern(a[1]); print("pattern: known form, h has degree 4 and the six products"); print("chances P1 S1 P0 S0 Q DEN:", *(int(x * d) for x in ch), d)
         r = complete(read(a[2])); print("list: %d arrangements, all different, every weight right, sum 2^70, so complete" % sum(r)); print("by rank 0 to 7:", *r)
     elif a[:1] == ["value"] and len(a) in (8, 9):
-        ch, d = pattern(a[1]); ys = read(a[2]); complete(ys); K, K2, C0 = map(int, a[5:8]); hi = high(a[3], d)
+        ch, d = pattern(a[1]); ys = read(a[2]); complete(ys); K, K2, C0 = map(int, a[5:8]); assert C0 > 0 or not (ch[2] or ch[3]), "with C0 = 0 the limit for what is left out is wrong"; hi = high(a[3], d)
         if len(a) == 9:
             assert F(open(a[8]).read().strip()) == hi, "not equal to the fraction in " + a[8]
             print("equal to the fraction in " + a[8])
