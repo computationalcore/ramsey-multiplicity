@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+- 2027-01-01: for 11 points, the first program with the exact fractions and the proof of the bound (`k11/WHY.md`). The value stays the same.
 - 2026-12-31: a lower value for 11 points, 0.588872492880: Shanahan's pattern with chances in both directions.
 - 2026-12-31: a lower value for 9 points, 0.590860840223, with five chances in the first row of the pattern.
 - 2026-12-31: a slightly lower value for 8 points, 0.612537775923: King's pattern of December 30 with more digits in its chances.

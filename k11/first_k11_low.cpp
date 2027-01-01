@@ -1,0 +1,39 @@
+// The smaller part of the count for eleven points: ranks 0 to 4, in whole numbers and without the chances. WHY.md, step 6, has the proof.
+// MIT License, Copyright (c) 2026 Vin Busquet, see LICENSE in the main folder
+//   first_k11_low arrangements-k11.txt THREADS K K2 C0
+// A set of turned pairs costs (turned cut pairs) + C0 * (other turned pairs). It is counted if the cost is at most K, in ranks 0 to 2 at most K2. With C0 = 0 the other pairs never turn.
+// A cut pair is a pair where z has the bit of value 16. The other pairs here have z not 0 without this bit. first_k11.py puts the chances in, with exact fractions, and bounds the sets left out.
+// Lines: L cut a b       rank 4 only: how many 4-dimensional spaces have the product coefficient 0 (a) and 1 (b), without cut (0) and with cut (1)
+//        R class cut cutpairs otherpairs turned-cut turned-other kinds count     red. kinds: for every group of equal z the sizes of the classes of equal rows, for example 2.1/3
+//        B class cut cutpairs otherpairs turned-cut turned-other pairs-in-A pairs-in-A-with-equal-rows count     blue
+// class is the line in the list, from 0. count is a sum of (weight of the cut functional, 2^(7-r) or 2^(7-r)-1) * (number of matchings A) * (number of choices of t, in rank 4 summed over the 4-dimensional spaces).
+#include <atomic>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <functional>
+#include <map>
+#include <mutex>
+#include <string>
+#include <thread>
+#include <unordered_map>
+#include <vector>
+#include <algorithm>
+using namespace std; typedef uint64_t u64; typedef vector<int> V; int par(int x) { return __builtin_parity(x); }
+int h4(int z) { int A = z & 1, B = z >> 1 & 1, C = z >> 2 & 1, D = z >> 3 & 1, E = z >> 4 & 1, F = z >> 5 & 1, H = z >> 6 & 1; return (A & B & C & D) ^ (H & E & B & D) ^ (H & E & A & C) ^ (H & F & C & D) ^ (H & F & A & C) ^ (H & F & A & B); }
+int main(int c, char** a) { int TH = atoi(a[2]), K = atoi(a[3]), K2 = atoi(a[4]), C0 = c > 5 ? atoi(a[5]) : 0; vector<vector<int>> ys; FILE* f = fopen(a[1], "r"); char w[64]; while (fscanf(f, "%60s", w) == 1) { V z(11); for (int& x : z) if (fscanf(f, "%d", &x) != 1) return 3; ys.push_back(z); }
+  // rank 4: the form on a 4-space is the parity of h over it. Count the 4-spaces by (E = 0 on it or not, form)
+  long hit[2][2] = {{0, 0}, {0, 0}}; function<void(int,V)> go = [&](int top, V b) { if (b.size() == 4) { int p = 0, e = 0; for (int m = 0; m < 16; m++) { int z = 0; for (int i = 0; i < 4; i++) if (m >> i & 1) z ^= b[i]; p ^= h4(z); e |= z >> 4 & 1; } hit[e][p]++; return; } if (top < 0) return; go(top - 1, b); for (int x : b) if (x >> top & 1) return; for (int l = 0; l < 1 << top; l++) { V d = b; d.push_back(1 << top | l); go(top - 1, d); } }; go(6, {}); printf("L 0 %ld %ld\nL 1 %ld %ld\n", hit[0][0], hit[0][1], hit[1][0], hit[1][1]);
+  struct J { int y, l; }; vector<J> js; for (size_t y = 0; y < ys.size(); y++) { int m = 0; for (int z : ys[y]) m |= z; if (m < 16) for (int l = 0; l <= (m ? (1 << (32 - __builtin_clz(m))) - 1 : 0); l++) js.push_back({(int)y, l}); } mutex mu; map<string, __int128> all; atomic<size_t> nx(0); vector<thread> P;
+  for (int t = 0; t < TH; t++) P.emplace_back([&] { map<string, __int128> loc; size_t jx; while ((jx = nx++) < js.size()) { auto z = ys[js[jx].y]; int l = js[jx].l, mm = 0; for (int x : z) mm |= x; int r = mm ? 32 - __builtin_clz(mm) : 0, km = r < 3 ? K2 : K; bool cut = l; V sd(11); for (int i = 0; i < 11; i++) sd[i] = par(z[i] & l);
+      V ba; vector<char> sp(2048, 0); sp[0] = 1; for (int m = 1; m < 2048; m++) if (!par(m) && !sp[m]) { int x = 0; for (int i = 0; i < 11; i++) if (m >> i & 1) x ^= z[i]; if (x) continue; ba.push_back(m); vector<char> n(sp); for (int k = 0; k < 2048; k++) if (sp[k]) n[k ^ m] = 1; sp = n; } int m = ba.size(); V dep; for (int i = 0; i < m; i++) for (int j = i; j < m; j++) dep.push_back(i == j ? ba[i] : ba[i] ^ ba[j]);
+      u64 syn[11][11], allp = 0, form = 0; for (int i = 0; i < 11; i++) for (int j = 0; j < 11; j++) { syn[i][j] = 0; for (size_t k = 0; k < dep.size(); k++) if (i != j && dep[k] >> i & dep[k] >> j & 1) syn[i][j] |= 1ull << k; } for (int i = 0; i < 11; i++) for (int j = 0; j < i; j++) { allp ^= syn[i][j]; if (r == 4 && (z[i] ^ z[j]) == 15) form ^= syn[i][j]; } // top coefficient of a form on 4 coordinates: the product x1 x2 x3 x4
+      unordered_map<u64, int> cn; vector<uint16_t> tb; if (r == 4) tb.assign(1 << 21, 0); for (long s = 0; s < 1l << 2 * m; s++) { u64 v = 0; int k = 0; for (int i = 0; i < m; i++) for (int j = i; j < m; j++) { int x = s >> 2 * i & 3, y = s >> 2 * j & 3; v |= (u64)(i == j ? x != 0 : x != y) << k++; } if (r == 4) tb[v]++; else cn[v]++; }
+      auto N = [&](u64 v) -> long { if (r == 4) return tb[v] * hit[cut][0] + tb[v ^ form] * hit[cut][1]; auto it = cn.find(v); return it == cn.end() ? 0 : it->second; }; map<int, V> gm; for (int i = 0; i < 11; i++) gm[z[i]].push_back(i); vector<V> g; for (auto& k : gm) g.push_back(k.second);
+      struct M { vector<pair<int,int>> e; long w; u64 v; }; vector<M> ma; vector<pair<int,int>> A; auto fc = [](int n) { long x = 1; while (n > 1) x *= n--; return x; }; function<void(size_t,long)> gg = [&](size_t k, long w) { if (k == g.size()) { u64 v = allp; for (auto& e : A) v ^= syn[e.first][e.second]; ma.push_back({A, w, v}); return; } int n = g[k].size(); for (int e = 0; 2 * e <= n; e++) { size_t keep = A.size(); for (int i = 0; i < e; i++) A.push_back({g[k][2 * i], g[k][2 * i + 1]}); gg(k + 1, w * (fc(n) / fc(n - 2 * e) / fc(e) / (1 << e))); A.resize(keep); } }; gg(0, 1);
+      struct CP { int i, j; u64 s; int c; }; vector<CP> cp; int h1 = 0, h0 = 0; for (int i = 0; i < 11; i++) for (int j = 0; j < i; j++) if (z[i] != z[j]) { if (sd[i] != sd[j]) h1++, cp.push_back({i, j, syn[i][j], 1}); else { h0++; if (C0) cp.push_back({i, j, syn[i][j], C0}); } } int h = cp.size(), k0 = 0, km0 = C0 ? km / C0 : 0; long wt = (1 << (7 - r)) - !cut; int row[11] = {0}; map<pair<int, V>, __int128> R; vector<__int128> B((km + 1) * (km0 + 1) * 36, 0);
+      function<void(int,int,u64)> rec = [&](int lo, int k, u64 v) { int kk = (k - C0 * k0) * (km0 + 1) + k0; // k = cost: turned cut pairs + C0 * other turned pairs
+        if (long n = N(v)) { V key; for (auto& u : g) if (u.size() > 1) { map<int,int> c; for (int i : u) c[row[i]]++; V s; for (auto& x : c) s.push_back(x.second); sort(s.rbegin(), s.rend()); key.insert(key.end(), s.begin(), s.end()); key.push_back(0); } R[{kk, key}] += n * wt; } for (auto& x : ma) if (long n = N(x.v ^ v)) { int q = 0; for (auto& e : x.e) q += row[e.first] == row[e.second]; B[kk * 36 + x.e.size() * 6 + q] += (__int128)n * x.w * wt; } if (k == km) return; for (int x = lo; x < h; x++) { auto& u = cp[x]; if (k + u.c > km) continue; k0 += u.c != 1 || sd[u.i] == sd[u.j]; row[u.i] ^= 1 << u.j; row[u.j] ^= 1 << u.i; rec(x + 1, k + u.c, v ^ u.s); k0 -= u.c != 1 || sd[u.i] == sd[u.j]; row[u.i] ^= 1 << u.j; row[u.j] ^= 1 << u.i; } }; rec(0, 0, 0);
+      string pre = to_string(js[jx].y) + " " + (cut ? "1 " : "0 ") + to_string(h1) + " " + to_string(h0) + " "; auto kk = [&](int k) { return to_string(k / (km0 + 1)) + " " + to_string(k % (km0 + 1)) + " "; }; for (auto& x : R) { string s = "R " + pre + kk(x.first.first); bool fr = true; string q; for (int y : x.first.second) if (y) { q += (fr ? "" : ".") + to_string(y); fr = false; } else q += "/", fr = true; loc[s + (q.empty() ? "-" : q)] += x.second; } for (int k = 0; k < (km + 1) * (km0 + 1); k++) for (int e = 0; e < 6; e++) for (int q = 0; q <= e; q++) if (B[k * 36 + e * 6 + q]) loc["B " + pre + kk(k) + to_string(e) + " " + to_string(q)] += B[k * 36 + e * 6 + q]; }
+    lock_guard<mutex> lk(mu); for (auto& x : loc) all[x.first] += x.second; });
+  for (auto& t : P) t.join(); for (auto& x : all) { __int128 v = x.second; string s; while (v) s += char('0' + int(v % 10)), v /= 10; reverse(s.begin(), s.end()); printf("%s %s\n", x.first.c_str(), s.c_str()); } }
