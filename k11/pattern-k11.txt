@@ -1,0 +1,9 @@
+# Pattern of December 31, 2026 for eleven points, labels (u, z, t, a). It changes Thomas Shanahan's pattern (CC BY 4.0) only in the chances. h is Lluis Eriksson's.
+# rule: base color, where it holds, chance that the color changes. p16=1: z has the bit of value 16
+h 00000000000000010000000000000001000000000000000100000000000000010000000000000001000001010011011100010100000110100001000100101100
+labels 2
+rule red dz=p16=1 du=* dt=* da=* 175/10000
+rule blue dz=p16=1 du=* dt=* da=* 190/10000
+rule red dz=!0&p16=0 du=* dt=* da=* 50/10000
+rule blue dz=!0&p16=0 du=* dt=* da=* 30/10000
+rule red dz==0 du=!0 dt==0 da==1 2300/10000

@@ -15,6 +15,7 @@ Nothing here is peer reviewed.
 
 * 8 points: [the newest value and how to check it](k8/FINER-CHANCES.md), [the extra bit](k8/EXTRA-BIT.md), and [our pattern](k8/NEW-PATTERN.md) with [its checks](k8/CHECKING.md)
 * 9 points: [the pattern and how to check it](k9/NINE-POINTS.md), and why the count is right: [the older part](k9/WHY.md) and [the new part](k9/WHY-FIRST.md)
+* 11 points: [a lower value, c11 <= 0.588872492880 * 2^-54](k11/ELEVEN-POINTS.md), Shanahan's pattern with chances in both directions. It is not in a paper yet
 * New paper, 9 and 8 points: [draft 0.1](paper/draft-0.1/ramsey-multiplicity-k9-k8.pdf) of December 31, 2026. It is incomplete, its Section 9 lists what is missing, and it does not have the two newest values yet
 * First paper, 8 points, with the older value 0.630198121848: [version 1.2](paper/ramsey-multiplicity-k8.pdf), with a [permanent record](https://doi.org/10.5281/zenodo.25667267)
 
