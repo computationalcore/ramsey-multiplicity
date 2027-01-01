@@ -11,6 +11,7 @@
 // These are 4 million million choices. One known formula shortens this. For a fixed x let g(y) = f(y) f(x^y). Then
 //   the sum over y and w of g(y) g(w) f(y^w) = the sum over k of G(k) G(k) F(k) / 16384,
 // where F and G are the transforms F(k) = the sum over d of (-1)^(ones in k AND d) f(d), and the same for G and g.
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -39,10 +40,11 @@ std::vector<int> readTable(int n, char** a) {  // the 16384 chances to be red, f
   while (std::getline(in, line)) {
     if (line.empty() || line[0] == '#') continue;
     std::istringstream is(line); int z, pz, hz;
-    if (!(is >> z >> pz >> hz) || z != int(p.size()) || pz < 0 || pz > 127 || hz < 0 || hz > 1) stop("the pattern file needs rows \"z p(z) h(z)\".");
+    if (!(is >> z >> pz >> hz) || z != int(p.size()) || pz < 0 || pz > 127 || hz < 0 || hz > 1 || !(is >> std::ws).eof()) stop("the pattern file needs rows \"z p(z) h(z)\".");
     p.push_back(pz); h.push_back(hz);
   }
   if (p.size() != 128) stop("the pattern file needs 128 rows.");
+  for (int v = 0; v < 128; v++) if (std::count(p.begin(), p.end(), v) != 1) stop("p(z) has a value twice.");
   auto blue = [&](int u, int z) { return (__builtin_popcount(u & p[z]) + h[z]) % 2 == 1; };  // f(u, z) = 1
   for (int z = 0; z < 128; z++) for (int u = 0; u < 128; u++) red[128 * z + u] = blue(u, z) ? 0 : million;
   bool rowZero = false, first[16] = {};

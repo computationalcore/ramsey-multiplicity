@@ -56,9 +56,11 @@ p and h are those of our pattern of December 30. New are the chances in row 0, a
 * **Chances in a part of this row for 9 points** are not new either. Shanahan has them, in other coordinates (Construction 2.4 and Section 4.3).
 * **Ours** is that the split of row 0 also helps on our pattern, which groups it needs, and the numbers.
 
-The new chances lower the value from 0.590930905385 to 0.590860840223, by about 0.012%. We do not know why the pattern is better than others, and a still lower one may exist.
+The new chances lower the value from 0.590930905385 to 0.590860840223, by about 0.012%. The chance in the rows from 32 on changed too, from 0.99934 to 0.99966. This alone does not lower the value: without chances in row 0 it is 0.590952670718. `./check_k9 count pattern-k9.txt -red 32-127 0.99966` counted this once, and the exact value is 189104854629739441841923401672093686155464426086888791108649753312437739061593716883012809119851142609833877061673039104911298826507196215553038219743 / (2^153 * 5^148). We do not know why the pattern is better than others, and a still lower one may exist.
 
 ## Check it
+
+**Correction, January 1, 2027.** Until today `check_k9_first.cpp` had two mistakes in how it used the computer's memory: it read a size before it was set, and it copied numbers that were never set. Both are repaired. We counted the pattern again with the repaired program and got the same fraction, digit for digit. This page also said that 77 of the 117 small test cases have chances in other rows. The right number is 69.
 
 There are two programs here. `check_k9_first.cpp` counts the exact value. `definition_4.cpp` is a small second one that checks it for groups of four points. They need a C++17 compiler on a 64-bit computer and nothing else. They were tried with g++ 15.2 on Linux, not with other compilers. `-t` is the number of threads.
 
@@ -80,7 +82,7 @@ $ ./check_k9_first test -t 1
 ...
 64 cases, 0 wrong. With one color changed on purpose, 64 of 64 no longer agree.
 ...
-117 cases with groups in row 0, 0 wrong. 77 with chances in other rows too, 40 without. Step 6 was used in 9. With one chance in row 0 changed on purpose, 117 of 117 no longer agree.
+117 cases with groups in row 0, 0 wrong. 69 with chances in other rows too, 48 without. Step 6 was used in 9. With one chance in row 0 changed on purpose, 117 of 117 no longer agree.
 ...
 21 cases with 8 and 9 points, 0 wrong. With one number changed on purpose, 21 of 21 no longer agree.
 The command line, 4 points, 16384 parts: 13360769904321300061417810982323 / (2^43 * 5^26), the known fraction
@@ -162,6 +164,6 @@ This took 43 minutes with 3 threads. An earlier count on the same computer took 
 
 `check_k9_first.cpp` takes the walk over the lists of z's from our older public program `check_k9.cpp`. The count for points with equal z is new.
 
-We also counted the value with another program that shares no code with this one. It works with rounded decimals and gives 0.590860840162, which is 6e-11 lower. On the pattern of December 30, whose exact value is known, it is off by the same amount, so we take this for its rounding. The two are not fully independent, because both use the symmetries of the pattern and the sum over open pairs. The other program is not published, so this paragraph is our word and not a proof.
+We also counted the value with another program that shares no code with this one. It works with rounded decimals and gives 0.590860840162, which is 6e-11 lower. On the pattern of December 30, whose exact value is known, it gives 0.590930905446, which is 6e-11 too high. So we think that the difference is its rounding, but we have no proof of that. The two are not fully independent, because both use the symmetries of the pattern and the sum over open pairs. The other program is not published, so this paragraph is our word and not a proof.
 
 AI agents of Vina Science, a Vinaverse project I direct, did the search and the counts and drafted this page.

@@ -323,8 +323,8 @@ struct Groups : Chance {  // the sheet. Lists with nine different z's are left t
   const Pattern* g; std::vector<std::vector<Split>> split; std::unordered_map<std::string, Word> number; Terms terms;
   Groups(const Pattern& q, int c) : Chance(q, c), g(&q) { for (int m = 0; m <= 9; m++) split.push_back(splits(m)); }
   void start(const Groups& o) { Chance::start(static_cast<const Chance&>(o)); }
-  int blocks, size[9], at[9]; Span span[9]; int inLow[9]; const Split* chosen[9];
-  Word fixedRow[64], fixedSign[64], fixedPivots; int fixedRank, fixedPairs[8];
+  int blocks = 0, size[9] = {}, at[9] = {}; Span span[9]; int inLow[9] = {}; const Split* chosen[9] = {};
+  Word fixedRow[64] = {}, fixedSign[64] = {}, fixedPivots = 0; int fixedRank = 0, fixedPairs[8] = {};
   void finish(Word w, int pairs, const std::array<int, 9>& z) {
     if (bad) return;
     int T = 1; while (T * (T - 1) / 2 < pairs) T++;
@@ -606,9 +606,9 @@ int testGroups(int threads, bool all) {  // chances for groups in row 0: by the 
     g.kind[0] = 0; g.groups = true; g.low = low; g.zero = color(g, 0, 0) ? 0 : g.whole;
     for (int u = 0; u < 1 << low; u++) g.first.push_back(r() % 4 ? int(r() % (g.whole + 1)) : color(g, u, 0) ? 0 : g.whole);
     bool shears = shearsKeepColors(g, L); LongAnswer a = countWithGroups(g, T, L, threads, false); bool origin = all ? N > 3 && N + T > 8 : N + T > 7;
-    LongFraction value = Definition(g, T, -1, origin).value(threads); bool ok = shears && a.complete && a.value == value; cases++; wrong += !ok; places += a.falling; (g.chances() ? rows : alone)++;
+    LongFraction value = Definition(g, T, -1, origin).value(threads); bool ok = shears && a.complete && a.value == value; cases++; wrong += !ok; places += a.falling; bool other = false; for (int z = 1; z < 1 << N; z++) for (int c : {g.kinds[g.kind[z]].first, g.kinds[g.kind[z]].second}) other |= c > 0 && c < g.whole; (other ? rows : alone)++;
     noticed += !(a.value == Definition(otherChance(g, 1 + r() % ((1 << low) - 1)), T, -1, origin).value(threads));  // now the two should differ
-    std::printf("%d points, %4d parts, L = %d, groups by u mod %2d, %s chances in other rows: by the definition%s %s, fast count %s, %s\n", T, 1 << 2 * N, L, 1 << low, g.chances() ? "with" : "  no",
+    std::printf("%d points, %4d parts, L = %d, groups by u mod %2d, %s chances in other rows: by the definition%s %s, fast count %s, %s\n", T, 1 << 2 * N, L, 1 << low, other ? "with" : "  no",
                 origin ? " (point 0 at 0)" : "", value.decimal().c_str(), a.value.decimal().c_str(), ok ? "equal as fractions" : "WRONG"); std::fflush(stdout);
   }
   std::printf("%d cases with groups in row 0, %d wrong. %d with chances in other rows too, %d without. Step 6 was used in %d. With one chance in row 0 changed on purpose, %d of %d no longer agree.\n", cases, wrong, rows, alone, places, noticed, cases);
@@ -651,7 +651,7 @@ int test(int threads, bool all) {
   bool more = testGroups(threads, all) == 0; more = testMorePoints(threads, all) == 0 && more; more = testCommandLine(threads) == 0 && more;
   bool pass = testChances(threads) == 0 && more && wrong == 0 && noticed > 0; std::puts(pass ? "test passed" : "TEST FAILED"); return pass ? 0 : 1;
 }
-Pattern empty128() { Pattern g; g.N = 7; g.kind.assign(128, 0); return g; }
+Pattern empty128() { return Pattern{7, {}, {}}; }
 int stop(const std::string& why) { std::printf("Stopped: %s\n", why.c_str()); return 1; }
 int nineWithChances(const Pattern& g, int L, int threads, int T) {
   std::puts("Red is counted first, then blue."); std::fflush(stdout);
@@ -681,7 +681,7 @@ int nine(const Pattern& g, int threads, bool control, int T = 9) {
   std::printf("      = %s... (cut off), published 0.603008335238: %s\n", a.value.decimal(false).c_str(), ok ? "control passed" : "CONTROL FAILED"); return ok ? 0 : 1;
 }
 const int million = 1000000;
-struct Rule { bool blue; int from, to, chance; };  // -red 32-127 0.99934: the red places of these rows are red with this chance
+struct Rule { bool blue = false; int from = 0, to = 0, chance = 0; };  // -red 32-127 0.99934: the red places of these rows are red with this chance
 bool readRule(const std::string& name, const std::string& rows, const std::string& chance, Rule& r) {
   std::smatch m; r.blue = name == "-blue";
   if (!std::regex_match(rows, m, std::regex("([0-9]{1,3})(-([0-9]{1,3}))?"))) return false;
@@ -790,7 +790,7 @@ int testCommandLine(int threads) {
     return !why.empty() ? why : !shearsKeepColors(g, 5) ? "the shears do not keep the chances" : countWithGroups(g, o.points, 5, threads, false).value.show();
   };
   std::string got = value(command); bool ok = got == want; int changed = 0, tried = 0, refused = 0;
-  for (size_t i : {4, 7, 10, 13, 16}) { auto c = command; c[i] = "0.5"; tried++; changed += value(c) != want; }
+  for (size_t i : {4, 7, 10, 13, 16}) { auto c = command; c[i] = "0.5"; tried++; std::string v = value(c); changed += v != want && v.find('/') != std::string::npos; }
   for (size_t i : {6, 9, 12, 15}) { auto c = command; c[i] = "7"; tried++; changed += value(c) != want; }
   const std::vector<std::vector<std::string>> bad = {{"-first", "3"}, {"-first", "3", ".5"}, {"-first", "16", "0.5"}, {"-first", "3-4", "0.5"}, {"-first", "3", "1.5"}, {"-red", "200", "0.4"}, {"-points", "4x"}, {"-points", "10"}, {"-t", "0"}};
   for (auto& b : bad) refused += !Order(b).wrong.empty();
